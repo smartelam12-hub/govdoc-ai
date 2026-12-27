@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Tamil Nadu · OCR + NLP + Cross-Document AI</div>
+      <h1>
+        {% if current_lang == 'ta' %}
+          விண்ணப்பிக்கும் முன் உங்கள் அரசு ஆவணங்களைத் துல்லியமாகச் சரிபார்க்கவும்
+        {% else %}
+          Verify government documents before you apply — explained in Tamil and English
+        {% endif %}
+      </h1>
+      <p class="lead">
+        GovDoc AI extracts key details from uploaded PDFs and photos, cross-checks names, dates, income and validity across all required documents, flags low-confidence scans for review, and generates a personalized correction checklist.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('auth.register_page') }}" class="btn btn-primary btn-lg">Start Document Check</a>
+        <a href="{{ url_for('auth.login_page') }}" class="btn btn-secondary btn-lg">Try Demo Account</a>
+      </div>
+    </div>
+
+    <div class="hero-preview" aria-label="Sample verification preview">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong>Scholarship Analysis</strong>
+        <span class="badge badge-err">Needs Correction</span>
+      </div>
+      <div class="preview-row"><span>Aadhaar Card</span><span class="badge badge-ok">Matched</span></div>
+      <div class="preview-row"><span>Community Certificate</span><span class="badge badge-ok">Matched</span></div>
+      <div class="preview-row"><span>Income Certificate</span><span class="badge badge-warn">Name variation</span></div>
+      <div class="preview-row"><span>Bank Passbook</span><span class="badge badge-ok">Matched</span></div>
+      <div class="preview-row"><span>Passport Photograph</span><span class="badge badge-err">Missing</span></div>
+      <div class="preview-ta">
+        <strong>தமிழ் AI விளக்கம்:</strong> உங்கள் வருமானச் சான்றிதழில் உள்ள பெயர் ஆதார் அட்டையுடன் சிறிய வேறுபாட்டுடன் உள்ளது. பாஸ்போர்ட் அளவு புகைப்படத்தையும் பதிவேற்றவும்.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>How the 5-Stage Verification Pipeline Works</h2>
+    <p class="section-sub">A local-first, confidence-aware framework designed to reduce false mismatch alerts and improve citizen clarity.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="badge badge-info" style="margin-bottom:10px;">Stage 1 &amp; 2</div>
+        <h3 class="card-title">OpenCV Preprocessing &amp; OCR</h3>
+        <p class="card-muted" style="margin:0;">Denoises, deskews and enhances scans before extracting Tamil &amp; English text with per-field confidence scores.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-info" style="margin-bottom:10px;">Stage 3 &amp; 4</div>
+        <h3 class="card-title">NLP Extraction &amp; 8-Rule Engine</h3>
+        <p class="card-muted" style="margin:0;">Extracts names, DOB, certificate numbers, income and IFSC codes, then cross-checks rules R001–R008 with fuzzy matching and duplicate hash detection.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-info" style="margin-bottom:10px;">Stage 5</div>
+        <h3 class="card-title">Grounded Tamil AI Explanation</h3>
+        <p class="card-muted" style="margin:0;">Explains verified discrepancies in simple Tamil and English with voice read-aloud, interactive checklist and downloadable PDF report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--surface);border-top:1px solid var(--border);">
+  <div class="wrap">
+    <h2>Supported Tamil Nadu Government Services</h2>
+    <p class="section-sub">Select a service to verify required documents and cross-document consistency.</p>
+    <div class="grid-3">
+      {% for s in services %}
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3 class="card-title">{{ s.service_name }}</h3>
+          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">{{ s.service_name_ta }}</div>
+          <p class="card-muted" style="margin:0 0 14px;">{{ s.description }}</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);">
+          <span class="badge badge-info tabular">{{ s.required_documents|length }} Docs</span>
+          <a href="{{ url_for('applications.new_application') }}" style="font-weight:600;font-size:0.86rem;">Check requirements &rarr;</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

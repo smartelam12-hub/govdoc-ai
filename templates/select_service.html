@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Select Service — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>Select Government Service</h1>
+        <p>Choose the Tamil Nadu service you are preparing documents for.</p>
+      </div>
+      <a href="{{ url_for('applications.dashboard') }}" class="btn btn-secondary">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="grid-2">
+      {% for s in services %}
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div>
+              <h2 class="card-title" style="font-size:1.18rem;">{{ s.service_name }}</h2>
+              <div style="color:var(--accent);font-weight:600;font-size:0.88rem;margin-bottom:8px;">{{ s.service_name_ta }}</div>
+            </div>
+            <span class="badge badge-info tabular">{{ s.required_documents|length }} Required</span>
+          </div>
+          <p class="card-muted" style="margin:0 0 12px;">{{ s.description }}</p>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--ink-muted);margin-bottom:6px;">Required Documents</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              {% for req in s.required_documents %}
+              <span class="badge badge-ok" style="text-transform:none;font-weight:600;">{{ req.display_name }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% if s.max_income_limit %}
+          <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:14px;">
+            Reference income guideline: <strong>₹{{ "{:,.0f}".format(s.max_income_limit) }}</strong>
+          </div>
+          {% endif %}
+        </div>
+
+        <form method="post">
+          <input type="hidden" name="service_id" value="{{ s.id }}">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" class="form-control" name="title" placeholder="Optional label (e.g., My 2026 Application)">
+            <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Start Check &rarr;</button>
+          </div>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</main>
+{% endblock %}

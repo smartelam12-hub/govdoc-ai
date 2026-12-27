@@ -1,0 +1,8 @@
+# Optional Heavy Local OCR & NLP Engines
+# Install these when running full local Tamil-English neural OCR on CPU/GPU.
+# Recommended Python version: 3.11
+
+paddlepaddle>=3.0.0
+paddleocr>=3.0.0
+pytesseract>=0.3.10
+# Note: Tesseract also requires the native binary + tam.traineddata and eng.traineddata

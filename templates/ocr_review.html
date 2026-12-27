@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}OCR Review &amp; Manual Edit — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>OCR Extraction Review &amp; Manual Correction</h1>
+        <p>Check extracted fields and confidence scores before running cross-document verification.</p>
+      </div>
+      <form method="post" action="{{ url_for('verification.run_verification', app_id=application.id) }}">
+        <button type="submit" class="btn btn-primary">Re-Run AI Verification &rarr;</button>
+      </form>
+    </div>
+
+    <div class="stepper">
+      <a class="step-tab" href="{{ url_for('documents.upload_page', app_id=application.id) }}">1. Upload Documents</a>
+      <a class="step-tab active" href="{{ url_for('documents.ocr_review_page', app_id=application.id) }}">2. OCR Review &amp; Edit</a>
+      <a class="step-tab" href="{{ url_for('verification.results_page', app_id=application.id) }}">3. Verification Results</a>
+      <a class="step-tab" href="{{ url_for('verification.checklist_page', app_id=application.id) }}">4. Correction Checklist</a>
+      <a class="step-tab" href="{{ url_for('assistant.assistant_page', app_id=application.id) }}">5. Tamil AI Assistant</a>
+    </div>
+
+    {% if documents %}
+      {% for doc in documents %}
+        {% set fmap = fields_by_doc.get(doc.id, {}) %}
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2 class="card-title" style="margin:0;">
+                {{ doc_label(doc.document_type, 'en') }}
+                <span style="color:var(--accent);font-weight:500;font-size:0.9rem;">&middot; {{ doc_label(doc.document_type, 'ta') }}</span>
+              </h2>
+              <div style="font-size:0.82rem;color:var(--ink-muted);">
+                File: {{ doc.original_filename }} &middot; Engine: <code>{{ doc.ocr_engine }}</code> &middot; Avg Confidence: <strong class="tabular">{{ "%.1f"|format(doc.avg_confidence or 0) }}%</strong>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="badge {% if doc.ocr_status == 'manual_edited' %}badge-info{% else %}badge-ok{% endif %}">{{ doc.ocr_status.replace('_', ' ') }}</span>
+              <a class="btn btn-secondary btn-sm" href="{{ url_for('documents.preview_document', doc_id=doc.id) }}" target="_blank">Preview File</a>
+            </div>
+          </div>
+
+          {% if doc.document_type == 'photograph' %}
+            <p class="card-muted" style="margin:0;">Passport-size photograph uploaded. Image sharpness and brightness checked via OpenCV.</p>
+          {% else %}
+            <form method="post">
+              <input type="hidden" name="document_id" value="{{ doc.id }}">
+              <div class="grid-3">
+                {% for fname, meta in field_labels.items() %}
+                  {% set entry = fmap.get(fname) %}
+                  {% if entry or fname in ('name', 'dob', 'certificate_number', 'annual_income', 'issue_date', 'district') %}
+                  <div class="form-group" style="margin-bottom:8px;">
+                    <label class="form-label" style="display:flex;justify-content:space-between;">
+                      <span>{{ meta.en }}</span>
+                      {% if entry %}
+                        <span class="tabular" style="font-size:0.75rem;color:{% if entry.confidence < 80 %}var(--warn){% else %}var(--ok){% endif %};">
+                          {% if entry.manually_corrected %}Edited{% else %}{{ "%.0f"|format(entry.confidence) }}%{% endif %}
+                        </span>
+                      {% endif %}
+                    </label>
+                    <input class="form-control" type="text" name="field__{{ fname }}" value="{{ entry.value if entry else '' }}" placeholder="Enter {{ meta.en }}">
+                  </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+              <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+                <button type="submit" class="btn btn-secondary btn-sm">Save Manual Corrections</button>
+              </div>
+            </form>
+
+            {% if doc.raw_text %}
+            <details style="margin-top:14px;">
+              <summary style="cursor:pointer;font-size:0.84rem;font-weight:600;color:var(--primary);">View Raw OCR Extracted Text</summary>
+              <pre style="margin:8px 0 0;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.8rem;white-space:pre-wrap;">{{ doc.raw_text }}</pre>
+            </details>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card" style="text-align:center;padding:34px;">
+        <p class="card-muted">No documents uploaded yet. Upload your documents first to review OCR output.</p>
+        <a href="{{ url_for('documents.upload_page', app_id=application.id) }}" class="btn btn-primary">Go to Upload</a>
+      </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>Admin Rule Management &amp; Analytics</h1>
+        <p>Configure government service guidelines, review verification stats, and audit activity.</p>
+      </div>
+      <span class="badge badge-info">Backend: {{ db_mode|upper }}</span>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px;">
+      <div class="stat-card">
+        <div class="stat-value">{{ overview.total_users }}</div>
+        <div class="stat-label">Registered Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ overview.total_applications }}</div>
+        <div class="stat-label">Total Applications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ overview.total_documents }}</div>
+        <div class="stat-label">Uploaded Documents</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color:var(--err);">{{ overview.needs_correction or 0 }}</div>
+        <div class="stat-label">Flagged for Correction</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;">
+      <h2 class="card-title" style="margin-bottom:12px;">Configured Government Service Rules</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Required Docs</th>
+              <th>Income Guideline (₹)</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in overview.services %}
+            <tr>
+              <td>
+                <strong>{{ s.service_name }}</strong>
+                <div style="font-size:0.78rem;color:var(--accent);">{{ s.service_name_ta }}</div>
+              </td>
+              <td class="tabular">{{ s.required_documents|length }}</td>
+              <td colspan="2">
+                <form method="post" style="display:flex;gap:8px;align-items:center;">
+                  <input type="hidden" name="service_id" value="{{ s.id }}">
+                  <input type="number" class="form-control" name="max_income_limit" value="{{ s.max_income_limit|int if s.max_income_limit else '' }}" placeholder="No limit" style="max-width:160px;">
+                  <button type="submit" class="btn btn-secondary btn-sm">Save Rule</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">Recent Applications</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Applicant</th><th>Service</th><th>Score</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              {% for a in overview.recent_applications %}
+              <tr>
+                <td>{{ a.applicant_name or 'Citizen' }}</td>
+                <td>{{ a.service_name or a.title }}</td>
+                <td class="tabular">{{ "%.0f"|format(a.readiness_score or 0) }}%</td>
+                <td><span class="badge badge-{{ a.status }}">{{ a.status.replace('_', ' ') }}</span></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" class="card-muted">No applications yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">Recent Audit Logs</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Action</th><th>Resource</th><th>Timestamp</th></tr>
+            </thead>
+            <tbody>
+              {% for log in overview.recent_logs %}
+              <tr>
+                <td><code>{{ log.action }}</code></td>
+                <td>{{ log.resource_type }}</td>
+                <td style="font-size:0.78rem;color:var(--ink-muted);">{{ (log.created_at or '')[:19].replace('T', ' ') }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="3" class="card-muted">No audit events recorded yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

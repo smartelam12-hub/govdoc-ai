@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Verification Results — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>Verification Report — {{ service.service_name }}</h1>
+        <p>Confidence-aware cross-document check (Rules R001–R008).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <form method="post" action="{{ url_for('verification.run_verification', app_id=application.id) }}">
+          <button type="submit" class="btn btn-secondary">Re-Verify</button>
+        </form>
+        <a href="{{ url_for('verification.download_report', app_id=application.id) }}" class="btn btn-primary">Download PDF Report</a>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <a class="step-tab" href="{{ url_for('documents.upload_page', app_id=application.id) }}">1. Upload Documents</a>
+      <a class="step-tab" href="{{ url_for('documents.ocr_review_page', app_id=application.id) }}">2. OCR Review &amp; Edit</a>
+      <a class="step-tab active" href="{{ url_for('verification.results_page', app_id=application.id) }}">3. Verification Results</a>
+      <a class="step-tab" href="{{ url_for('verification.checklist_page', app_id=application.id) }}">4. Correction Checklist</a>
+      <a class="step-tab" href="{{ url_for('assistant.assistant_page', app_id=application.id) }}">5. Tamil AI Assistant</a>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px;">
+      <div class="stat-card">
+        <div class="stat-value">{{ "%.0f"|format(application.readiness_score or 0) }}%</div>
+        <div class="stat-label">Readiness Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color:var(--ok);">{{ counts.matches }}</div>
+        <div class="stat-label">Checks Matched</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color:var(--err);">{{ counts.errors }}</div>
+        <div class="stat-label">Corrections Required</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color:var(--warn);">{{ counts.warnings }}</div>
+        <div class="stat-label">Manual Review Items</div>
+      </div>
+    </div>
+
+    {% if application.ai_summary_ta or application.ai_summary_en %}
+    <div class="card" style="margin-bottom:22px;border-left:4px solid var(--accent);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 class="card-title" style="margin:0;">AI Explanation (தமிழ் &amp; English)</h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick='speakText({{ (application.ai_summary_ta or "")|tojson }}, "ta")'>🔊 Listen in Tamil</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick='speakText({{ (application.ai_summary_en or "")|tojson }}, "en")'>🔊 English</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="stopSpeech()">Stop</button>
+        </div>
+      </div>
+      <p style="margin:0 0 8px;font-weight:600;color:var(--primary);font-size:0.98rem;">{{ application.ai_summary_ta }}</p>
+      <p class="card-muted" style="margin:0;">{{ application.ai_summary_en }}</p>
+    </div>
+    {% endif %}
+
+    {% if matrix %}
+    <div class="card" style="margin-bottom:22px;">
+      <h2 class="card-title" style="margin-bottom:12px;">Cross-Document Comparison Matrix</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Applicant Name</th>
+              <th>Date of Birth</th>
+              <th>District</th>
+              <th>OCR Conf.</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in matrix %}
+            <tr>
+              <td>
+                <strong>{{ row.label_en }}</strong>
+                <div style="font-size:0.78rem;color:var(--accent);">{{ row.label_ta }}</div>
+              </td>
+              <td>{{ row.name }}</td>
+              <td class="tabular">{{ row.dob }}</td>
+              <td>{{ row.district }}</td>
+              <td class="tabular">
+                <span class="badge {% if row.avg_confidence >= 80 %}badge-ok{% else %}badge-warn{% endif %}">{{ "%.0f"|format(row.avg_confidence) }}%</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:12px;">Rule-by-Rule Verification Findings</h2>
+      {% if results %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Document</th>
+              <th>Status</th>
+              <th>Explanation (தமிழ் &amp; English)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in results %}
+            <tr>
+              <td><code>{{ r.rule_id }}</code></td>
+              <td>{{ doc_label(r.document_type, 'en') if r.document_type else 'Cross-Doc' }}</td>
+              <td><span class="badge badge-{{ r.status|lower }}">{{ r.status }}</span></td>
+              <td>
+                <div style="font-weight:600;color:var(--ink);">{{ r.explanation_ta }}</div>
+                <div style="font-size:0.83rem;color:var(--ink-muted);margin-top:2px;">{{ r.explanation_en }}</div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="card-muted" style="margin:0;">No verification run yet. Click <strong>Re-Verify</strong> above after uploading documents.</p>
+      {% endif %}
+    </div>
+
+    <div class="alert alert-warning" style="margin-top:18px;">
+      <strong>Disclaimer:</strong> Passing these automated checks does NOT certify official document authenticity or Tamil Nadu Government approval. Always verify against original certificates before final submission.
+    </div>
+  </div>
+</main>
+{% endblock %}

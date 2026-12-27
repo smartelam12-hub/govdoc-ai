@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>Welcome back, {{ session.get('full_name', 'Citizen') }}</h1>
+        <p>Manage your document checks, review OCR extractions, and track correction checklists.</p>
+      </div>
+      <a href="{{ url_for('applications.new_application') }}" class="btn btn-primary">+ New Verification Check</a>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:24px;">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.total_apps }}</div>
+        <div class="stat-label">Applications Created</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.total_docs }}</div>
+        <div class="stat-label">Documents Processed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color:var(--err);">{{ stats.total_errors }}</div>
+        <div class="stat-label">Errors Flagged</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color:var(--ok);">{{ stats.verified_apps }}</div>
+        <div class="stat-label">Checks Passed</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 class="card-title" style="margin:0;">Your Applications</h2>
+      </div>
+
+      {% if applications %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th>Service</th>
+              <th>Documents</th>
+              <th>Readiness</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for app in applications %}
+            <tr>
+              <td>
+                <strong>{{ app.title or app.service_name }}</strong>
+                <div style="font-size:0.78rem;color:var(--ink-muted);">{{ app.created_at[:10] }}</div>
+              </td>
+              <td>
+                {{ app.service_name }}
+                <div style="font-size:0.78rem;color:var(--accent);">{{ app.service_name_ta }}</div>
+              </td>
+              <td class="tabular">{{ app.doc_count }}</td>
+              <td class="tabular"><strong>{{ "%.0f"|format(app.readiness_score or 0) }}%</strong></td>
+              <td><span class="badge badge-{{ app.status }}">{{ app.status.replace('_', ' ') }}</span></td>
+              <td>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn btn-secondary btn-sm" href="{{ url_for('documents.upload_page', app_id=app.id) }}">Upload</a>
+                  <a class="btn btn-primary btn-sm" href="{{ url_for('verification.results_page', app_id=app.id) }}">Results</a>
+                  <form method="post" action="{{ url_for('applications.delete_application', app_id=app.id) }}" onsubmit="return confirm('Delete this application and all uploaded files?');" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div style="text-align:center;padding:34px 16px;">
+        <p class="card-muted" style="margin:0 0 14px;">No applications yet. Choose a Tamil Nadu government service to start checking documents.</p>
+        <a href="{{ url_for('applications.new_application') }}" class="btn btn-primary">Select Government Service</a>
+      </div>
+      {% endif %}
+    </div>
+
+    <h2 style="font-size:1.15rem;color:var(--primary);margin:0 0 12px;">Quick Start Services</h2>
+    <div class="grid-3">
+      {% for s in services[:3] %}
+      <div class="card">
+        <h3 class="card-title">{{ s.service_name }}</h3>
+        <div style="font-size:0.84rem;color:var(--accent);margin-bottom:8px;">{{ s.service_name_ta }}</div>
+        <p class="card-muted" style="margin:0 0 12px;">{{ s.description }}</p>
+        <form method="post" action="{{ url_for('applications.new_application') }}">
+          <input type="hidden" name="service_id" value="{{ s.id }}">
+          <button type="submit" class="btn btn-secondary btn-sm">Start {{ s.service_name }} &rarr;</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Login — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="auth-wrap card">
+      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">Sign in to GovDoc AI</h1>
+      <p class="card-muted" style="margin:0 0 20px;">Access your document verification dashboard.</p>
+
+      <form method="post">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-control" id="email" name="email" type="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" required placeholder="Enter password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+      </form>
+
+      {% if db_mode == 'local' %}
+      <div style="margin-top:18px;padding:12px;background:var(--surface-alt);border-radius:var(--radius-sm);font-size:0.83rem;">
+        <div style="font-weight:700;margin-bottom:6px;">Local Demo Accounts</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCreds('student@govdoc.demo','Demo@1234')">Fill Student Demo</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCreds('admin@govdoc.demo','Admin@1234')">Fill Admin Demo</button>
+        </div>
+      </div>
+      {% endif %}
+
+      <p class="card-muted" style="margin:16px 0 0;text-align:center;">
+        New user? <a href="{{ url_for('auth.register_page') }}">Create an account</a>
+      </p>
+    </div>
+  </div>
+</main>
+{% endblock %}

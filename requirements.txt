@@ -1,0 +1,22 @@
+# Core Web Framework
+Flask>=3.0.0
+python-dotenv>=1.0.1
+pydantic>=2.7.0
+
+# Cloud Database & Auth (Supabase)
+supabase>=2.6.0
+
+# Image & PDF Processing
+opencv-python-headless>=4.9.0
+Pillow>=10.3.0
+PyMuPDF>=1.24.0
+numpy>=1.26.0
+
+# Fuzzy Matching & NLP
+rapidfuzz>=3.9.0
+
+# PDF Verification Reports
+reportlab>=4.2.0
+
+# Testing
+pytest>=8.2.0

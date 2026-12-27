@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Upload Documents — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>{{ service.service_name }}</h1>
+        <p>{{ service.service_name_ta }} &middot; Upload PDF, JPG, or PNG copies (max {{ max_mb }} MB each).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <form method="post" action="{{ url_for('documents.load_sample_documents', app_id=application.id) }}">
+          <button type="submit" class="btn btn-secondary">Load Demo Student Docs</button>
+        </form>
+        <form method="post" action="{{ url_for('verification.run_verification', app_id=application.id) }}">
+          <button type="submit" class="btn btn-primary">Run AI Verification &rarr;</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <a class="step-tab active" href="{{ url_for('documents.upload_page', app_id=application.id) }}">1. Upload Documents</a>
+      <a class="step-tab" href="{{ url_for('documents.ocr_review_page', app_id=application.id) }}">2. OCR Review &amp; Edit</a>
+      <a class="step-tab" href="{{ url_for('verification.results_page', app_id=application.id) }}">3. Verification Results</a>
+      <a class="step-tab" href="{{ url_for('verification.checklist_page', app_id=application.id) }}">4. Correction Checklist</a>
+      <a class="step-tab" href="{{ url_for('assistant.assistant_page', app_id=application.id) }}">5. Tamil AI Assistant</a>
+    </div>
+
+    <div class="grid-2">
+      {% for req in required_docs %}
+        {% set uploaded = uploaded_by_type.get(req.document_type) %}
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <div>
+              <h3 class="card-title" style="margin:0;">{{ req.display_name }}</h3>
+              <div style="font-size:0.84rem;color:var(--accent);font-weight:500;">{{ req.display_name_ta }}</div>
+            </div>
+            {% if uploaded %}
+              <span class="badge badge-ok">Uploaded</span>
+            {% elif req.is_mandatory %}
+              <span class="badge badge-err">Required</span>
+            {% else %}
+              <span class="badge badge-info">Optional</span>
+            {% endif %}
+          </div>
+
+          {% if uploaded %}
+            <div style="padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.83rem;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <strong>{{ uploaded.original_filename }}</strong>
+                <span class="tabular">Conf: <strong>{{ "%.0f"|format(uploaded.avg_confidence or 0) }}%</strong></span>
+              </div>
+              <div style="color:var(--ink-muted);margin-top:3px;">
+                Engine: {{ uploaded.ocr_engine or 'processed' }} &middot;
+                <a href="{{ url_for('documents.preview_document', doc_id=uploaded.id) }}" target="_blank">Preview private file</a>
+              </div>
+            </div>
+          {% endif %}
+
+          <form method="post" enctype="multipart/form-data">
+            <input type="hidden" name="document_type" value="{{ req.document_type }}">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input class="form-control" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required style="flex:1;min-width:180px;padding:6px;">
+              <button type="submit" class="btn btn-secondary btn-sm">{% if uploaded %}Replace{% else %}Upload{% endif %}</button>
+            </div>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="alert alert-info" style="margin-top:20px;">
+      <strong>Privacy Notice:</strong> Uploaded files are validated using magic-byte signatures, stored privately (never via public URLs), and sensitive identifiers like Aadhaar and bank account numbers are masked automatically.
+    </div>
+  </div>
+</main>
+{% endblock %}

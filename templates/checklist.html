@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Correction Checklist — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>Personalized Correction Checklist</h1>
+        <p>{{ service.service_name }} &middot; Complete these actions before submitting on the official portal.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="{{ url_for('verification.download_report', app_id=application.id) }}" class="btn btn-primary">Download PDF Report</a>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <a class="step-tab" href="{{ url_for('documents.upload_page', app_id=application.id) }}">1. Upload Documents</a>
+      <a class="step-tab" href="{{ url_for('documents.ocr_review_page', app_id=application.id) }}">2. OCR Review &amp; Edit</a>
+      <a class="step-tab" href="{{ url_for('verification.results_page', app_id=application.id) }}">3. Verification Results</a>
+      <a class="step-tab active" href="{{ url_for('verification.checklist_page', app_id=application.id) }}">4. Correction Checklist</a>
+      <a class="step-tab" href="{{ url_for('assistant.assistant_page', app_id=application.id) }}">5. Tamil AI Assistant</a>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>Completion Progress</strong>
+        <span id="checklist-progress-label" class="tabular" style="font-size:0.88rem;color:var(--primary);font-weight:700;">
+          {{ done_count }} / {{ items|length }} completed ({{ progress_pct }}%)
+        </span>
+      </div>
+      <div class="progress">
+        <div id="checklist-progress-bar" class="progress-bar" style="width:{{ progress_pct }}%;"></div>
+      </div>
+    </div>
+
+    {% if items %}
+      {% for item in items %}
+        <div id="task-{{ item.id }}" class="checklist-item {% if item.completed %}done{% endif %}">
+          <input type="checkbox" {% if item.completed %}checked{% endif %} onchange="toggleChecklistItem('{{ application.id }}', '{{ item.id }}', this)">
+          <div style="flex:1;">
+            <div class="task-text" style="font-weight:600;color:var(--primary);">{{ item.task_description_ta }}</div>
+            <div class="task-text card-muted">{{ item.task_description_en }}</div>
+          </div>
+          <span class="badge badge-{{ item.priority }}">{{ item.priority }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card" style="text-align:center;padding:34px;">
+        <h3 class="card-title" style="color:var(--ok);">No pending corrections!</h3>
+        <p class="card-muted" style="margin:6px 0 0;">All automated checks passed. Please review your original documents once before applying.</p>
+      </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

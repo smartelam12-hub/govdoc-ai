@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Tamil AI Assistant — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="page-header">
+      <div>
+        <h1>Tamil &amp; English AI Assistant</h1>
+        <p>Ask questions grounded directly in your {{ service.service_name }} verification findings.</p>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <a class="step-tab" href="{{ url_for('documents.upload_page', app_id=application.id) }}">1. Upload Documents</a>
+      <a class="step-tab" href="{{ url_for('documents.ocr_review_page', app_id=application.id) }}">2. OCR Review &amp; Edit</a>
+      <a class="step-tab" href="{{ url_for('verification.results_page', app_id=application.id) }}">3. Verification Results</a>
+      <a class="step-tab" href="{{ url_for('verification.checklist_page', app_id=application.id) }}">4. Correction Checklist</a>
+      <a class="step-tab active" href="{{ url_for('assistant.assistant_page', app_id=application.id) }}">5. Tamil AI Assistant</a>
+    </div>
+
+    <div class="card">
+      <div id="chat-box" class="chat-box">
+        <div class="msg msg-ai">
+          <div style="font-weight:600;">வணக்கம்! உங்கள் {{ service.service_name_ta }} ஆவணச் சரிபார்ப்பு முடிவுகளைப் பற்றி தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்.</div>
+          <div class="msg-meta">Hello! Ask me about missing documents, name mismatches, income/date checks, or your next correction steps.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="askQuickPrompt('{{ application.id }}', '{{ current_lang }}', 'பெயர் வேறுபாடு உள்ளதா? (Name mismatch?)')">Name mismatch?</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="askQuickPrompt('{{ application.id }}', '{{ current_lang }}', 'எந்த ஆவணம் இல்லை? (Missing documents?)')">Missing documents?</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="askQuickPrompt('{{ application.id }}', '{{ current_lang }}', 'வருமானம் மற்றும் தேதி நிலை? (Income & date?)')">Income &amp; date?</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="askQuickPrompt('{{ application.id }}', '{{ current_lang }}', 'அடுத்து என்ன செய்ய வேண்டும்? (Next steps?)')">Next steps?</button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); sendAssistantMessage('{{ application.id }}', '{{ current_lang }}');" style="display:flex;gap:8px;">
+        <input id="assistant-input" class="form-control" type="text" placeholder="Type your question in Tamil or English...">
+        <button type="submit" class="btn btn-primary">Ask AI</button>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}

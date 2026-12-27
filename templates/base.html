@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GovDoc AI — Tamil Nadu Government Document Assistant{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">GD</span>
+        <span>
+          GovDoc AI
+          <span class="brand-sub">{% if current_lang == 'ta' %}அரசு ஆவணச் சரிபார்ப்பு உதவியாளர்{% else %}TN Document Verification Assistant{% endif %}</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        {% if session.get('user_id') %}
+          <a class="nav-link" href="{{ url_for('applications.dashboard') }}">Dashboard</a>
+          <a class="nav-link" href="{{ url_for('applications.new_application') }}">New Check</a>
+          {% if session.get('role') == 'admin' %}
+            <a class="nav-link" href="{{ url_for('applications.admin_dashboard') }}">Admin</a>
+          {% endif %}
+          <div class="lang-switch" title="Preferred language">
+            <a href="{{ url_for('auth.set_language', lang='ta') }}" class="{% if current_lang == 'ta' %}active{% endif %}">தமிழ்</a>
+            <a href="{{ url_for('auth.set_language', lang='en') }}" class="{% if current_lang == 'en' %}active{% endif %}">EN</a>
+          </div>
+          <form action="{{ url_for('auth.logout') }}" method="post" style="display:inline;margin:0;">
+            <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+          </form>
+        {% else %}
+          <div class="lang-switch" title="Preferred language">
+            <a href="{{ url_for('auth.set_language', lang='ta') }}" class="{% if current_lang == 'ta' %}active{% endif %}">தமிழ்</a>
+            <a href="{{ url_for('auth.set_language', lang='en') }}" class="{% if current_lang == 'en' %}active{% endif %}">EN</a>
+          </div>
+          <a class="nav-link" href="{{ url_for('auth.login_page') }}">Login</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register_page') }}">Create Account</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="wrap" style="padding-top:16px;">
+        {% for category, msg in messages %}
+          <div class="alert alert-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block body %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>GovDoc AI</strong> — Confidence-Aware Multilingual Document Verification Prototype.
+        <span class="badge badge-info" style="margin-left:6px;">DB: {{ db_mode|upper }}</span>
+      </div>
+      <div>
+        Pre-submission guidance only. Not an official Tamil Nadu Government portal or approval.
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
