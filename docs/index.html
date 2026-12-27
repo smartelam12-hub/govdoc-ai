@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GovDoc AI — Tamil Nadu Government Document Assistant</title>
+  <meta name="description" content="Bilingual Tamil & English government document verification assistant using OCR, NLP, and cross-document AI rules.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">GD</span>
+        <span>
+          GovDoc AI
+          <span class="brand-sub" id="brand-sub">அரசு ஆவணச் சரிபார்ப்பு உதவியாளர்</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="#demo">Live Demo</a>
+        <a class="nav-link" href="#pipeline">Pipeline</a>
+        <a class="nav-link" href="#services">Services</a>
+        <div class="lang-switch" title="Language">
+          <a href="#" id="btn-ta" class="active" onclick="setLang('ta');return false;">தமிழ்</a>
+          <a href="#" id="btn-en" onclick="setLang('en');return false;">EN</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/smartelam12-hub/govdoc-ai" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">GitHub Pages Preview · Tamil Nadu · OCR + NLP + AI</div>
+        <h1 id="hero-title">விண்ணப்பிக்கும் முன் உங்கள் அரசு ஆவணங்களைத் துல்லியமாகச் சரிபார்க்கவும்</h1>
+        <p class="lead" id="hero-lead">
+          GovDoc AI extracts key details from uploaded PDFs and photos, cross-checks names, dates, income and validity across required documents, flags low-confidence scans for review, and generates a personalized Tamil &amp; English correction checklist.
+        </p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary btn-lg">Try Interactive Demo</a>
+          <a href="https://render.com/deploy?repo=https://github.com/smartelam12-hub/govdoc-ai" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">Deploy Full Flask App on Render</a>
+        </div>
+      </div>
+
+      <div class="hero-preview" aria-label="Sample verification preview">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong>Scholarship Analysis</strong>
+          <span class="badge badge-err">Needs Correction</span>
+        </div>
+        <div class="preview-row"><span>Aadhaar Card</span><span class="badge badge-ok">Matched</span></div>
+        <div class="preview-row"><span>Community Certificate</span><span class="badge badge-ok">Matched</span></div>
+        <div class="preview-row"><span>Income Certificate</span><span class="badge badge-warn">Name variation</span></div>
+        <div class="preview-row"><span>Bank Passbook</span><span class="badge badge-ok">Matched</span></div>
+        <div class="preview-row"><span>Passport Photograph</span><span class="badge badge-err">Missing</span></div>
+        <div class="preview-ta">
+          <strong>தமிழ் AI விளக்கம்:</strong> உங்கள் வருமானச் சான்றிதழில் உள்ள பெயர் ஆதார் அட்டையுடன் சிறிய வேறுபாட்டுடன் உள்ளது. பாஸ்போர்ட் அளவு புகைப்படத்தையும் பதிவேற்றவும்.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Client-Side Verification Demo -->
+  <section class="section" id="demo">
+    <div class="wrap">
+      <h2>Interactive Verification Simulator</h2>
+      <p class="section-sub">Edit the sample Income Certificate name or toggle the photograph below to see how the cross-document fuzzy matching &amp; Tamil explanation engine reacts right in your browser.</p>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3 class="card-title">Sample Student Inputs (Fictional Data)</h3>
+          <div class="form-group">
+            <label class="form-label" for="aadhaar-name">Aadhaar Card Name (Anchor)</label>
+            <input class="form-control" id="aadhaar-name" value="ARUN KUMAR">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="income-name">Income Certificate Name</label>
+            <input class="form-control" id="income-name" value="ARUN KUMER">
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="income-amount">Annual Income (₹)</label>
+              <input class="form-control" id="income-amount" type="number" value="85000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cert-conf">Cert. No. OCR Confidence (%)</label>
+              <input class="form-control" id="cert-conf" type="number" min="0" max="100" value="68">
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
+            <input type="checkbox" id="photo-uploaded" style="width:17px;height:17px;accent-color:var(--primary);">
+            Passport-Size Photograph uploaded
+          </label>
+          <button type="button" class="btn btn-primary" onclick="runDemoCheck()">Run Verification Check</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <h3 class="card-title" style="margin:0;">Verification Output</h3>
+            <span id="demo-status-badge" class="badge badge-err">Needs Correction</span>
+          </div>
+          <div style="display:flex;gap:16px;margin-bottom:12px;">
+            <div class="stat-card" style="flex:1;padding:12px;">
+              <div class="stat-value" id="demo-score" style="font-size:1.5rem;">72%</div>
+              <div class="stat-label">Readiness Score</div>
+            </div>
+            <div class="stat-card" style="flex:1;padding:12px;">
+              <div class="stat-value" id="demo-sim" style="font-size:1.5rem;">90%</div>
+              <div class="stat-label">Name Similarity</div>
+            </div>
+          </div>
+          <div id="demo-findings"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="speakSummary('ta')">🔊 Listen in Tamil</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="speakSummary('en')">🔊 English</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stopSpeech()">Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Note:</strong> This GitHub Pages site is a static frontend preview. For real PDF/image uploads, OpenCV preprocessing, OCR extraction, Supabase cloud storage, authentication, and downloadable PDF reports, run the Flask app locally or click <strong>Deploy Full Flask App on Render</strong> above.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline" style="background:var(--surface);border-top:1px solid var(--border);">
+    <div class="wrap">
+      <h2>5-Stage Verification Pipeline</h2>
+      <p class="section-sub">A local-first, confidence-aware framework designed to reduce false mismatch alerts.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge badge-info" style="margin-bottom:10px;">Stage 1 &amp; 2</div>
+          <h3 class="card-title">OpenCV Preprocessing &amp; OCR</h3>
+          <p class="card-muted" style="margin:0;">Denoises, deskews and enhances scans before extracting Tamil &amp; English text with per-field confidence scores.</p>
+        </div>
+        <div class="card">
+          <div class="badge badge-info" style="margin-bottom:10px;">Stage 3 &amp; 4</div>
+          <h3 class="card-title">NLP Extraction &amp; 8-Rule Engine</h3>
+          <p class="card-muted" style="margin:0;">Extracts names, DOB, certificate numbers, income and IFSC codes, then checks rules R001–R008 with fuzzy matching and SHA-256 duplicate detection.</p>
+        </div>
+        <div class="card">
+          <div class="badge badge-info" style="margin-bottom:10px;">Stage 5</div>
+          <h3 class="card-title">Grounded Tamil AI Explanation</h3>
+          <p class="card-muted" style="margin:0;">Explains verified discrepancies in simple Tamil and English with voice read-aloud, interactive checklist and downloadable PDF report.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <h2>Supported Tamil Nadu Government Services</h2>
+      <p class="section-sub">Pre-configured document checklists and validation rules in the Flask + Supabase backend.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="card-title">Post-Matric Scholarship</h3>
+          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">கல்வி உதவித்தொகை</div>
+          <p class="card-muted" style="margin:0;">Aadhaar, Community, Income, Mark Sheet, Bank Passbook, Passport Photo (6 docs).</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Income Certificate</h3>
+          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">வருமானச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0;">Aadhaar, Smart Ration Card, Income/Salary Proof, Passport Photo (4 docs).</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Community Certificate</h3>
+          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">சாதிச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0;">Aadhaar, Transfer Certificate, Parent Community Proof, Ration Card, Photo (5 docs).</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Nativity Certificate</h3>
+          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">வசிப்பிடச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0;">Aadhaar, School TC/Bonafide, Ration Card, Passport Photo (4 docs).</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">First Graduate Certificate</h3>
+          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">முதல் பட்டதாரிச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0;">Aadhaar, Transfer Certificate, Mark Sheet, Ration Card, Passport Photo (5 docs).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>GovDoc AI</strong> — Open-source academic prototype on <a href="https://github.com/smartelam12-hub/govdoc-ai">GitHub</a>.</div>
+      <div>Pre-submission guidance only. Not an official Tamil Nadu Government portal or approval.</div>
+    </div>
+  </footer>
+
+  <script>
+    let lastTa = "";
+    let lastEn = "";
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-ta").classList.toggle("active", lang === "ta");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("brand-sub").textContent =
+        lang === "ta" ? "அரசு ஆவணச் சரிபார்ப்பு உதவியாளர்" : "TN Document Verification Assistant";
+      document.getElementById("hero-title").textContent =
+        lang === "ta"
+          ? "விண்ணப்பிக்கும் முன் உங்கள் அரசு ஆவணங்களைத் துல்லியமாகச் சரிபார்க்கவும்"
+          : "Verify government documents before you apply — explained in Tamil and English";
+    }
+
+    function similarity(a, b) {
+      a = (a || "").toLowerCase().replace(/\s+/g, " ").trim();
+      b = (b || "").toLowerCase().replace(/\s+/g, " ").trim();
+      if (!a || !b) return 0;
+      if (a === b) return 100;
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+      }
+      return Math.round((1 - dp[m][n] / Math.max(m, n)) * 100);
+    }
+
+    function runDemoCheck() {
+      const aName = document.getElementById("aadhaar-name").value;
+      const iName = document.getElementById("income-name").value;
+      const income = Number(document.getElementById("income-amount").value || 0);
+      const conf = Number(document.getElementById("cert-conf").value || 0);
+      const hasPhoto = document.getElementById("photo-uploaded").checked;
+
+      const sim = similarity(aName, iName);
+      const findings = [];
+      let errors = 0, warnings = 0;
+
+      if (!hasPhoto) {
+        errors++;
+        findings.push({
+          cls: "badge-err", status: "MISSING", rule: "R001",
+          ta: "பாஸ்போர்ட் அளவு புகைப்படம் பதிவேற்றப்படவில்லை.",
+          en: "Mandatory Passport-Size Photograph is missing."
+        });
+      }
+      if (sim >= 95) {
+        findings.push({
+          cls: "badge-ok", status: "MATCH", rule: "R002",
+          ta: `பெயர் பொருந்துகிறது (${sim}% ஒற்றுமை).`,
+          en: `Name matches across Aadhaar and Income Certificate (${sim}% similarity).`
+        });
+      } else if (sim >= 80) {
+        warnings++;
+        findings.push({
+          cls: "badge-warn", status: "REVIEW", rule: "R002",
+          ta: `பெயரில் சிறிய எழுத்து வேறுபாடு உள்ளது (${sim}%). சரிபார்க்கவும்.`,
+          en: `Minor spelling variation in name (${sim}% match). Manual review recommended.`
+        });
+      } else {
+        errors++;
+        findings.push({
+          cls: "badge-err", status: "MISMATCH", rule: "R002",
+          ta: `ஆதார் மற்றும் வருமானச் சான்றிதழில் பெயர் பொருந்தவில்லை (${sim}%).`,
+          en: `Name mismatch between Aadhaar and Income Certificate (${sim}% match).`
+        });
+      }
+
+      if (income > 250000) {
+        warnings++;
+        findings.push({
+          cls: "badge-warn", status: "REVIEW", rule: "R005",
+          ta: `ஆண்டு வருமானம் ₹${income.toLocaleString()} வழிகாட்டுதல் வரம்பை (₹2,50,000) விட அதிகமாக உள்ளது.`,
+          en: `Annual income ₹${income.toLocaleString()} exceeds reference guideline ₹2,50,000.`
+        });
+      } else {
+        findings.push({
+          cls: "badge-ok", status: "MATCH", rule: "R005",
+          ta: `ஆண்டு வருமானம் ₹${income.toLocaleString()} வரம்பிற்குள் உள்ளது.`,
+          en: `Annual income ₹${income.toLocaleString()} is within the guideline.`
+        });
+      }
+
+      if (conf < 80) {
+        warnings++;
+        findings.push({
+          cls: "badge-warn", status: "REVIEW", rule: "R008",
+          ta: `சான்றிதழ் எண் OCR தெளிவுத்தன்மை குறைவாக உள்ளது (${conf}%). நேரில் சரிபார்க்கவும்.`,
+          en: `Low OCR confidence (${conf}%) on certificate number. Verify manually.`
+        });
+      }
+
+      const score = Math.max(0, Math.min(100, Math.round(100 - errors * 18 - warnings * 6)));
+      document.getElementById("demo-score").textContent = score + "%";
+      document.getElementById("demo-sim").textContent = sim + "%";
+
+      const badge = document.getElementById("demo-status-badge");
+      if (errors > 0) {
+        badge.className = "badge badge-err";
+        badge.textContent = "Needs Correction";
+      } else if (warnings > 0) {
+        badge.className = "badge badge-warn";
+        badge.textContent = "Review Required";
+      } else {
+        badge.className = "badge badge-ok";
+        badge.textContent = "Checks Passed";
+      }
+
+      document.getElementById("demo-findings").innerHTML = findings.map(f => `
+        <div class="preview-row" style="align-items:flex-start;gap:10px;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+            <code>${f.rule}</code>
+            <span class="badge ${f.cls}">${f.status}</span>
+          </div>
+          <div style="font-weight:600;color:var(--primary);font-size:0.86rem;">${f.ta}</div>
+          <div style="font-size:0.8rem;color:var(--ink-muted);">${f.en}</div>
+        </div>
+      `).join("");
+
+      lastTa = findings.map(f => f.ta).join(" ");
+      lastEn = findings.map(f => f.en).join(" ");
+    }
+
+    function speakSummary(lang) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lang === "ta" ? lastTa : lastEn);
+      u.lang = lang === "ta" ? "ta-IN" : "en-IN";
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    runDemoCheck();
+  </script>
+</body>
+</html>
