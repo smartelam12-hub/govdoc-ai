@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — GovDoc AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Arima:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="gov-tricolor" aria-hidden="true"></div>
+
+  <!-- Accessibility & Language Utility Bar -->
+  <div class="gov-utility">
+    <div class="wrap gov-utility-inner">
+      <div class="gov-utility-left">
+        <span>Tamil Nadu Citizen Document Pre-Verification Service</span>
+      </div>
+      <div class="gov-utility-right">
+        <span aria-label="Text size controls">
+          <button type="button" class="font-btn" onclick="changeFontSize(-1)" title="Decrease text size">A-</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(0)" title="Default text size">A</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(1)" title="Increase text size">A+</button>
+        </span>
+        <div class="lang-switch" title="Preferred language">
+          <a href="../register.html" class="">தமிழ்</a>
+          <a href="#" class="active">English</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Header -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="../static/images/tn-logo.png" alt="Portal Logo" style="height:56px;width:56px;object-fit:contain;flex-shrink:0;">
+        <span>
+          <span class="brand-title">GovDoc AI Portal</span>
+          <span class="brand-sub">Document Verification &amp; Citizen Assistance Portal (Independent Guidance Tool)</span>
+        </span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        
+          <a class="btn btn-secondary btn-sm" href="login.html">Citizen Login</a>
+          <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+        
+      </div>
+    </div>
+
+    <div class="gov-nav-bar">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="btn btn-ghost btn-sm" id="menuToggle" aria-label="Toggle menu" style="display:none;color:#fff;">☰ Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="scholarships.html">Scholarships</a>
+          <a class="nav-link" href="eligibility-check.html">Eligibility Check</a>
+          <a class="nav-link" href="index.html#services">Services</a>
+          
+            <a class="nav-link" href="register.html">Document Checklist</a>
+            <a class="nav-link" href="login.html">Login</a>
+          
+          <a class="nav-link" href="contact.html">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="gov-notice">
+    <div class="wrap">
+      <strong>Important Notice:</strong>
+      
+        This is a pre-submission document verification assistant only. It does not issue official certificates or government approvals.
+      
+    </div>
+  </div>
+  
+
+  
+    
+  
+
+  <main id="main-content" class="page-main">
+    
+<main class="page-main">
+  <div class="wrap">
+    <div class="auth-wrap card" style="max-width:540px;">
+      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.55rem;">
+        Citizen Registration
+      </h1>
+      <p class="card-muted" style="margin:0 0 18px;">
+        
+          Enter your details, click <strong>Get OTP</strong> next to your email, verify the OTP sent to your mail, and complete registration.
+        
+      </p>
+
+      <div id="reg-status" style="display:none;"></div>
+
+      <form id="registerForm" onsubmit="return handleFinalRegister(event);">
+        <div class="form-group">
+          <label class="form-label" for="full_name">
+            Full Name *
+          </label>
+          <input class="form-control" id="full_name" name="full_name" type="text" required placeholder="e.g., Siva K">
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="city">
+              City / District *
+            </label>
+            <input class="form-control" id="city" name="city" type="text" required placeholder="e.g., Chennai">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="village">
+              Village / Town *
+            </label>
+            <input class="form-control" id="village" name="village" type="text" required placeholder="e.g., Ambattur">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="mobile">
+            Mobile Number (10 Digits) *
+          </label>
+          <input class="form-control tabular" id="mobile" name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">
+            Email Address *
+          </label>
+          <div style="display:flex;gap:8px;align-items:stretch;">
+            <input class="form-control" id="email" name="email" type="email" required placeholder="name@gmail.com" style="flex:1;">
+            <button type="button" id="btnGetOtp" class="btn btn-secondary" onclick="sendRegOtp()" style="white-space:nowrap;flex-shrink:0;">
+              Get OTP
+            </button>
+          </div>
+        </div>
+
+        <div id="otpSection" class="form-group" style="display:none;padding:12px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);">
+          <label class="form-label" for="otp_code">
+            Enter 6-Digit OTP sent to Email *
+          </label>
+          <div style="display:flex;gap:8px;align-items:stretch;">
+            <input class="form-control tabular" id="otp_code" name="otp_code" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="flex:1;letter-spacing:0.25em;font-weight:700;text-align:center;">
+            <button type="button" id="btnVerifyOtp" class="btn btn-primary" onclick="verifyRegOtp()" style="white-space:nowrap;flex-shrink:0;">
+              Verify OTP
+            </button>
+          </div>
+          <div id="otpHint" style="font-size:0.8rem;color:var(--ink-muted);margin-top:6px;"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="preferred_language">
+            Preferred Language
+          </label>
+          <select class="form-control" id="preferred_language" name="preferred_language">
+            <option value="ta">தமிழ் (Tamil + English)</option>
+            <option value="en">English (with Tamil support)</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btnRegister" class="btn btn-primary btn-lg" style="width:100%;opacity:0.55;cursor:not-allowed;" disabled>
+          Register (Verify OTP First)
+        </button>
+      </form>
+
+      <div style="display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--ink-muted);font-size:0.78rem;">
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span>OR</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+
+      <a href="#" class="btn btn-secondary" style="width:100%;gap:10px;">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+        </svg>
+        <span>Sign up directly with Google (Gmail)</span>
+      </a>
+
+      <p class="card-muted" style="margin:16px 0 0;text-align:center;">
+        Already registered? <a href="login.html">Login here</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<script>
+let otpVerified = false;
+
+function showRegStatus(type, msg) {
+  const el = document.getElementById('reg-status');
+  el.style.display = 'block';
+  el.className = 'alert alert-' + type;
+  el.textContent = msg;
+}
+
+async function sendRegOtp() {
+  const fullName = document.getElementById('full_name').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const village = document.getElementById('village').value.trim();
+  const mobile = document.getElementById('mobile').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const lang = document.getElementById('preferred_language').value;
+
+  if (!fullName || !city || !village) {
+    showRegStatus('error', 'Please fill Name, City, and Village first.');
+    return;
+  }
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    showRegStatus('error', 'Please enter a valid 10-digit mobile number.');
+    return;
+  }
+  if (!email || !email.includes('@')) {
+    showRegStatus('error', 'Please enter a valid email address.');
+    return;
+  }
+
+  const btn = document.getElementById('btnGetOtp');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  try {
+    const resp = await fetch('/api/auth/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        identifier: email,
+        full_name: fullName,
+        purpose: 'register',
+        preferred_language: lang,
+      }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      showRegStatus('error', data.error || 'Could not send OTP.');
+      btn.disabled = false;
+      btn.textContent = 'Get OTP';
+      return;
+    }
+
+    document.getElementById('otpSection').style.display = 'block';
+    const hint = document.getElementById('otpHint');
+    if (data.demo_otp) {
+      hint.innerHTML = 'Local OTP Code: <strong>' + data.demo_otp + '</strong> (configure SMTP in <code>.env</code> for real Gmail delivery)';
+      showRegStatus('success', 'OTP generated for ' + email + '. Enter it below to verify.');
+    } else {
+      hint.textContent = 'Check your email inbox (and spam folder) for the 6-digit OTP.';
+      showRegStatus('success', 'OTP sent to ' + email + '. Enter it below to verify.');
+    }
+    btn.textContent = 'Resend OTP';
+    btn.disabled = false;
+  } catch (err) {
+    showRegStatus('error', 'Could not reach the OTP mail server. Make sure the Flask backend is running.');
+    btn.disabled = false;
+    btn.textContent = 'Get OTP';
+  }
+}
+
+async function verifyRegOtp() {
+  const email = document.getElementById('email').value.trim();
+  const code = document.getElementById('otp_code').value.trim();
+  if (!/^[0-9]{6}$/.test(code)) {
+    showRegStatus('error', 'Please enter the 6-digit OTP code.');
+    return;
+  }
+
+  const btn = document.getElementById('btnVerifyOtp');
+  btn.disabled = true;
+  btn.textContent = 'Verifying...';
+
+  try {
+    const resp = await fetch('/api/auth/verify-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: email, otp_code: code }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      showRegStatus('error', data.error || 'Invalid OTP code.');
+      btn.disabled = false;
+      btn.textContent = 'Verify OTP';
+      return;
+    }
+
+    otpVerified = true;
+    document.getElementById('email').readOnly = true;
+    document.getElementById('otp_code').readOnly = true;
+    document.getElementById('btnGetOtp').style.display = 'none';
+    btn.textContent = '✓ Verified';
+    btn.className = 'btn btn-primary';
+    btn.style.background = 'var(--ok)';
+    btn.style.borderColor = 'var(--ok)';
+
+    const regBtn = document.getElementById('btnRegister');
+    regBtn.disabled = false;
+    regBtn.style.opacity = '1';
+    regBtn.style.cursor = 'pointer';
+    regBtn.textContent = 'Complete Registration →';
+
+    showRegStatus('success', 'Email OTP verified successfully! Click Register to continue.');
+  } catch (err) {
+    showRegStatus('error', 'OTP verification requires the Flask backend server.');
+    btn.disabled = false;
+    btn.textContent = 'Verify OTP';
+  }
+}
+
+function handleFinalRegister(e) {
+  e.preventDefault();
+  if (!otpVerified) {
+    showRegStatus('error', 'Please verify your email OTP before registering.');
+    return false;
+  }
+  window.location.href = '/dashboard';
+  return false;
+}
+</script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <h4>GovDoc AI Portal</h4>
+        <p style="margin:0;color:#cfdbe8;max-width:380px;">
+          Confidence-aware multilingual document pre-verification system for Scholarship, Community, Income, Nativity, and First Graduate applications.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Citizen Services</h4>
+        <a href="index.html#services">Supported Certificates</a>
+        <a href="register.html">Start Document Check</a>
+        <a href="login.html">Citizen Login</a>
+        <a href="register.html">New Citizen Registration</a>
+        <a href="contact.html">Contact Us (All 38 Districts)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Disclaimer</h4>
+        <p style="margin:0;color:#cfdbe8;font-size:0.8rem;">
+          Uploaded Aadhaar and bank identifiers are automatically masked in reports. Files are stored privately. Pre-submission guidance only — not an official Tamil Nadu Government portal.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-inner">
+        <span>&copy; 2026 GovDoc AI &mdash; Citizen Document Pre-Verification Prototype.</span>
+        <span>Languages: தமிழ் &amp; English</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/app.js"></script>
+  <script>
+    function changeFontSize(step) {
+      const root = document.documentElement;
+      if (step === 0) { root.style.fontSize = '16px'; return; }
+      const cur = parseFloat(getComputedStyle(root).fontSize) || 16;
+      root.style.fontSize = Math.min(20, Math.max(13, cur + step)) + 'px';
+    }
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    function syncMenu() { toggle.style.display = window.innerWidth <= 720 ? 'inline-flex' : 'none'; }
+    syncMenu(); window.addEventListener('resize', syncMenu);
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  </script>
+  <style>
+    @media (max-width:720px) {
+      #navLinks { display: none; flex-direction: column; align-items: stretch; width: 100%; padding-bottom: 8px; }
+      #navLinks.open { display: flex; }
+      .topbar-inner { flex-wrap: wrap; }
+    }
+  </style>
+</body>
+</html>

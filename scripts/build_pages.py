@@ -1,4 +1,4 @@
-"""Export static HTML pages into docs/ for GitHub Pages deployment."""
+"""Export bilingual (Tamil + English) static HTML pages into docs/ for GitHub Pages."""
 import json
 import pathlib
 import re
@@ -12,79 +12,69 @@ from services.scholarship_catalog import SCHOLARSHIPS
 
 OUT = ROOT / "docs"
 (OUT / "scholarships").mkdir(parents=True, exist_ok=True)
-client = app.test_client()
+(OUT / "en").mkdir(parents=True, exist_ok=True)
+(OUT / "en" / "scholarships").mkdir(parents=True, exist_ok=True)
 
 
-def rewrite(html: str, prefix: str = "") -> str:
-    # Remove local Supabase setup warning banner from static GitHub Pages export
+def set_client_lang(client, lang: str) -> None:
+    with client.session_transaction() as sess:
+        sess["lang"] = lang
+
+
+def rewrite(html: str, lang: str, page_rel: str, is_sub: bool = False) -> str:
+    """Rewrite Flask root-relative URLs to static relative URLs for both Tamil (docs/) and English (docs/en/)."""
+    # Remove local Supabase setup warning banner completely
     html = re.sub(
         r'\s*<div class="wrap" style="padding-top:14px;">\s*<div class="alert alert-warning"[^>]*>.*?Database Setup Notice:.*?</div>\s*</div>',
         "",
         html,
         flags=re.DOTALL,
     )
-    html = html.replace('"/static/', f'"{prefix}static/')
-    html = html.replace("'/static/", f"'{prefix}static/")
-    html = html.replace('href="/"', f'href="{prefix}index.html"')
-    html = html.replace('href="/#services"', f'href="{prefix}index.html#services"')
-    html = html.replace('href="/scholarships"', f'href="{prefix}scholarships.html"')
-    html = html.replace('href="/contact"', f'href="{prefix}contact.html"')
-    html = html.replace('href="/eligibility-check"', f'href="{prefix}eligibility-check.html"')
+
+    static_prefix = ("../../" if is_sub else "../") if lang == "en" else ("../" if is_sub else "")
+    page_prefix = "../" if is_sub else ""
+
+    html = html.replace('"/static/', f'"{static_prefix}static/')
+    html = html.replace("'/static/", f"'{static_prefix}static/")
+    html = html.replace('href="/"', f'href="{page_prefix}index.html"')
+    html = html.replace('href="/#services"', f'href="{page_prefix}index.html#services"')
+    html = html.replace('href="/scholarships"', f'href="{page_prefix}scholarships.html"')
+    html = html.replace('href="/contact"', f'href="{page_prefix}contact.html"')
+    html = html.replace('href="/eligibility-check"', f'href="{page_prefix}eligibility-check.html"')
     html = re.sub(
         r'href="/scholarships/([a-z0-9-]+)"',
-        lambda m: f'href="{prefix}scholarships/{m.group(1)}.html"',
+        lambda m: f'href="{page_prefix}scholarships/{m.group(1)}.html"',
         html,
     )
-    # Fix language switch links so they never 404 on GitHub Pages
-    html = html.replace('href="/set-language/ta"', f'href="{prefix}index.html"')
-    html = html.replace('href="/set-language/en"', f'href="{prefix}index.html"')
-    html = html.replace('href="/lang/ta"', f'href="{prefix}index.html"')
-    html = html.replace('href="/lang/en"', f'href="{prefix}index.html"')
-    # Proper static login/register pages
-    html = html.replace('href="/login"', f'href="{prefix}login.html"')
-    html = html.replace('href="/register"', f'href="{prefix}register.html"')
-    html = html.replace('href="/applications/new"', f'href="{prefix}register.html"')
+    html = html.replace('href="/login"', f'href="{page_prefix}login.html"')
+    html = html.replace('href="/register"', f'href="{page_prefix}register.html"')
+    html = html.replace('href="/applications/new"', f'href="{page_prefix}register.html"')
+    html = html.replace("href='/auth/google'", "href='#'")
+    html = html.replace('href="/auth/google"', 'href="#"')
+
+    # Real working Tamil <-> English toggle links matching the exact current page!
+    if lang == "ta":
+        ta_href = "#"
+        en_href = f"../en/{page_rel}" if is_sub else f"en/{page_rel}"
+    else:
+        ta_href = f"../../{page_rel}" if is_sub else f"../{page_rel}"
+        en_href = "#"
+
+    html = html.replace('href="/set-language/ta"', f'href="{ta_href}"')
+    html = html.replace('href="/set-language/en"', f'href="{en_href}"')
+    html = html.replace('href="/lang/ta"', f'href="{ta_href}"')
+    html = html.replace('href="/lang/en"', f'href="{en_href}"')
     return html
 
 
-def main() -> None:
-    (OUT / "index.html").write_text(rewrite(client.get("/").get_data(as_text=True)), encoding="utf-8")
-    (OUT / "scholarships.html").write_text(rewrite(client.get("/scholarships").get_data(as_text=True)), encoding="utf-8")
-    (OUT / "contact.html").write_text(rewrite(client.get("/contact").get_data(as_text=True)), encoding="utf-8")
-
-    # Export clean Register & Login pages for GitHub Pages
-    static_auth_note = (
-        '<div class="alert alert-info" style="margin-bottom:16px;font-size:0.84rem;">'
-        '<strong>Static Preview Notice:</strong> This page is hosted on GitHub Pages. '
-        'To create an account, verify OTP, and scan documents, run the Flask backend locally '
-        '(<code>python app.py</code>) or deploy it on Render.'
-        '</div>'
-    )
-    reg_html = rewrite(client.get("/register").get_data(as_text=True))
-    reg_html = reg_html.replace('<form method="post">', static_auth_note + '<form onsubmit="alert(\'Account registration & OTP require the Flask backend (python app.py or Render).\'); return false;">')
-    reg_html = reg_html.replace('href="/auth/google"', 'href="#" onclick="alert(\'Google Sign-In requires the live Flask backend (python app.py or Render).\'); return false;"')
-    (OUT / "register.html").write_text(reg_html, encoding="utf-8")
-
-    login_html = rewrite(client.get("/login").get_data(as_text=True))
-    login_html = login_html.replace('action="/auth/otp/send"', 'onsubmit="alert(\'OTP Login requires the live Flask backend (python app.py or Render).\'); return false;"')
-    login_html = login_html.replace('action="/login"', 'onsubmit="alert(\'Password Login requires the live Flask backend (python app.py or Render).\'); return false;"')
-    login_html = login_html.replace('<form id="form-otp" method="post"', '<form id="form-otp"')
-    login_html = login_html.replace('<form id="form-pw" method="post"', '<form id="form-pw"')
-    login_html = login_html.replace('href="/auth/google"', 'href="#" onclick="alert(\'Google Sign-In requires the live Flask backend (python app.py or Render).\'); return false;"')
-    login_html = login_html.replace('<div class="auth-wrap card">', '<div class="auth-wrap card">' + static_auth_note)
-    (OUT / "login.html").write_text(login_html, encoding="utf-8")
-
-    for s in SCHOLARSHIPS:
-        slug = s["slug"]
-        page = rewrite(client.get(f"/scholarships/{slug}").get_data(as_text=True), prefix="../")
-        (OUT / "scholarships" / f"{slug}.html").write_text(page, encoding="utf-8")
-
-    elig_html = rewrite(client.get("/eligibility-check").get_data(as_text=True))
+def eligibility_client_js(lang: str) -> str:
     js_data = json.dumps(SCHOLARSHIPS, ensure_ascii=False)
-    client_js = (
+    heading = "தகுதித் தேடல் முடிவுகள்" if lang == "ta" else "Eligibility Results"
+    return (
         '\n<div id="staticResultsWrap" class="wrap" style="padding-bottom:48px;"></div>\n'
         "<script>\n"
         f"const ALL_SCHOLARSHIPS = {js_data};\n"
+        f"const UI_LANG = '{lang}';\n"
         """
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('main form');
@@ -180,10 +170,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="stat-card" style="border-left-color:var(--ok);"><div class="stat-value" style="color:var(--ok);">${avail}</div><div class="stat-label">Available Scholarships</div></div>
         <div class="stat-card" style="border-left-color:var(--err);"><div class="stat-value" style="color:var(--err);">${unavail}</div><div class="stat-label">Not Available</div></div>
       </div>
-      <div class="card"><h2 style="margin-bottom:14px;">Eligibility Results</h2><div class="table-wrap"><table class="data-table">
+      <div class="card"><h2 style="margin-bottom:14px;">""" + heading + """</h2><div class="table-wrap"><table class="data-table">
         <thead><tr><th>Scholarship &amp; Category</th><th>Status</th><th>Reason</th><th>Action</th></tr></thead><tbody>` +
       rows.map((r) => `<tr>
-        <td><span class="badge badge-info" style="margin-bottom:4px;">${r.s.category}</span><br><strong>${r.s.title}</strong>
+        <td><span class="badge badge-info" style="margin-bottom:4px;">${r.s.category}</span><br><strong>${UI_LANG === 'ta' ? r.s.title_ta : r.s.title}</strong>
         <div style="font-size:0.78rem;color:var(--ink-muted);">Start: ${r.s.start_date} | End: ${r.s.end_date}</div></td>
         <td>${r.eligible ? '<span class="badge badge-ok">Available</span>' : '<span class="badge badge-err">Not Available</span>'}</td>
         <td style="font-size:0.85rem;">${r.reasons.join('<br>')}</td>
@@ -198,8 +188,38 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>\n"""
     )
-    (OUT / "eligibility-check.html").write_text(elig_html.replace("</body>", client_js + "</body>"), encoding="utf-8")
-    print(f"Exported docs/ successfully! {len(SCHOLARSHIPS)} scholarship detail pages created.")
+
+
+def export_lang(lang: str) -> None:
+    base = OUT if lang == "ta" else OUT / "en"
+    client = app.test_client()
+    set_client_lang(client, lang)
+
+    for route, filename in [
+        ("/", "index.html"),
+        ("/scholarships", "scholarships.html"),
+        ("/contact", "contact.html"),
+        ("/register", "register.html"),
+        ("/login", "login.html"),
+    ]:
+        html = rewrite(client.get(route).get_data(as_text=True), lang, filename, is_sub=False)
+        (base / filename).write_text(html, encoding="utf-8")
+
+    for s in SCHOLARSHIPS:
+        slug = s["slug"]
+        rel = f"scholarships/{slug}.html"
+        html = rewrite(client.get(f"/scholarships/{slug}").get_data(as_text=True), lang, rel, is_sub=True)
+        (base / rel).write_text(html, encoding="utf-8")
+
+    elig_html = rewrite(client.get("/eligibility-check").get_data(as_text=True), lang, "eligibility-check.html", is_sub=False)
+    elig_html = elig_html.replace("</body>", eligibility_client_js(lang) + "</body>")
+    (base / "eligibility-check.html").write_text(elig_html, encoding="utf-8")
+
+
+def main() -> None:
+    export_lang("ta")
+    export_lang("en")
+    print(f"Exported bilingual docs/ (Tamil + English)! {len(SCHOLARSHIPS)} scholarship pages x 2 languages.")
 
 
 if __name__ == "__main__":

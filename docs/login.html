@@ -26,8 +26,8 @@
           <button type="button" class="font-btn" onclick="changeFontSize(1)" title="Increase text size">A+</button>
         </span>
         <div class="lang-switch" title="Preferred language">
-          <a href="index.html" class="active">தமிழ்</a>
-          <a href="index.html" class="">English</a>
+          <a href="#" class="active">தமிழ்</a>
+          <a href="en/login.html" class="">English</a>
         </div>
       </div>
     </div>
@@ -88,14 +88,14 @@
     
 <main class="page-main">
   <div class="wrap">
-    <div class="auth-wrap card"><div class="alert alert-info" style="margin-bottom:16px;font-size:0.84rem;"><strong>Static Preview Notice:</strong> This page is hosted on GitHub Pages. To create an account, verify OTP, and scan documents, run the Flask backend locally (<code>python app.py</code>) or deploy it on Render.</div>
+    <div class="auth-wrap card">
       <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">Sign in to GovDoc AI</h1>
       <p class="card-muted" style="margin:0 0 18px;">
         Gmail / மொபைல் OTP அல்லது Google கணக்கு மூலம் உள்நுழையவும்.
       </p>
 
       <!-- Direct Google (Gmail) Login -->
-      <a href="#" onclick="alert('Google Sign-In requires the live Flask backend (python app.py or Render).'); return false;" class="btn btn-secondary" style="width:100%;margin-bottom:14px;gap:10px;">
+      <a href="#" class="btn btn-secondary" style="width:100%;margin-bottom:14px;gap:10px;">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
           <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
@@ -117,7 +117,7 @@
         <button type="button" id="tab-pw" class="btn btn-secondary btn-sm" style="border:none;" onclick="switchAuthTab('pw')">Password</button>
       </div>
 
-      <form id="form-otp" onsubmit="alert('OTP Login requires the live Flask backend (python app.py or Render).'); return false;">
+      <form id="form-otp" method="post" action="/auth/otp/send">
         <div class="form-group">
           <label class="form-label" for="otp_identifier">Gmail / Email or 10-Digit Mobile Number</label>
           <input class="form-control" id="otp_identifier" name="identifier" type="text" required placeholder="name@gmail.com or 9876543210">
@@ -125,7 +125,7 @@
         <button type="submit" class="btn btn-primary" style="width:100%;">Send 6-Digit OTP</button>
       </form>
 
-      <form id="form-pw" onsubmit="alert('Password Login requires the live Flask backend (python app.py or Render).'); return false;" style="display:none;">
+      <form id="form-pw" method="post" action="/login" style="display:none;">
         <div class="form-group">
           <label class="form-label" for="email">Email Address</label>
           <input class="form-control" id="email" name="email" type="email" required placeholder="name@example.com">

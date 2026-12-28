@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — GovDoc AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Arima:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="gov-tricolor" aria-hidden="true"></div>
+
+  <!-- Accessibility & Language Utility Bar -->
+  <div class="gov-utility">
+    <div class="wrap gov-utility-inner">
+      <div class="gov-utility-left">
+        <span>Tamil Nadu Citizen Document Pre-Verification Service</span>
+      </div>
+      <div class="gov-utility-right">
+        <span aria-label="Text size controls">
+          <button type="button" class="font-btn" onclick="changeFontSize(-1)" title="Decrease text size">A-</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(0)" title="Default text size">A</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(1)" title="Increase text size">A+</button>
+        </span>
+        <div class="lang-switch" title="Preferred language">
+          <a href="../login.html" class="">தமிழ்</a>
+          <a href="#" class="active">English</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Header -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="../static/images/tn-logo.png" alt="Portal Logo" style="height:56px;width:56px;object-fit:contain;flex-shrink:0;">
+        <span>
+          <span class="brand-title">GovDoc AI Portal</span>
+          <span class="brand-sub">Document Verification &amp; Citizen Assistance Portal (Independent Guidance Tool)</span>
+        </span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        
+          <a class="btn btn-secondary btn-sm" href="login.html">Citizen Login</a>
+          <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+        
+      </div>
+    </div>
+
+    <div class="gov-nav-bar">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="btn btn-ghost btn-sm" id="menuToggle" aria-label="Toggle menu" style="display:none;color:#fff;">☰ Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="scholarships.html">Scholarships</a>
+          <a class="nav-link" href="eligibility-check.html">Eligibility Check</a>
+          <a class="nav-link" href="index.html#services">Services</a>
+          
+            <a class="nav-link" href="register.html">Document Checklist</a>
+            <a class="nav-link" href="login.html">Login</a>
+          
+          <a class="nav-link" href="contact.html">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="gov-notice">
+    <div class="wrap">
+      <strong>Important Notice:</strong>
+      
+        This is a pre-submission document verification assistant only. It does not issue official certificates or government approvals.
+      
+    </div>
+  </div>
+  
+
+  
+    
+  
+
+  <main id="main-content" class="page-main">
+    
+<main class="page-main">
+  <div class="wrap">
+    <div class="auth-wrap card">
+      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">Sign in to GovDoc AI</h1>
+      <p class="card-muted" style="margin:0 0 18px;">
+        Login with Gmail / Mobile OTP, Google, or password.
+      </p>
+
+      <!-- Direct Google (Gmail) Login -->
+      <a href="#" class="btn btn-secondary" style="width:100%;margin-bottom:14px;gap:10px;">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+        </svg>
+        <span>Continue with Google (Gmail)</span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--ink-muted);font-size:0.78rem;">
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span>OR</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+
+      <!-- Primary: OTP Login via Gmail or Mobile Number -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:var(--bg);padding:4px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+        <button type="button" id="tab-otp" class="btn btn-primary btn-sm" onclick="switchAuthTab('otp')">OTP Login</button>
+        <button type="button" id="tab-pw" class="btn btn-secondary btn-sm" style="border:none;" onclick="switchAuthTab('pw')">Password</button>
+      </div>
+
+      <form id="form-otp" method="post" action="/auth/otp/send">
+        <div class="form-group">
+          <label class="form-label" for="otp_identifier">Gmail / Email or 10-Digit Mobile Number</label>
+          <input class="form-control" id="otp_identifier" name="identifier" type="text" required placeholder="name@gmail.com or 9876543210">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send 6-Digit OTP</button>
+      </form>
+
+      <form id="form-pw" method="post" action="/login" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-control" id="email" name="email" type="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" required placeholder="Enter password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login with Password</button>
+      </form>
+
+      <p class="card-muted" style="margin:16px 0 0;text-align:center;">
+        New user? <a href="register.html">Register with Gmail / Mobile OTP</a>
+      </p>
+    </div>
+  </div>
+</main>
+<script>
+function switchAuthTab(mode) {
+  const isOtp = mode === 'otp';
+  document.getElementById('form-otp').style.display = isOtp ? 'block' : 'none';
+  document.getElementById('form-pw').style.display = isOtp ? 'none' : 'block';
+  document.getElementById('tab-otp').className = isOtp ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+  document.getElementById('tab-pw').className = isOtp ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm';
+}
+</script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <h4>GovDoc AI Portal</h4>
+        <p style="margin:0;color:#cfdbe8;max-width:380px;">
+          Confidence-aware multilingual document pre-verification system for Scholarship, Community, Income, Nativity, and First Graduate applications.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Citizen Services</h4>
+        <a href="index.html#services">Supported Certificates</a>
+        <a href="register.html">Start Document Check</a>
+        <a href="login.html">Citizen Login</a>
+        <a href="register.html">New Citizen Registration</a>
+        <a href="contact.html">Contact Us (All 38 Districts)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Disclaimer</h4>
+        <p style="margin:0;color:#cfdbe8;font-size:0.8rem;">
+          Uploaded Aadhaar and bank identifiers are automatically masked in reports. Files are stored privately. Pre-submission guidance only — not an official Tamil Nadu Government portal.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-inner">
+        <span>&copy; 2026 GovDoc AI &mdash; Citizen Document Pre-Verification Prototype.</span>
+        <span>Languages: தமிழ் &amp; English</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/app.js"></script>
+  <script>
+    function changeFontSize(step) {
+      const root = document.documentElement;
+      if (step === 0) { root.style.fontSize = '16px'; return; }
+      const cur = parseFloat(getComputedStyle(root).fontSize) || 16;
+      root.style.fontSize = Math.min(20, Math.max(13, cur + step)) + 'px';
+    }
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    function syncMenu() { toggle.style.display = window.innerWidth <= 720 ? 'inline-flex' : 'none'; }
+    syncMenu(); window.addEventListener('resize', syncMenu);
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  </script>
+  <style>
+    @media (max-width:720px) {
+      #navLinks { display: none; flex-direction: column; align-items: stretch; width: 100%; padding-bottom: 8px; }
+      #navLinks.open { display: flex; }
+      .topbar-inner { flex-wrap: wrap; }
+    }
+  </style>
+</body>
+</html>
