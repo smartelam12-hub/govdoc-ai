@@ -16,6 +16,13 @@ client = app.test_client()
 
 
 def rewrite(html: str, prefix: str = "") -> str:
+    # Remove local Supabase setup warning banner from static GitHub Pages export
+    html = re.sub(
+        r'\s*<div class="wrap" style="padding-top:14px;">\s*<div class="alert alert-warning"[^>]*>.*?Database Setup Notice:.*?</div>\s*</div>',
+        "",
+        html,
+        flags=re.DOTALL,
+    )
     html = html.replace('"/static/', f'"{prefix}static/')
     html = html.replace("'/static/", f"'{prefix}static/")
     html = html.replace('href="/"', f'href="{prefix}index.html"')
@@ -28,11 +35,15 @@ def rewrite(html: str, prefix: str = "") -> str:
         lambda m: f'href="{prefix}scholarships/{m.group(1)}.html"',
         html,
     )
+    # Fix language switch links so they never 404 on GitHub Pages
+    html = html.replace('href="/set-language/ta"', f'href="{prefix}index.html"')
+    html = html.replace('href="/set-language/en"', f'href="{prefix}index.html"')
     html = html.replace('href="/lang/ta"', f'href="{prefix}index.html"')
     html = html.replace('href="/lang/en"', f'href="{prefix}index.html"')
-    html = html.replace('href="/login"', f'href="{prefix}eligibility-check.html"')
-    html = html.replace('href="/register"', f'href="{prefix}eligibility-check.html"')
-    html = html.replace('href="/applications/new"', f'href="{prefix}eligibility-check.html"')
+    # Proper static login/register pages
+    html = html.replace('href="/login"', f'href="{prefix}login.html"')
+    html = html.replace('href="/register"', f'href="{prefix}register.html"')
+    html = html.replace('href="/applications/new"', f'href="{prefix}register.html"')
     return html
 
 
@@ -40,6 +51,28 @@ def main() -> None:
     (OUT / "index.html").write_text(rewrite(client.get("/").get_data(as_text=True)), encoding="utf-8")
     (OUT / "scholarships.html").write_text(rewrite(client.get("/scholarships").get_data(as_text=True)), encoding="utf-8")
     (OUT / "contact.html").write_text(rewrite(client.get("/contact").get_data(as_text=True)), encoding="utf-8")
+
+    # Export clean Register & Login pages for GitHub Pages
+    static_auth_note = (
+        '<div class="alert alert-info" style="margin-bottom:16px;font-size:0.84rem;">'
+        '<strong>Static Preview Notice:</strong> This page is hosted on GitHub Pages. '
+        'To create an account, verify OTP, and scan documents, run the Flask backend locally '
+        '(<code>python app.py</code>) or deploy it on Render.'
+        '</div>'
+    )
+    reg_html = rewrite(client.get("/register").get_data(as_text=True))
+    reg_html = reg_html.replace('<form method="post">', static_auth_note + '<form onsubmit="alert(\'Account registration & OTP require the Flask backend (python app.py or Render).\'); return false;">')
+    reg_html = reg_html.replace('href="/auth/google"', 'href="#" onclick="alert(\'Google Sign-In requires the live Flask backend (python app.py or Render).\'); return false;"')
+    (OUT / "register.html").write_text(reg_html, encoding="utf-8")
+
+    login_html = rewrite(client.get("/login").get_data(as_text=True))
+    login_html = login_html.replace('action="/auth/otp/send"', 'onsubmit="alert(\'OTP Login requires the live Flask backend (python app.py or Render).\'); return false;"')
+    login_html = login_html.replace('action="/login"', 'onsubmit="alert(\'Password Login requires the live Flask backend (python app.py or Render).\'); return false;"')
+    login_html = login_html.replace('<form id="form-otp" method="post"', '<form id="form-otp"')
+    login_html = login_html.replace('<form id="form-pw" method="post"', '<form id="form-pw"')
+    login_html = login_html.replace('href="/auth/google"', 'href="#" onclick="alert(\'Google Sign-In requires the live Flask backend (python app.py or Render).\'); return false;"')
+    login_html = login_html.replace('<div class="auth-wrap card">', '<div class="auth-wrap card">' + static_auth_note)
+    (OUT / "login.html").write_text(login_html, encoding="utf-8")
 
     for s in SCHOLARSHIPS:
         slug = s["slug"]
