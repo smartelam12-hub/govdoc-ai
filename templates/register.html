@@ -266,8 +266,8 @@ async function sendRegOtp() {
     document.getElementById('otpSection').style.display = 'block';
     const hint = document.getElementById('otpHint');
     if (data.demo_otp) {
-      hint.innerHTML = 'Verification Code: <strong>' + data.demo_otp + '</strong>';
-      showRegStatus('success', 'OTP generated for ' + email + '. Enter it below to verify.');
+      hint.innerHTML = 'Verification Code: <strong>' + data.demo_otp + '</strong>' + (data.message ? '<br><span style="color:var(--warn);">' + data.message + '</span>' : '');
+      showRegStatus('warning', data.message || ('OTP generated for ' + email + '. Enter it below to verify.'));
     } else {
       hint.textContent = 'Check your email inbox (and spam folder) for the 6-digit OTP.';
       showRegStatus('success', 'OTP sent to ' + email + '. Enter it below to verify.');
