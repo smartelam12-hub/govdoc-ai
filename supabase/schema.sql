@@ -131,6 +131,23 @@ CREATE TABLE IF NOT EXISTS public.audit_logs (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 10. OTP Verification Codes (hashed, short-lived, server-side only)
+CREATE TABLE IF NOT EXISTS public.otp_codes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    identifier TEXT NOT NULL,
+    channel TEXT NOT NULL CHECK (channel IN ('email', 'phone')),
+    purpose TEXT NOT NULL DEFAULT 'login',
+    code_hash TEXT NOT NULL,
+    full_name TEXT,
+    preferred_language TEXT NOT NULL DEFAULT 'ta',
+    attempts INT NOT NULL DEFAULT 0,
+    verified BOOLEAN NOT NULL DEFAULT FALSE,
+    expires_at TIMESTAMPTZ NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_otp_codes_identifier ON public.otp_codes(identifier);
+ALTER TABLE public.otp_codes ENABLE ROW LEVEL SECURITY;
+
 -- =============================================================================
 -- Performance Indexes on Foreign Keys & Hot Filters
 -- =============================================================================

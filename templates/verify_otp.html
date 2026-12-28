@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP — GovDoc AI{% endblock %}
+{% block body %}
+<main class="page-main">
+  <div class="wrap">
+    <div class="auth-wrap card">
+      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">Verify 6-Digit OTP</h1>
+      <p class="card-muted" style="margin:0 0 14px;">
+        Code sent to <strong>{{ identifier }}</strong> ({{ 'Email' if channel == 'email' else 'Mobile SMS' }}).
+        Expires in {{ expiry_minutes }} minutes.
+      </p>
+
+      {% if otp_message %}
+      <div class="alert {% if demo_code %}alert-warning{% else %}alert-info{% endif %}" style="font-size:0.84rem;">
+        {{ otp_message }}
+        {% if demo_code %}
+          <div style="margin-top:8px;font-size:1.05rem;font-weight:800;letter-spacing:0.22em;">
+            DEMO OTP: {{ demo_code }}
+          </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <form method="post">
+        <div class="form-group">
+          <label class="form-label" for="otp_code">Enter 6-Digit OTP (OTP எண்ணை உள்ளிடவும்)</label>
+          <input
+            class="form-control tabular"
+            id="otp_code"
+            name="otp_code"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            required
+            autofocus
+            placeholder="000000"
+            style="text-align:center;font-size:1.45rem;font-weight:700;letter-spacing:0.35em;"
+          >
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Verify OTP &amp; Continue</button>
+      </form>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:0.84rem;">
+        <a href="{{ url_for('auth.login_page') }}">&larr; Change Email / Mobile</a>
+        <form method="post" action="{{ url_for('auth.resend_otp') }}" style="margin:0;">
+          <button type="submit" class="btn btn-secondary btn-sm">Resend OTP</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

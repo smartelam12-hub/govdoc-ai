@@ -9,12 +9,13 @@ Both modes expose the exact same Python interface so routes and AI modules stay 
 import json
 import sqlite3
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, List, Optional
 
 from config import Config
 from services.security_service import hash_password, verify_password
 from services.storage_service import StorageService
+from services.otp_service import hash_otp, verify_otp_hash
 
 try:
     from supabase import create_client
@@ -240,6 +241,19 @@ class GovDocRepository:
                     metadata TEXT NOT NULL DEFAULT '{}',
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS otp_codes (
+                    id TEXT PRIMARY KEY,
+                    identifier TEXT NOT NULL,
+                    channel TEXT NOT NULL,
+                    purpose TEXT NOT NULL DEFAULT 'login',
+                    code_hash TEXT NOT NULL,
+                    full_name TEXT,
+                    preferred_language TEXT NOT NULL DEFAULT 'ta',
+                    attempts INTEGER NOT NULL DEFAULT 0,
+                    verified INTEGER NOT NULL DEFAULT 0,
+                    expires_at TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
             """)
 
             # Seed services
@@ -376,6 +390,190 @@ class GovDocRepository:
         with self._conn() as conn:
             row = conn.execute("SELECT id, full_name, email, phone, preferred_language, role, created_at FROM profiles WHERE id = ?", (user_id,)).fetchone()
             return dict(row) if row else None
+
+    # ------------------------------------------------------------------
+    # OTP Verification & Direct Gmail / Mobile Login
+    # ------------------------------------------------------------------
+    def create_otp_challenge(
+        self,
+        identifier: str,
+        channel: str,
+        code: str,
+        *,
+        purpose: str = "login",
+        full_name: str = "",
+        preferred_language: str = "ta",
+        expiry_minutes: int = 5,
+    ) -> str:
+        challenge_id = str(uuid.uuid4())
+        now = datetime.now(timezone.utc)
+        expires = (now + timedelta(minutes=expiry_minutes)).isoformat()
+        code_hash = hash_otp(code, identifier)
+
+        if self.mode == "supabase":
+            self._sb().table("otp_codes").insert({
+                "id": challenge_id,
+                "identifier": identifier,
+                "channel": channel,
+                "purpose": purpose,
+                "code_hash": code_hash,
+                "full_name": full_name.strip() or None,
+                "preferred_language": preferred_language if preferred_language in ("ta", "en") else "ta",
+                "attempts": 0,
+                "verified": False,
+                "expires_at": expires,
+            }).execute()
+            return challenge_id
+
+        with self._conn() as conn:
+            # Invalidate any older unverified OTPs for the same identifier
+            conn.execute("DELETE FROM otp_codes WHERE identifier = ? AND verified = 0", (identifier,))
+            conn.execute(
+                """INSERT INTO otp_codes
+                   (id, identifier, channel, purpose, code_hash, full_name, preferred_language, attempts, verified, expires_at, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)""",
+                (
+                    challenge_id,
+                    identifier,
+                    channel,
+                    purpose,
+                    code_hash,
+                    full_name.strip() or None,
+                    preferred_language if preferred_language in ("ta", "en") else "ta",
+                    expires,
+                    now.isoformat(),
+                ),
+            )
+        return challenge_id
+
+    def verify_otp_challenge(
+        self,
+        identifier: str,
+        code: str,
+        max_attempts: int = 5,
+    ) -> Dict[str, Any]:
+        """Validate submitted 6-digit OTP against salted hash, expiry, and attempt limit."""
+        now = datetime.now(timezone.utc)
+        if self.mode == "supabase":
+            rows = (
+                self._sb().table("otp_codes")
+                .select("*")
+                .eq("identifier", identifier)
+                .eq("verified", False)
+                .order("created_at", desc=True)
+                .limit(1)
+                .execute()
+                .data or []
+            )
+            if not rows:
+                return {"ok": False, "error": "No active OTP found. Please request a new code."}
+            row = rows[0]
+            if row["attempts"] >= max_attempts:
+                return {"ok": False, "error": "Too many wrong attempts. Please request a new OTP."}
+            exp = datetime.fromisoformat(row["expires_at"].replace("Z", "+00:00"))
+            if now > exp:
+                return {"ok": False, "error": "OTP expired. Please request a new code."}
+            if not verify_otp_hash(code, identifier, row["code_hash"]):
+                self._sb().table("otp_codes").update({"attempts": row["attempts"] + 1}).eq("id", row["id"]).execute()
+                return {"ok": False, "error": "Incorrect OTP code. Please try again."}
+            self._sb().table("otp_codes").update({"verified": True}).eq("id", row["id"]).execute()
+            return {"ok": True, "challenge": row}
+
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT * FROM otp_codes WHERE identifier = ? AND verified = 0 ORDER BY created_at DESC LIMIT 1",
+                (identifier,),
+            ).fetchone()
+            if not row:
+                return {"ok": False, "error": "No active OTP found. Please request a new code."}
+            row = dict(row)
+            if row["attempts"] >= max_attempts:
+                return {"ok": False, "error": "Too many wrong attempts. Please request a new OTP."}
+            exp = datetime.fromisoformat(row["expires_at"])
+            if exp.tzinfo is None:
+                exp = exp.replace(tzinfo=timezone.utc)
+            if now > exp:
+                return {"ok": False, "error": "OTP expired. Please request a new code."}
+            if not verify_otp_hash(code, identifier, row["code_hash"]):
+                conn.execute("UPDATE otp_codes SET attempts = attempts + 1 WHERE id = ?", (row["id"],))
+                return {"ok": False, "error": "Incorrect OTP code. Please try again."}
+            conn.execute("UPDATE otp_codes SET verified = 1 WHERE id = ?", (row["id"],))
+            return {"ok": True, "challenge": row}
+
+    def get_or_create_otp_user(
+        self,
+        channel: str,
+        identifier: str,
+        full_name: str = "",
+        preferred_language: str = "ta",
+    ) -> Dict[str, Any]:
+        """Find existing user by email/phone or create a new citizen account after OTP verification."""
+        if channel == "email":
+            email = identifier.lower()
+            phone = ""
+            display_name = full_name.strip() or email.split("@")[0].replace(".", " ").title()
+        else:
+            phone = identifier
+            # Deterministic synthetic email placeholder for phone-only accounts (unique constraint safe)
+            digits = "".join(ch for ch in phone if ch.isdigit())
+            email = f"phone_{digits}@mobile.govdoc.local"
+            display_name = full_name.strip() or f"Citizen {digits[-4:]}"
+
+        if self.mode == "supabase":
+            col = "email" if channel == "email" else "phone"
+            val = email if channel == "email" else phone
+            existing = self._sb().table("profiles").select("id,full_name,email,phone,preferred_language,role").eq(col, val).execute().data
+            if existing:
+                return existing[0]
+            # Create via Supabase Auth admin or passwordless random secret
+            rnd_pw = f"Otp!{uuid.uuid4().hex}"
+            auth_resp = self.supabase.auth.sign_up({"email": email, "password": rnd_pw})
+            uid = auth_resp.user.id if auth_resp.user else str(uuid.uuid4())
+            profile = {
+                "id": uid,
+                "full_name": display_name,
+                "email": email,
+                "phone": phone,
+                "preferred_language": preferred_language if preferred_language in ("ta", "en") else "ta",
+                "role": "citizen",
+            }
+            self._sb().table("profiles").insert(profile).execute()
+            return profile
+
+        with self._conn() as conn:
+            if channel == "email":
+                row = conn.execute(
+                    "SELECT id, full_name, email, phone, preferred_language, role FROM profiles WHERE lower(email) = ?",
+                    (email,),
+                ).fetchone()
+            else:
+                row = conn.execute(
+                    "SELECT id, full_name, email, phone, preferred_language, role FROM profiles WHERE phone = ? OR lower(email) = ?",
+                    (phone, email),
+                ).fetchone()
+            if row:
+                return dict(row)
+
+            uid = str(uuid.uuid4())
+            conn.execute(
+                """INSERT INTO profiles (id, full_name, email, password_hash, phone, preferred_language, role, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, 'citizen', ?)""",
+                (
+                    uid,
+                    display_name,
+                    email,
+                    hash_password(f"otp-{uuid.uuid4().hex}"),
+                    phone,
+                    preferred_language if preferred_language in ("ta", "en") else "ta",
+                    _now_iso(),
+                ),
+            )
+            return dict(
+                conn.execute(
+                    "SELECT id, full_name, email, phone, preferred_language, role FROM profiles WHERE id = ?",
+                    (uid,),
+                ).fetchone()
+            )
 
     # ------------------------------------------------------------------
     # Government Services & Required Documents

@@ -40,6 +40,28 @@ class Config:
     OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
     OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.1:8b")
 
+    # OTP & Email Delivery (Gmail SMTP / SMS)
+    OTP_EXPIRY_MINUTES = int(os.getenv("OTP_EXPIRY_MINUTES", "5"))
+    OTP_MAX_ATTEMPTS = int(os.getenv("OTP_MAX_ATTEMPTS", "5"))
+    SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
+    SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+    SMTP_USER = os.getenv("SMTP_USER", "").strip()
+    SMTP_PASS = os.getenv("SMTP_PASS", "").strip()
+    SMTP_FROM = os.getenv("SMTP_FROM", SMTP_USER).strip()
+
+    # Optional Direct Google Sign-In (OAuth 2.0)
+    GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+    GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
+    GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "").strip()
+
+    @classmethod
+    def smtp_configured(cls) -> bool:
+        return bool(cls.SMTP_HOST and cls.SMTP_USER and cls.SMTP_PASS)
+
+    @classmethod
+    def google_oauth_configured(cls) -> bool:
+        return bool(cls.GOOGLE_CLIENT_ID and cls.GOOGLE_CLIENT_SECRET)
+
     @classmethod
     def use_supabase(cls) -> bool:
         if cls.DB_MODE == "supabase":
