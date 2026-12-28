@@ -3,343 +3,724 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GovDoc AI — Tamil Nadu Government Document Assistant</title>
-  <meta name="description" content="Bilingual Tamil & English government document verification assistant using OCR, NLP, and cross-document AI rules.">
+  <title>GovDoc AI — Citizen Document Pre-Verification Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Arima:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-  <header class="topbar">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="gov-tricolor" aria-hidden="true"></div>
+
+  <!-- Accessibility & Language Utility Bar -->
+  <div class="gov-utility">
+    <div class="wrap gov-utility-inner">
+      <div class="gov-utility-left">
+        <span>தமிழ்நாடு குடிமக்கள் ஆவண முன்-சரிபார்ப்பு சேவை</span>
+      </div>
+      <div class="gov-utility-right">
+        <span aria-label="Text size controls">
+          <button type="button" class="font-btn" onclick="changeFontSize(-1)" title="Decrease text size">A-</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(0)" title="Default text size">A</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(1)" title="Increase text size">A+</button>
+        </span>
+        <div class="lang-switch" title="Preferred language">
+          <a href="/set-language/ta" class="active">தமிழ்</a>
+          <a href="/set-language/en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Header -->
+  <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">GD</span>
+      <a class="brand" href="index.html">
+        <img src="static/images/tn-logo.png" alt="Portal Logo" style="height:56px;width:56px;object-fit:contain;flex-shrink:0;">
         <span>
-          GovDoc AI
-          <span class="brand-sub" id="brand-sub">அரசு ஆவணச் சரிபார்ப்பு உதவியாளர்</span>
+          <span class="brand-title">GovDoc AI Portal</span>
+          <span class="brand-sub">அரசு ஆவணச் சரிபார்ப்பு உதவியாளர் &middot; குடிமக்கள் வழிகாட்டி</span>
         </span>
       </a>
-      <nav class="nav-links">
-        <a class="nav-link" href="#demo">Live Demo</a>
-        <a class="nav-link" href="#pipeline">Pipeline</a>
-        <a class="nav-link" href="#services">Services</a>
-        <div class="lang-switch" title="Language">
-          <a href="#" id="btn-ta" class="active" onclick="setLang('ta');return false;">தமிழ்</a>
-          <a href="#" id="btn-en" onclick="setLang('en');return false;">EN</a>
-        </div>
-        <a class="btn btn-primary btn-sm" href="https://github.com/smartelam12-hub/govdoc-ai" target="_blank" rel="noopener">GitHub Repo</a>
-      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        
+          <a class="btn btn-secondary btn-sm" href="eligibility-check.html">Citizen Login</a>
+          <a class="btn btn-primary btn-sm" href="eligibility-check.html">Register</a>
+        
+      </div>
+    </div>
+
+    <div class="gov-nav-bar">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="btn btn-ghost btn-sm" id="menuToggle" aria-label="Toggle menu" style="display:none;color:#fff;">☰ Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a class="nav-link" href="index.html">முகப்பு</a>
+          <a class="nav-link" href="scholarships.html">உதவித்தொகைகள்</a>
+          <a class="nav-link" href="eligibility-check.html">தகுதி சரிபார்ப்பு</a>
+          <a class="nav-link" href="index.html#services">சேவைகள்</a>
+          
+            <a class="nav-link" href="eligibility-check.html">ஆவணப் பட்டியல்</a>
+            <a class="nav-link" href="eligibility-check.html">உள்நுழைவு</a>
+          
+          <a class="nav-link" href="contact.html">தொடர்பு கொள்ள</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
+  <div class="gov-notice">
+    <div class="wrap">
+      <strong>முக்கிய அறிவிப்பு:</strong>
+      
+        இது விண்ணப்பிக்கும் முன் ஆவணங்களைச் சரிபார்க்க உதவும் வழிகாட்டிச் சேவை மட்டுமே. அதிகாரப்பூர்வ தமிழ்நாடு அரசு இணையதளம் அல்ல.
+      
+    </div>
+  </div>
+
+  
+    <div class="wrap" style="padding-top:14px;">
+      <div class="alert alert-warning" style="margin-bottom:0;font-size:0.86rem;">
+        <strong>Database Setup Notice:</strong> Supabase tables are not created yet (<code>PGRST205</code>), so local SQLite is active. Run <code>supabase/schema.sql</code> in Supabase SQL Editor and restart to connect Supabase Cloud.
+      </div>
+    </div>
+  
+
+  
+    
+  
+
+  <main id="main-content" class="page-main">
+    
+<!-- Full-Width Government Banner Image Carousel -->
+<section class="gov-carousel" id="govCarousel" aria-label="Featured Banners">
+  <div class="gov-carousel-track" id="carouselTrack">
+    <div class="gov-carousel-slide">
+      <img src="static/images/banner-1.jpg" alt="Tamil Nadu Heritage Landmarks">
+    </div>
+    <div class="gov-carousel-slide">
+      <img src="static/images/banner-2.jpg" alt="Tamil Nadu Independence Day Celebration">
+    </div>
+  </div>
+  <button type="button" class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Previous slide">&#10094;</button>
+  <button type="button" class="carousel-btn next" onclick="moveSlide(1)" aria-label="Next slide">&#10095;</button>
+  <div class="carousel-dots" id="carouselDots">
+    <button type="button" class="carousel-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+    <button type="button" class="carousel-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">
+        தமிழ்நாடு ஆவண முன்-சரிபார்ப்பு &middot; OCR + AI
+      </div>
+      <h1>
+        
+          விண்ணப்பிக்கும் முன் உங்கள் அரசு ஆவணங்களைத் துல்லியமாகச் சரிபார்க்கவும்
+        
+      </h1>
+      <p class="lead">
+        
+          பதிவேற்றிய PDF மற்றும் புகைப்பட ஆவணங்களிலிருந்து பெயர், பிறந்த தேதி, வருமானம் மற்றும் செல்லுபடியாகும் தேதிகளைப் பரிசோதித்து, பிழைகளைத் தமிழ் மற்றும் ஆங்கிலத்தில் எளிதாக விளக்கி திருத்தப் பட்டியலை உருவாக்கும் சேவை.
+        
+      </p>
+      <div class="hero-actions">
+        <a href="eligibility-check.html" class="btn btn-gold btn-lg">
+          புதிய சரிபார்ப்பைத் தொடங்கவும்
+        </a>
+        <a href="eligibility-check.html" class="btn btn-secondary btn-lg">
+          &#128269; தகுதி சரிபார்ப்பு
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-preview" aria-label="Verification status summary preview">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        <strong style="color:var(--gov-navy);">Scholarship Verification Summary</strong>
+        <span class="badge badge-warn">Action Required</span>
+      </div>
+      <div class="preview-row"><span>Aadhaar Card</span><span class="badge badge-ok">Verified</span></div>
+      <div class="preview-row"><span>Community Certificate</span><span class="badge badge-ok">Verified</span></div>
+      <div class="preview-row"><span>Income Certificate</span><span class="badge badge-warn">Name Mismatch</span></div>
+      <div class="preview-row"><span>Bank Passbook</span><span class="badge badge-ok">Verified</span></div>
+      <div class="preview-row"><span>Passport Photograph</span><span class="badge badge-err">Not Uploaded</span></div>
+      <div class="preview-ta">
+        <strong>தமிழ் விளக்கம்:</strong> வருமானச் சான்றிதழில் உள்ள பெயர் ஆதார் அட்டையுடன் சிறிய வேறுபாட்டுடன் உள்ளது. பாஸ்போர்ட் அளவு புகைப்படத்தைப் பதிவேற்றி மீண்டும் சரிபார்க்கவும்.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="portal-stats">
+  <div class="wrap grid-4">
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">5</div>
+      <div class="portal-stat-text">ஆதரிக்கப்படும் சேவைகள்</div>
+    </div>
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">8</div>
+      <div class="portal-stat-text">தானியங்கி சரிபார்ப்பு விதிகள்</div>
+    </div>
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">2</div>
+      <div class="portal-stat-text">தமிழ் &amp; ஆங்கில ஆதரவு</div>
+    </div>
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">PDF</div>
+      <div class="portal-stat-text">பதிவிறக்கக்கூடிய அறிக்கை</div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <h2>5-கட்ட ஆவணச் சரிபார்ப்பு செயல்முறை</h2>
+    <p class="section-sub">விண்ணப்ப நிராகரிப்பைக் குறைக்க வடிவமைக்கப்பட்ட எளிய மற்றும் வெளிப்படையான சரிபார்ப்பு முறை.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="badge badge-info" style="margin-bottom:10px;">Stage 1 &amp; 2</div>
+        <h3 class="card-title">Image Enhancement &amp; OCR</h3>
+        <p class="card-muted" style="margin:0;">Preprocesses scanned PDFs and photos to improve clarity, then extracts Tamil and English text with per-field confidence scores.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-info" style="margin-bottom:10px;">Stage 3 &amp; 4</div>
+        <h3 class="card-title">Field Extraction &amp; Rule Engine</h3>
+        <p class="card-muted" style="margin:0;">Extracts name, date of birth, income, certificate number, and IFSC, then cross-checks rules R001–R008 including duplicate detection.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-info" style="margin-bottom:10px;">Stage 5</div>
+        <h3 class="card-title">Bilingual Checklist &amp; PDF Report</h3>
+        <p class="card-muted" style="margin:0;">Provides clear Tamil and English explanations with voice read-aloud, correction checklist, and masked PDF verification summary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="scholarships">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
       <div>
-        <div class="eyebrow">GitHub Pages Preview · Tamil Nadu · OCR + NLP + AI</div>
-        <h1 id="hero-title">விண்ணப்பிக்கும் முன் உங்கள் அரசு ஆவணங்களைத் துல்லியமாகச் சரிபார்க்கவும்</h1>
-        <p class="lead" id="hero-lead">
-          GovDoc AI extracts key details from uploaded PDFs and photos, cross-checks names, dates, income and validity across required documents, flags low-confidence scans for review, and generates a personalized Tamil &amp; English correction checklist.
-        </p>
-        <div class="hero-actions">
-          <a href="#demo" class="btn btn-primary btn-lg">Try Interactive Demo</a>
-          <a href="https://render.com/deploy?repo=https://github.com/smartelam12-hub/govdoc-ai" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">Deploy Full Flask App on Render</a>
-        </div>
+        <h2>தமிழ்நாடு உதவித்தொகை திட்டங்கள்</h2>
+        <p class="section-sub" style="margin-bottom:0;">தகுதி, வழிமுறைகள், தேவையான ஆவணங்கள் மற்றும் கோப்பு அளவுகளைக் காண எந்தத் திட்டத்தையும் கிளிக் செய்யவும்.</p>
       </div>
-
-      <div class="hero-preview" aria-label="Sample verification preview">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <strong>Scholarship Analysis</strong>
-          <span class="badge badge-err">Needs Correction</span>
-        </div>
-        <div class="preview-row"><span>Aadhaar Card</span><span class="badge badge-ok">Matched</span></div>
-        <div class="preview-row"><span>Community Certificate</span><span class="badge badge-ok">Matched</span></div>
-        <div class="preview-row"><span>Income Certificate</span><span class="badge badge-warn">Name variation</span></div>
-        <div class="preview-row"><span>Bank Passbook</span><span class="badge badge-ok">Matched</span></div>
-        <div class="preview-row"><span>Passport Photograph</span><span class="badge badge-err">Missing</span></div>
-        <div class="preview-ta">
-          <strong>தமிழ் AI விளக்கம்:</strong> உங்கள் வருமானச் சான்றிதழில் உள்ள பெயர் ஆதார் அட்டையுடன் சிறிய வேறுபாட்டுடன் உள்ளது. பாஸ்போர்ட் அளவு புகைப்படத்தையும் பதிவேற்றவும்.
-        </div>
-      </div>
+      <a href="scholarships.html" class="btn btn-secondary btn-sm">View All (19) &rarr;</a>
     </div>
-  </section>
-
-  <!-- Interactive Client-Side Verification Demo -->
-  <section class="section" id="demo">
-    <div class="wrap">
-      <h2>Interactive Verification Simulator</h2>
-      <p class="section-sub">Edit the sample Income Certificate name or toggle the photograph below to see how the cross-document fuzzy matching &amp; Tamil explanation engine reacts right in your browser.</p>
-
-      <div class="grid-2" style="margin-bottom:18px;">
-        <div class="card">
-          <h3 class="card-title">Sample Student Inputs (Fictional Data)</h3>
-          <div class="form-group">
-            <label class="form-label" for="aadhaar-name">Aadhaar Card Name (Anchor)</label>
-            <input class="form-control" id="aadhaar-name" value="ARUN KUMAR">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="income-name">Income Certificate Name</label>
-            <input class="form-control" id="income-name" value="ARUN KUMER">
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label" for="income-amount">Annual Income (₹)</label>
-              <input class="form-control" id="income-amount" type="number" value="85000">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="cert-conf">Cert. No. OCR Confidence (%)</label>
-              <input class="form-control" id="cert-conf" type="number" min="0" max="100" value="68">
-            </div>
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
-            <input type="checkbox" id="photo-uploaded" style="width:17px;height:17px;accent-color:var(--primary);">
-            Passport-Size Photograph uploaded
-          </label>
-          <button type="button" class="btn btn-primary" onclick="runDemoCheck()">Run Verification Check</button>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-            <h3 class="card-title" style="margin:0;">Verification Output</h3>
-            <span id="demo-status-badge" class="badge badge-err">Needs Correction</span>
-          </div>
-          <div style="display:flex;gap:16px;margin-bottom:12px;">
-            <div class="stat-card" style="flex:1;padding:12px;">
-              <div class="stat-value" id="demo-score" style="font-size:1.5rem;">72%</div>
-              <div class="stat-label">Readiness Score</div>
-            </div>
-            <div class="stat-card" style="flex:1;padding:12px;">
-              <div class="stat-value" id="demo-sim" style="font-size:1.5rem;">90%</div>
-              <div class="stat-label">Name Similarity</div>
-            </div>
-          </div>
-          <div id="demo-findings"></div>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="speakSummary('ta')">🔊 Listen in Tamil</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="speakSummary('en')">🔊 English</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="stopSpeech()">Stop</button>
+    <div class="grid-3">
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Post-Matric Scholarship Scheme</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">போஸ்ட் மெட்ரிக் கல்வி உதவித் தொகை திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            கட்டணம் + ஆண்டுக்கு ₹13,500 வரை கல்விப்படி
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
           </div>
         </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/postmatric.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://umisdashboard.tnega.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
       </div>
-
-      <div class="alert alert-info">
-        <strong>Note:</strong> This GitHub Pages site is a static frontend preview. For real PDF/image uploads, OpenCV preprocessing, OCR extraction, Supabase cloud storage, authentication, and downloadable PDF reports, run the Flask app locally or click <strong>Deploy Full Flask App on Render</strong> above.
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Pre-Matric Scholarship Scheme</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">ப்ரி மெட்ரிக் கல்வி உதவித்தொகைத் திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹8,000 வரை (விடுதி மாணாக்கர்)
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">30 Sep 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/prematric.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://umisdashboard.tnega.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
       </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Higher Education Special Scholarship</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">உயர்கல்வி சிறப்பு உதவித்தொகை</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹7,500 – ₹8,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">30 Nov 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/higher-education-special.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://umisdashboard.tnega.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Overseas Scholarship Scheme</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">வெளிநாட்டு உயர்கல்வி உதவித்தொகை திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹36 லட்சம் வரை
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jun 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Aug 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/overseas.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://tnadwscholarship.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Incentive for Full Time PhD Scholars</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">முழுநேர முனைவர் பட்டப்படிப்பு ஊக்கத்தொகை திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹1,00,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/phd.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://adwphdscholarship.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">State Special Post-Matric Scholarship Scheme</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">மாநில அரசின் சிறப்பு போஸ்ட் மெட்ரிக் உதவித் தொகை திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஒன்றிய போஸ்ட் மெட்ரிக் உதவித்தொகைக்கு இணையானது
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/state-special-postmatric.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://umisdashboard.tnega.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Internship Stipend for Law College Final Year Students</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">சட்டக் கல்லூரி இறுதி ஆண்டு மாணாக்கர்களுக்கான உட்பயிற்சி உதவித் தொகை திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹10,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Sep 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">30 Nov 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/law-internship.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://umisdashboard.tnega.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Special Incentive Scheme for Girl Students</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">பெண் கல்வி சிறப்பு ஊக்கத்தொகை திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டு ஊக்கத்தொகை
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">30 Sep 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/girl-child-incentive.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://umisdashboard.tnega.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Skill Voucher Scheme</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">உயர்திறன் ஊக்கத் தொகை திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ₹12,000 – ₹25,000 (ஒருமுறை)
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Dec 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/skill-voucher.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://umisdashboard.tnega.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">TN BC / MBC / DNC Post-Matric Scholarship</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">பிற்படுத்தப்பட்டோர் / மிகவும் பிற்படுத்தப்பட்டோர் போஸ்ட் மெட்ரிக் உதவித்தொகை</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            கல்விக் கட்டணம் &amp; பராமரிப்புத் தொகை
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/bc-mbc-postmatric.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://bcmbcmw.tn.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">TN BC / MBC / DNC Free Education Scheme (UG)</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">BC / MBC / DNC இலவச கல்வித் திட்டம் (இளங்கலை)</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            முழு கல்விக் கட்டண விலக்கு (அரசு / உதவி பெறும் கல்லூரி)
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/bc-mbc-free-education.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://bcmbcmw.tn.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Minority Community Post-Matric Scholarship (NSP)</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">சிறுபான்மையினர் போஸ்ட் மெட்ரிக் உதவித்தொகை (NSP)</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ₹10,000 வரை + கல்விக் கட்டணம்
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/minority-postmatric.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Central Sector Scheme of Scholarship (CSSS)</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">மத்திய அரசின் கல்லூரி &amp; பல்கலைக்கழக உதவித்தொகை (CSSS)</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹12,000 – ₹20,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/nsp-csss.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">AICTE Pragati Scholarship (Girl Students)</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">AICTE பிரகதி உதவித்தொகை (மாணவியர் மட்டும்)</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹50,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/nsp-pragati.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">National Means-cum-Merit Scholarship (NMMS)</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">தேசிய வருவாய் வழி மற்றும் திறன் படிப்பு உதவித்தொகை (NMMS)</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹12,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">30 Sep 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/nsp-nmms.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">SBI Asha Scholarship Program (State Bank of India)</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">SBI ஆஷா உதவித்தொகைத் திட்டம் (வங்கி)</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹15,000 – ₹70,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">30 Nov 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/sbi-asha.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://www.buddy4study.com/page/sbi-asha-scholarship-program" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">HDFC Bank Parivartan&#39;s ECSS Programme</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">HDFC வங்கி பரிவர்த்தன் உதவித்தொகைத் திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ஆண்டுக்கு ₹15,000 – ₹75,000
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">31 Dec 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/hdfc-parivartan.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://www.buddy4study.com/page/hdfc-bank-parivartans-ecss-programme" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Reliance Foundation Undergraduate Scholarship</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">ரிலையன்ஸ் அறக்கட்டளை இளங்கலை உதவித்தொகை</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            ₹2,00,000 வரை (பட்டப்படிப்பு காலம் முழுவதும்)
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Aug 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">15 Oct 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/reliance-foundation.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://www.scholarships.reliancefoundation.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <h3 class="card-title">Tata Capital Pankh Scholarship Program</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">டாடா கேபிடல் பங்க் உதவித்தொகைத் திட்டம்</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            கல்விக் கட்டணத்தில் 80% வரை (₹12,000 – ₹50,000)
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">01 Jul 2026</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">30 Nov 2026</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="scholarships/tata-capital-pankh.html" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="https://www.buddy4study.com/page/tata-capital-pankh-scholarship-program" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+        </div>
+      </div>
+      
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="pipeline" style="background:var(--surface);border-top:1px solid var(--border);">
-    <div class="wrap">
-      <h2>5-Stage Verification Pipeline</h2>
-      <p class="section-sub">A local-first, confidence-aware framework designed to reduce false mismatch alerts.</p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="badge badge-info" style="margin-bottom:10px;">Stage 1 &amp; 2</div>
-          <h3 class="card-title">OpenCV Preprocessing &amp; OCR</h3>
-          <p class="card-muted" style="margin:0;">Denoises, deskews and enhances scans before extracting Tamil &amp; English text with per-field confidence scores.</p>
-        </div>
-        <div class="card">
-          <div class="badge badge-info" style="margin-bottom:10px;">Stage 3 &amp; 4</div>
-          <h3 class="card-title">NLP Extraction &amp; 8-Rule Engine</h3>
-          <p class="card-muted" style="margin:0;">Extracts names, DOB, certificate numbers, income and IFSC codes, then checks rules R001–R008 with fuzzy matching and SHA-256 duplicate detection.</p>
-        </div>
-        <div class="card">
-          <div class="badge badge-info" style="margin-bottom:10px;">Stage 5</div>
-          <h3 class="card-title">Grounded Tamil AI Explanation</h3>
-          <p class="card-muted" style="margin:0;">Explains verified discrepancies in simple Tamil and English with voice read-aloud, interactive checklist and downloadable PDF report.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="services">
-    <div class="wrap">
-      <h2>Supported Tamil Nadu Government Services</h2>
-      <p class="section-sub">Pre-configured document checklists and validation rules in the Flask + Supabase backend.</p>
-      <div class="grid-3">
-        <div class="card">
+<section class="section section-alt" id="services">
+  <div class="wrap">
+    <h2>ஆதரிக்கப்படும் சான்றிதழ் மற்றும் சேவைகள்</h2>
+    <p class="section-sub">உங்கள் தேவையான சேவையைத் தேர்ந்தெடுத்து ஆவணப் பட்டியலையும் சரிபார்ப்பையும் தொடங்கவும்.</p>
+    <div class="grid-3">
+      
+      <div class="card service-card">
+        <div>
+          <div style="margin-bottom:8px;">
+            <span class="badge badge-info tabular">6 Required Docs</span>
+          </div>
           <h3 class="card-title">Post-Matric Scholarship</h3>
-          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">கல்வி உதவித்தொகை</div>
-          <p class="card-muted" style="margin:0;">Aadhaar, Community, Income, Mark Sheet, Bank Passbook, Passport Photo (6 docs).</p>
+          <div style="color:var(--gov-blue);font-size:0.88rem;font-weight:600;margin-bottom:8px;font-family:var(--font-ta);">கல்வி உதவித்தொகை (Scholarship)</div>
+          <p class="card-muted" style="margin:0 0 16px;">Verify identity, community, income, marks, bank passbook and photo for TN scholarship applications.</p>
         </div>
-        <div class="card">
-          <h3 class="card-title">Income Certificate</h3>
-          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">வருமானச் சான்றிதழ்</div>
-          <p class="card-muted" style="margin:0;">Aadhaar, Smart Ration Card, Income/Salary Proof, Passport Photo (4 docs).</p>
-        </div>
-        <div class="card">
-          <h3 class="card-title">Community Certificate</h3>
-          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">சாதிச் சான்றிதழ்</div>
-          <p class="card-muted" style="margin:0;">Aadhaar, Transfer Certificate, Parent Community Proof, Ration Card, Photo (5 docs).</p>
-        </div>
-        <div class="card">
-          <h3 class="card-title">Nativity Certificate</h3>
-          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">வசிப்பிடச் சான்றிதழ்</div>
-          <p class="card-muted" style="margin:0;">Aadhaar, School TC/Bonafide, Ration Card, Passport Photo (4 docs).</p>
-        </div>
-        <div class="card">
-          <h3 class="card-title">First Graduate Certificate</h3>
-          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">முதல் பட்டதாரிச் சான்றிதழ்</div>
-          <p class="card-muted" style="margin:0;">Aadhaar, Transfer Certificate, Mark Sheet, Ration Card, Passport Photo (5 docs).</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="eligibility-check.html" class="btn btn-primary btn-sm">Check Documents &rarr;</a>
         </div>
       </div>
+      
+      <div class="card service-card">
+        <div>
+          <div style="margin-bottom:8px;">
+            <span class="badge badge-info tabular">4 Required Docs</span>
+          </div>
+          <h3 class="card-title">Income Certificate</h3>
+          <div style="color:var(--gov-blue);font-size:0.88rem;font-weight:600;margin-bottom:8px;font-family:var(--font-ta);">வருமானச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0 0 16px;">Check Aadhaar, ration card, income proof and photograph for TN e-Sevai income certificate.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="eligibility-check.html" class="btn btn-primary btn-sm">Check Documents &rarr;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <div style="margin-bottom:8px;">
+            <span class="badge badge-info tabular">5 Required Docs</span>
+          </div>
+          <h3 class="card-title">Community Certificate</h3>
+          <div style="color:var(--gov-blue);font-size:0.88rem;font-weight:600;margin-bottom:8px;font-family:var(--font-ta);">சாதிச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0 0 16px;">Verify applicant identity, transfer certificate, parent community proof and address records.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="eligibility-check.html" class="btn btn-primary btn-sm">Check Documents &rarr;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <div style="margin-bottom:8px;">
+            <span class="badge badge-info tabular">4 Required Docs</span>
+          </div>
+          <h3 class="card-title">Nativity Certificate</h3>
+          <div style="color:var(--gov-blue);font-size:0.88rem;font-weight:600;margin-bottom:8px;font-family:var(--font-ta);">வசிப்பிடச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0 0 16px;">Check birth, school transfer certificate and long-term Tamil Nadu residence proof.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="eligibility-check.html" class="btn btn-primary btn-sm">Check Documents &rarr;</a>
+        </div>
+      </div>
+      
+      <div class="card service-card">
+        <div>
+          <div style="margin-bottom:8px;">
+            <span class="badge badge-info tabular">5 Required Docs</span>
+          </div>
+          <h3 class="card-title">First Graduate Certificate</h3>
+          <div style="color:var(--gov-blue);font-size:0.88rem;font-weight:600;margin-bottom:8px;font-family:var(--font-ta);">முதல் பட்டதாரிச் சான்றிதழ்</div>
+          <p class="card-muted" style="margin:0 0 16px;">Verify student identity, transfer certificate, mark sheet and family ration card.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="eligibility-check.html" class="btn btn-primary btn-sm">Check Documents &rarr;</a>
+        </div>
+      </div>
+      
     </div>
-  </section>
+  </div>
+</section>
+
+<script>
+(function () {
+  let idx = 0;
+  const track = document.getElementById('carouselTrack');
+  const dots = document.querySelectorAll('#carouselDots .carousel-dot');
+  const total = dots.length;
+  let timer = null;
+
+  function render() {
+    if (!track) return;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  window.moveSlide = function (step) {
+    idx = (idx + step + total) % total;
+    render();
+  };
+  window.goToSlide = function (i) {
+    idx = i;
+    render();
+  };
+  function start() { timer = setInterval(() => window.moveSlide(1), 4500); }
+  function stop() { if (timer) clearInterval(timer); }
+  const box = document.getElementById('govCarousel');
+  if (box) {
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    start();
+  }
+})();
+</script>
+
+  </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div><strong>GovDoc AI</strong> — Open-source academic prototype on <a href="https://github.com/smartelam12-hub/govdoc-ai">GitHub</a>.</div>
-      <div>Pre-submission guidance only. Not an official Tamil Nadu Government portal or approval.</div>
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <h4>GovDoc AI Portal</h4>
+        <p style="margin:0;color:#cfdbe8;max-width:380px;">
+          Confidence-aware multilingual document pre-verification system for Scholarship, Community, Income, Nativity, and First Graduate applications.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Citizen Services</h4>
+        <a href="index.html#services">Supported Certificates</a>
+        <a href="eligibility-check.html">Start Document Check</a>
+        <a href="eligibility-check.html">Citizen Login</a>
+        <a href="eligibility-check.html">New Citizen Registration</a>
+        <a href="contact.html">Contact Us (All 38 Districts)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Disclaimer</h4>
+        <p style="margin:0;color:#cfdbe8;font-size:0.8rem;">
+          Uploaded Aadhaar and bank identifiers are automatically masked in reports. Files are stored privately. Pre-submission guidance only — not an official Tamil Nadu Government portal.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-inner">
+        <span>&copy; 2026 GovDoc AI &mdash; Citizen Document Pre-Verification Prototype.</span>
+        <span>Languages: தமிழ் &amp; English</span>
+      </div>
     </div>
   </footer>
 
+  <script src="static/js/app.js"></script>
   <script>
-    let lastTa = "";
-    let lastEn = "";
-
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.getElementById("btn-ta").classList.toggle("active", lang === "ta");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      document.getElementById("brand-sub").textContent =
-        lang === "ta" ? "அரசு ஆவணச் சரிபார்ப்பு உதவியாளர்" : "TN Document Verification Assistant";
-      document.getElementById("hero-title").textContent =
-        lang === "ta"
-          ? "விண்ணப்பிக்கும் முன் உங்கள் அரசு ஆவணங்களைத் துல்லியமாகச் சரிபார்க்கவும்"
-          : "Verify government documents before you apply — explained in Tamil and English";
+    function changeFontSize(step) {
+      const root = document.documentElement;
+      if (step === 0) { root.style.fontSize = '16px'; return; }
+      const cur = parseFloat(getComputedStyle(root).fontSize) || 16;
+      root.style.fontSize = Math.min(20, Math.max(13, cur + step)) + 'px';
     }
-
-    function similarity(a, b) {
-      a = (a || "").toLowerCase().replace(/\s+/g, " ").trim();
-      b = (b || "").toLowerCase().replace(/\s+/g, " ").trim();
-      if (!a || !b) return 0;
-      if (a === b) return 100;
-      const m = a.length, n = b.length;
-      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
-          );
-        }
-      }
-      return Math.round((1 - dp[m][n] / Math.max(m, n)) * 100);
-    }
-
-    function runDemoCheck() {
-      const aName = document.getElementById("aadhaar-name").value;
-      const iName = document.getElementById("income-name").value;
-      const income = Number(document.getElementById("income-amount").value || 0);
-      const conf = Number(document.getElementById("cert-conf").value || 0);
-      const hasPhoto = document.getElementById("photo-uploaded").checked;
-
-      const sim = similarity(aName, iName);
-      const findings = [];
-      let errors = 0, warnings = 0;
-
-      if (!hasPhoto) {
-        errors++;
-        findings.push({
-          cls: "badge-err", status: "MISSING", rule: "R001",
-          ta: "பாஸ்போர்ட் அளவு புகைப்படம் பதிவேற்றப்படவில்லை.",
-          en: "Mandatory Passport-Size Photograph is missing."
-        });
-      }
-      if (sim >= 95) {
-        findings.push({
-          cls: "badge-ok", status: "MATCH", rule: "R002",
-          ta: `பெயர் பொருந்துகிறது (${sim}% ஒற்றுமை).`,
-          en: `Name matches across Aadhaar and Income Certificate (${sim}% similarity).`
-        });
-      } else if (sim >= 80) {
-        warnings++;
-        findings.push({
-          cls: "badge-warn", status: "REVIEW", rule: "R002",
-          ta: `பெயரில் சிறிய எழுத்து வேறுபாடு உள்ளது (${sim}%). சரிபார்க்கவும்.`,
-          en: `Minor spelling variation in name (${sim}% match). Manual review recommended.`
-        });
-      } else {
-        errors++;
-        findings.push({
-          cls: "badge-err", status: "MISMATCH", rule: "R002",
-          ta: `ஆதார் மற்றும் வருமானச் சான்றிதழில் பெயர் பொருந்தவில்லை (${sim}%).`,
-          en: `Name mismatch between Aadhaar and Income Certificate (${sim}% match).`
-        });
-      }
-
-      if (income > 250000) {
-        warnings++;
-        findings.push({
-          cls: "badge-warn", status: "REVIEW", rule: "R005",
-          ta: `ஆண்டு வருமானம் ₹${income.toLocaleString()} வழிகாட்டுதல் வரம்பை (₹2,50,000) விட அதிகமாக உள்ளது.`,
-          en: `Annual income ₹${income.toLocaleString()} exceeds reference guideline ₹2,50,000.`
-        });
-      } else {
-        findings.push({
-          cls: "badge-ok", status: "MATCH", rule: "R005",
-          ta: `ஆண்டு வருமானம் ₹${income.toLocaleString()} வரம்பிற்குள் உள்ளது.`,
-          en: `Annual income ₹${income.toLocaleString()} is within the guideline.`
-        });
-      }
-
-      if (conf < 80) {
-        warnings++;
-        findings.push({
-          cls: "badge-warn", status: "REVIEW", rule: "R008",
-          ta: `சான்றிதழ் எண் OCR தெளிவுத்தன்மை குறைவாக உள்ளது (${conf}%). நேரில் சரிபார்க்கவும்.`,
-          en: `Low OCR confidence (${conf}%) on certificate number. Verify manually.`
-        });
-      }
-
-      const score = Math.max(0, Math.min(100, Math.round(100 - errors * 18 - warnings * 6)));
-      document.getElementById("demo-score").textContent = score + "%";
-      document.getElementById("demo-sim").textContent = sim + "%";
-
-      const badge = document.getElementById("demo-status-badge");
-      if (errors > 0) {
-        badge.className = "badge badge-err";
-        badge.textContent = "Needs Correction";
-      } else if (warnings > 0) {
-        badge.className = "badge badge-warn";
-        badge.textContent = "Review Required";
-      } else {
-        badge.className = "badge badge-ok";
-        badge.textContent = "Checks Passed";
-      }
-
-      document.getElementById("demo-findings").innerHTML = findings.map(f => `
-        <div class="preview-row" style="align-items:flex-start;gap:10px;flex-direction:column;">
-          <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
-            <code>${f.rule}</code>
-            <span class="badge ${f.cls}">${f.status}</span>
-          </div>
-          <div style="font-weight:600;color:var(--primary);font-size:0.86rem;">${f.ta}</div>
-          <div style="font-size:0.8rem;color:var(--ink-muted);">${f.en}</div>
-        </div>
-      `).join("");
-
-      lastTa = findings.map(f => f.ta).join(" ");
-      lastEn = findings.map(f => f.en).join(" ");
-    }
-
-    function speakSummary(lang) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(lang === "ta" ? lastTa : lastEn);
-      u.lang = lang === "ta" ? "ta-IN" : "en-IN";
-      u.rate = 0.94;
-      window.speechSynthesis.speak(u);
-    }
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
-
-    runDemoCheck();
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    function syncMenu() { toggle.style.display = window.innerWidth <= 720 ? 'inline-flex' : 'none'; }
+    syncMenu(); window.addEventListener('resize', syncMenu);
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
   </script>
+  <style>
+    @media (max-width:720px) {
+      #navLinks { display: none; flex-direction: column; align-items: stretch; width: 100%; padding-bottom: 8px; }
+      #navLinks.open { display: flex; }
+      .topbar-inner { flex-wrap: wrap; }
+    }
+  </style>
 </body>
 </html>

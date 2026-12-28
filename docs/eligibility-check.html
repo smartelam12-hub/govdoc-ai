@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Eligibility Check — GovDoc AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Arima:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="gov-tricolor" aria-hidden="true"></div>
+
+  <!-- Accessibility & Language Utility Bar -->
+  <div class="gov-utility">
+    <div class="wrap gov-utility-inner">
+      <div class="gov-utility-left">
+        <span>தமிழ்நாடு குடிமக்கள் ஆவண முன்-சரிபார்ப்பு சேவை</span>
+      </div>
+      <div class="gov-utility-right">
+        <span aria-label="Text size controls">
+          <button type="button" class="font-btn" onclick="changeFontSize(-1)" title="Decrease text size">A-</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(0)" title="Default text size">A</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(1)" title="Increase text size">A+</button>
+        </span>
+        <div class="lang-switch" title="Preferred language">
+          <a href="/set-language/ta" class="active">தமிழ்</a>
+          <a href="/set-language/en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Header -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="static/images/tn-logo.png" alt="Portal Logo" style="height:56px;width:56px;object-fit:contain;flex-shrink:0;">
+        <span>
+          <span class="brand-title">GovDoc AI Portal</span>
+          <span class="brand-sub">அரசு ஆவணச் சரிபார்ப்பு உதவியாளர் &middot; குடிமக்கள் வழிகாட்டி</span>
+        </span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        
+          <a class="btn btn-secondary btn-sm" href="eligibility-check.html">Citizen Login</a>
+          <a class="btn btn-primary btn-sm" href="eligibility-check.html">Register</a>
+        
+      </div>
+    </div>
+
+    <div class="gov-nav-bar">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="btn btn-ghost btn-sm" id="menuToggle" aria-label="Toggle menu" style="display:none;color:#fff;">☰ Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a class="nav-link" href="index.html">முகப்பு</a>
+          <a class="nav-link" href="scholarships.html">உதவித்தொகைகள்</a>
+          <a class="nav-link" href="eligibility-check.html">தகுதி சரிபார்ப்பு</a>
+          <a class="nav-link" href="index.html#services">சேவைகள்</a>
+          
+            <a class="nav-link" href="eligibility-check.html">ஆவணப் பட்டியல்</a>
+            <a class="nav-link" href="eligibility-check.html">உள்நுழைவு</a>
+          
+          <a class="nav-link" href="contact.html">தொடர்பு கொள்ள</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="gov-notice">
+    <div class="wrap">
+      <strong>முக்கிய அறிவிப்பு:</strong>
+      
+        இது விண்ணப்பிக்கும் முன் ஆவணங்களைச் சரிபார்க்க உதவும் வழிகாட்டிச் சேவை மட்டுமே. அதிகாரப்பூர்வ தமிழ்நாடு அரசு இணையதளம் அல்ல.
+      
+    </div>
+  </div>
+
+  
+    <div class="wrap" style="padding-top:14px;">
+      <div class="alert alert-warning" style="margin-bottom:0;font-size:0.86rem;">
+        <strong>Database Setup Notice:</strong> Supabase tables are not created yet (<code>PGRST205</code>), so local SQLite is active. Run <code>supabase/schema.sql</code> in Supabase SQL Editor and restart to connect Supabase Cloud.
+      </div>
+    </div>
+  
+
+  
+    
+  
+
+  <main id="main-content" class="page-main">
+    
+<section class="hero" style="padding:32px 0 28px;">
+  <div class="wrap">
+    <div style="margin-bottom:8px;font-size:0.84rem;color:#f4e6be;">
+      <a href="index.html" style="color:#f4e6be;">Home</a> &rsaquo; Eligibility Check
+    </div>
+    <h1 style="font-size:2rem;margin-bottom:6px;">
+      உதவித்தொகை தகுதிச் சரிபார்ப்பு
+    </h1>
+    <p class="lead" style="margin-bottom:0;">
+      
+        தமிழ்நாடு அரசு (ADW, BC/MBC/DNC, சிறுபான்மையினர்), மத்திய அரசு மற்றும் தனியார் / வங்கி நிறுவன உதவித்தொகைகளுக்கு உங்கள் தகுதியை ஒரே இடத்தில் சரிபார்க்கவும்.
+      
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card" style="margin-bottom:26px;border-top:4px solid var(--gov-navy);">
+      <h2 style="margin-bottom:16px;">உங்கள் விவரங்களை உள்ளிடவும்</h2>
+      <form method="post" action="/eligibility-check">
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="institution">Institution Type (கல்வி நிறுவனம்)</label>
+            <select class="form-control" id="institution" name="institution" required>
+              <option value="" selected>-- Select --</option>
+              <option value="govt_school" >Government School (அரசுப் பள்ளி)</option>
+              <option value="aided_school" >Govt-Aided School (அரசு உதவி பெறும் பள்ளி)</option>
+              <option value="pvt_school" >Private School (தனியார் பள்ளி)</option>
+              <option value="govt_college" >Govt University / College (அரசுக் கல்லூரி)</option>
+              <option value="pvt_college" >Private University / College (தனியார் கல்லூரி)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="level">Course / Class Level (படிப்பு)</label>
+            <select class="form-control" id="level" name="level" required>
+              <option value="" selected>-- Select --</option>
+              <option value="class_3_8" >Classes 3 to 8</option>
+              <option value="class_9_10" >Classes 9 &amp; 10</option>
+              <option value="class_11_12" >Classes 11 &amp; 12</option>
+              <option value="ug" >Undergraduate (UG)</option>
+              <option value="pg" >Postgraduate (PG)</option>
+              <option value="diploma" >Diploma / Polytechnic / ITI</option>
+              <option value="law_final" >Law College Final Year</option>
+              <option value="phd" >Full-Time PhD</option>
+              <option value="overseas" >Overseas Master's / PhD</option>
+              <option value="skill" >Skill Development Course</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="religion">Religion (மதம்)</label>
+            <select class="form-control" id="religion" name="religion" required>
+              <option value="" selected>-- Select --</option>
+              <option value="hindu" >Hindu (இந்து)</option>
+              <option value="christian" >Christian (கிறிஸ்தவர்)</option>
+              <option value="muslim" >Muslim (இஸ்லாமியர்)</option>
+              <option value="sikh" >Sikh (சீக்கியர்)</option>
+              <option value="buddhist" >Buddhist (பௌத்தர்)</option>
+              <option value="jain" >Jain (சமணர்)</option>
+              <option value="other" >Other (மற்றவை)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="community">Caste / Community (சாதி / சமூகம்)</label>
+            <select class="form-control" id="community" name="community" required>
+              <option value="" selected>-- Select --</option>
+              <option value="SC" >SC (ஆதி திராவிடர்)</option>
+              <option value="ST" >ST (பழங்குடியினர்)</option>
+              <option value="SCC" >SCC (SC Converted Christian)</option>
+              <option value="BC" >BC (பிற்படுத்தப்பட்டோர்)</option>
+              <option value="MBC" >MBC / DNC (மிகவும் பிற்படுத்தப்பட்டோர்)</option>
+              <option value="OC" >OC / General</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="income">Annual Family Income (₹, optional)</label>
+            <input class="form-control tabular" id="income" name="income" type="number" min="0" step="1000" placeholder="e.g., 180000" value="">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="gender">Gender (பாலினம்)</label>
+            <select class="form-control" id="gender" name="gender" required>
+              <option value="" selected>-- Select --</option>
+              <option value="female" >Female (பெண்)</option>
+              <option value="male" >Male (ஆண்)</option>
+              <option value="other" >Other (மற்றவை)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">
+          &#128269; தகுதியைத் தேடுக (Search)
+        </button>
+      </form>
+    </div>
+
+    
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <h4>GovDoc AI Portal</h4>
+        <p style="margin:0;color:#cfdbe8;max-width:380px;">
+          Confidence-aware multilingual document pre-verification system for Scholarship, Community, Income, Nativity, and First Graduate applications.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Citizen Services</h4>
+        <a href="index.html#services">Supported Certificates</a>
+        <a href="eligibility-check.html">Start Document Check</a>
+        <a href="eligibility-check.html">Citizen Login</a>
+        <a href="eligibility-check.html">New Citizen Registration</a>
+        <a href="contact.html">Contact Us (All 38 Districts)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Disclaimer</h4>
+        <p style="margin:0;color:#cfdbe8;font-size:0.8rem;">
+          Uploaded Aadhaar and bank identifiers are automatically masked in reports. Files are stored privately. Pre-submission guidance only — not an official Tamil Nadu Government portal.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-inner">
+        <span>&copy; 2026 GovDoc AI &mdash; Citizen Document Pre-Verification Prototype.</span>
+        <span>Languages: தமிழ் &amp; English</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/app.js"></script>
+  <script>
+    function changeFontSize(step) {
+      const root = document.documentElement;
+      if (step === 0) { root.style.fontSize = '16px'; return; }
+      const cur = parseFloat(getComputedStyle(root).fontSize) || 16;
+      root.style.fontSize = Math.min(20, Math.max(13, cur + step)) + 'px';
+    }
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    function syncMenu() { toggle.style.display = window.innerWidth <= 720 ? 'inline-flex' : 'none'; }
+    syncMenu(); window.addEventListener('resize', syncMenu);
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  </script>
+  <style>
+    @media (max-width:720px) {
+      #navLinks { display: none; flex-direction: column; align-items: stretch; width: 100%; padding-bottom: 8px; }
+      #navLinks.open { display: flex; }
+      .topbar-inner { flex-wrap: wrap; }
+    }
+  </style>
+
+<div id="staticResultsWrap" class="wrap" style="padding-bottom:48px;"></div>
+<script>
+const ALL_SCHOLARSHIPS = [{"slug": "postmatric", "title": "Post-Matric Scholarship Scheme", "title_ta": "போஸ்ட் மெட்ரிக் கல்வி உதவித் தொகை திட்டம்", "amount": "Fees + academic allowance up to ₹13,500/yr", "amount_ta": "கட்டணம் + ஆண்டுக்கு ₹13,500 வரை கல்விப்படி", "info_url": "https://tnadw.tn.gov.in/scholarships/postmatric", "portal_name": "Postmatric Scholarship Portal (UMIS)", "portal_name_ta": "போஸ்ட் மெட்ரிக் கல்வி உதவித்தொகை போர்ட்டல் (UMIS)", "portal_url": "https://umisdashboard.tnega.org/", "eligibility": ["Students belonging to SC / ST / SCC communities pursuing post-matriculation (Class 11, 12, UG, PG, Diploma, Professional) courses in recognized institutions.", "Annual family income must not exceed ₹2,50,000 from all sources.", "Applicant must hold a valid Aadhaar-seeded bank account in their own name.", "Minimum 75% attendance is generally required by the institution for renewal."], "eligibility_ta": ["அங்கீகரிக்கப்பட்ட கல்வி நிறுவனங்களில் 11, 12-ஆம் வகுப்பு, இளங்கலை, முதுகலை, டிப்ளமோ அல்லது தொழிற்படிப்பு பயிலும் ஆதி திராவிடர் / பழங்குடியினர் / மதம் மாறிய கிறிஸ்தவ மாணவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹2,50,000-க்குள் இருக்க வேண்டும்.", "விண்ணப்பதாரர் பெயரில் ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்கு இருக்க வேண்டும்."], "instructions": ["Ensure your name and date of birth match across Aadhaar, Community Certificate, Income Certificate, and Bank Passbook.", "Scan all original certificates clearly in color (no glare, shadows, or cropped borders).", "Upload your documents in the Govt Document Scanner below to detect mismatches before submitting on the UMIS portal.", "Keep your application reference number after submitting through your college nodal officer."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate (Valid)", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Previous Exam Marksheet", "name_ta": "முந்தைய தேர்வு மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "photo", "name": "Passport Size Photograph", "name_ta": "பாஸ்போர்ட் அளவு புகைப்படம்", "format": "JPG / PNG", "max_size": "20 KB – 100 KB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Jul 2026", "end_date": "31 Oct 2026"}, {"slug": "prematric", "title": "Pre-Matric Scholarship Scheme", "title_ta": "ப்ரி மெட்ரிக் கல்வி உதவித்தொகைத் திட்டம்", "amount": "Up to ₹8,000 / year (Hosteller)", "amount_ta": "ஆண்டுக்கு ₹8,000 வரை (விடுதி மாணாக்கர்)", "info_url": "https://tnadw.tn.gov.in/scholarships/prematric", "portal_name": "Postmatric / Pre-Matric Scholarship Portal (UMIS)", "portal_name_ta": "UMIS கல்வி உதவித்தொகை போர்ட்டல்", "portal_url": "https://umisdashboard.tnega.org/", "eligibility": ["SC / ST students studying in Classes 9 and 10 in government or recognized schools in Tamil Nadu.", "Annual family income limit of ₹2,50,000.", "Student must not be receiving any other central/state pre-matric scholarship."], "eligibility_ta": ["தமிழ்நாட்டில் உள்ள அரசு அல்லது அங்கீகரிக்கப்பட்ட பள்ளிகளில் 9 மற்றும் 10-ஆம் வகுப்பு பயிலும் ஆதி திராவிடர் / பழங்குடியினர் மாணவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹2,50,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Verify EMIS ID and school bonafide details before uploading.", "Check that parent/guardian income certificate is within the valid period.", "Use the Govt Document Scanner below to verify all certificates before applying."], "required_docs": [{"type": "aadhaar", "name": "Student Aadhaar Card", "name_ta": "மாணவர் ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Student / Joint Bank Passbook", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "photo", "name": "Passport Size Photograph", "name_ta": "பாஸ்போர்ட் அளவு புகைப்படம்", "format": "JPG / PNG", "max_size": "20 KB – 100 KB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Jul 2026", "end_date": "30 Sep 2026"}, {"slug": "higher-education-special", "title": "Higher Education Special Scholarship", "title_ta": "உயர்கல்வி சிறப்பு உதவித்தொகை", "amount": "₹7,500 – ₹8,000 / year", "amount_ta": "ஆண்டுக்கு ₹7,500 – ₹8,000", "info_url": "https://tnadw.tn.gov.in/scholarships/higher-education-special", "portal_name": "Postmatric Scholarship Portal (UMIS)", "portal_name_ta": "UMIS கல்வி உதவித்தொகை போர்ட்டல்", "portal_url": "https://umisdashboard.tnega.org/", "eligibility": ["SC / ST / SCC students staying in recognized college hostels and pursuing UG / PG / Professional degrees.", "Annual parental income within ₹2,50,000.", "Applicant must be enrolled as a hosteller verified by the institution."], "eligibility_ta": ["அங்கீகரிக்கப்பட்ட கல்லூரி விடுதிகளில் தங்கி இளங்கலை / முதுகலை / தொழிற்படிப்பு பயிலும் SC / ST / SCC மாணவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹2,50,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Obtain a hostel residence certificate signed by the warden/principal.", "Verify name consistency across Aadhaar, Community, Income, and Bank documents."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "photo", "name": "Passport Size Photograph", "name_ta": "பாஸ்போர்ட் அளவு புகைப்படம்", "format": "JPG / PNG", "max_size": "20 KB – 100 KB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Aug 2026", "end_date": "30 Nov 2026"}, {"slug": "overseas", "title": "Overseas Scholarship Scheme", "title_ta": "வெளிநாட்டு உயர்கல்வி உதவித்தொகை திட்டம்", "amount": "Up to ₹36 Lakh / year", "amount_ta": "ஆண்டுக்கு ₹36 லட்சம் வரை", "info_url": "https://tnadw.tn.gov.in/scholarships/overseas", "portal_name": "Overseas Scholarship Portal", "portal_name_ta": "வெளிநாட்டு உதவித்தொகை போர்ட்டல்", "portal_url": "https://tnadwscholarship.in/", "eligibility": ["Native of Tamil Nadu belonging to SC / ST / SCC community.", "Secured unconditional admission to a top-ranked foreign university (QS Top 1000) for Master's or PhD.", "Annual family income must not exceed ₹8,00,000.", "Minimum 60% marks in the qualifying degree."], "eligibility_ta": ["தமிழ்நாட்டைச் சேர்ந்த SC / ST / SCC சமூகத்தினர்.", "உலகின் முன்னணி பல்கலைக்கழகங்களில் (QS Top 1000) முதுகலை அல்லது முனைவர் பட்டப்படிப்பு சேர்க்கை பெற்றிருக்க வேண்டும்.", "குடும்ப ஆண்டு வருமானம் ₹8,00,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Keep your passport, unconditional offer letter, fee structure, and income certificate ready in PDF format.", "Cross-check applicant name spelling across Passport, Aadhaar, and Degree Certificate."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card & Passport", "name_ta": "ஆதார் அட்டை & பாஸ்போர்ட்", "format": "PDF", "max_size": "500 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "nativity_certificate", "name": "Nativity Certificate", "name_ta": "இருப்பிடச் சான்றிதழ்", "format": "PDF", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "marksheet", "name": "Degree Marksheets & Offer Letter", "name_ta": "பட்ட மதிப்பெண் & சேர்க்கை கடிதம்", "format": "PDF", "max_size": "500 KB – 5 MB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Jun 2026", "end_date": "31 Aug 2026"}, {"slug": "phd", "title": "Incentive for Full Time PhD Scholars", "title_ta": "முழுநேர முனைவர் பட்டப்படிப்பு ஊக்கத்தொகை திட்டம்", "amount": "₹1,00,000 / year", "amount_ta": "ஆண்டுக்கு ₹1,00,000", "info_url": "https://tnadw.tn.gov.in/scholarships/phd", "portal_name": "PhD Scholarship Portal", "portal_name_ta": "முனைவர் பட்டப்படிப்பு ஊக்கத்தொகை (PhD) போர்ட்டல்", "portal_url": "https://adwphdscholarship.in/", "eligibility": ["SC / ST / SCC scholars registered for full-time PhD in recognized universities/colleges in Tamil Nadu.", "Family annual income within ₹8,00,000.", "Should not be employed full-time or receiving equivalent fellowship."], "eligibility_ta": ["தமிழ்நாட்டில் உள்ள அங்கீகரிக்கப்பட்ட பல்கலைக்கழகங்களில் முழுநேர முனைவர் பட்டப்படிப்பு (PhD) பதிவு செய்த SC / ST / SCC மாணவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹8,00,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Upload PhD registration order signed by the Registrar / Research Guide.", "Run document verification below to verify name and community certificate consistency."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG", "max_size": "100 KB – 1 MB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Aug 2026", "end_date": "31 Oct 2026"}, {"slug": "state-special-postmatric", "title": "State Special Post-Matric Scholarship Scheme", "title_ta": "மாநில அரசின் சிறப்பு போஸ்ட் மெட்ரிக் உதவித் தொகை திட்டம்", "amount": "Equivalent to Union Post-Matric Scholarship", "amount_ta": "ஒன்றிய போஸ்ட் மெட்ரிக் உதவித்தொகைக்கு இணையானது", "info_url": "https://tnadw.tn.gov.in/scholarships/state-special-postmatric", "portal_name": "Postmatric Scholarship Portal (UMIS)", "portal_name_ta": "போஸ்ட் மெட்ரிக் கல்வி உதவித்தொகை போர்ட்டல்", "portal_url": "https://umisdashboard.tnega.org/", "eligibility": ["SC / ST / SCC students covered under special state post-matric provisions.", "Studying in recognized institutions in Tamil Nadu.", "Annual family income within prescribed state limits."], "eligibility_ta": ["தமிழ்நாடு அரசின் சிறப்பு போஸ்ட் மெட்ரிக் திட்ட விதிகளுக்கு உட்பட்ட SC / ST / SCC மாணவர்கள்."], "instructions": ["Ensure all e-Sevai certificates have valid digital QR/reference numbers.", "Verify name and DOB consistency using the Govt Document Scanner below."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Jul 2026", "end_date": "31 Oct 2026"}, {"slug": "law-internship", "title": "Internship Stipend for Law College Final Year Students", "title_ta": "சட்டக் கல்லூரி இறுதி ஆண்டு மாணாக்கர்களுக்கான உட்பயிற்சி உதவித் தொகை திட்டம்", "amount": "₹10,000 / year", "amount_ta": "ஆண்டுக்கு ₹10,000", "info_url": "https://tnadw.tn.gov.in/scholarships/law-internship", "portal_name": "Postmatric Scholarship Portal (UMIS)", "portal_name_ta": "UMIS கல்வி உதவித்தொகை போர்ட்டல்", "portal_url": "https://umisdashboard.tnega.org/", "eligibility": ["SC / ST / SCC final year students enrolled in recognized law colleges in Tamil Nadu.", "Must submit internship confirmation letter from a senior advocate / legal firm."], "eligibility_ta": ["தமிழ்நாட்டில் உள்ள அங்கீகரிக்கப்பட்ட சட்டக் கல்லூரிகளில் இறுதி ஆண்டு பயிலும் SC / ST / SCC மாணவர்கள்."], "instructions": ["Keep your law college bonafide certificate and internship confirmation letter ready.", "Use the Govt Document Scanner below to verify all certificates before submission."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG", "max_size": "100 KB – 1 MB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Sep 2026", "end_date": "30 Nov 2026"}, {"slug": "girl-child-incentive", "title": "Special Incentive Scheme for Girl Students", "title_ta": "பெண் கல்வி சிறப்பு ஊக்கத்தொகை திட்டம்", "amount": "Annual incentive amount", "amount_ta": "ஆண்டு ஊக்கத்தொகை", "info_url": "https://tnadw.tn.gov.in/scholarships/girl-child-incentive", "portal_name": "Postmatric Scholarship Portal (UMIS)", "portal_name_ta": "UMIS கல்வி உதவித்தொகை போர்ட்டல்", "portal_url": "https://umisdashboard.tnega.org/", "eligibility": ["SC / ST girl students enrolled in eligible school classes (Classes 3 to 6 as per scheme guidelines).", "Must be studying in government or government-aided schools in Tamil Nadu."], "eligibility_ta": ["அரசு மற்றும் அரசு உதவி பெறும் பள்ளிகளில் பயிலும் SC / ST மாணவியர்."], "instructions": ["Confirm EMIS record and student/parent bank account Aadhaar seeding.", "Check document readability using the Govt Document Scanner below."], "required_docs": [{"type": "aadhaar", "name": "Student Aadhaar Card", "name_ta": "மாணவி ஆதார் அட்டை", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG", "max_size": "100 KB – 1 MB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Jul 2026", "end_date": "30 Sep 2026"}, {"slug": "skill-voucher", "title": "Skill Voucher Scheme", "title_ta": "உயர்திறன் ஊக்கத் தொகை திட்டம்", "amount": "₹12,000 – ₹25,000 (one-time)", "amount_ta": "₹12,000 – ₹25,000 (ஒருமுறை)", "info_url": "https://tnadw.tn.gov.in/scholarships/skill-voucher", "portal_name": "Postmatric Scholarship Portal (UMIS)", "portal_name_ta": "UMIS கல்வி உதவித்தொகை போர்ட்டல்", "portal_url": "https://umisdashboard.tnega.org/", "eligibility": ["Eligible SC / ST / SCC youth enrolling in approved skill development and certification programs.", "Valid community certificate and Aadhaar-linked bank account required."], "eligibility_ta": ["அங்கீகரிக்கப்பட்ட திறன் மேம்பாட்டுப் பயிற்சிகளில் சேரும் தகுதியுள்ள SC / ST / SCC இளைஞர்கள்."], "instructions": ["Keep training center enrollment proof ready alongside standard ID and community certificates.", "Verify your documents using the Govt Document Scanner before applying."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG", "max_size": "100 KB – 1 MB", "mandatory": true}], "category": "TN State (ADW)", "start_date": "01 Aug 2026", "end_date": "31 Dec 2026"}, {"slug": "bc-mbc-postmatric", "category": "TN BC/MBC/DNC", "title": "TN BC / MBC / DNC Post-Matric Scholarship", "title_ta": "பிற்படுத்தப்பட்டோர் / மிகவும் பிற்படுத்தப்பட்டோர் போஸ்ட் மெட்ரிக் உதவித்தொகை", "amount": "Tuition, exam fees & maintenance allowance", "amount_ta": "கல்விக் கட்டணம் & பராமரிப்புத் தொகை", "info_url": "https://bcmbcmw.tn.gov.in/welfschemes.htm", "portal_name": "TN BC/MBC Welfare Portal", "portal_name_ta": "தமிழ்நாடு பிற்படுத்தப்பட்டோர் நல போர்ட்டல்", "portal_url": "https://bcmbcmw.tn.gov.in/", "eligibility": ["Students belonging to BC / MBC / DNC communities studying in recognized institutions in Tamil Nadu.", "Studying Class 11, 12, UG, PG, Diploma, or professional courses.", "Annual family income must not exceed ₹2,50,000."], "eligibility_ta": ["BC / MBC / DNC சமூகத்தைச் சேர்ந்த 11, 12, UG, PG, டிப்ளமோ அல்லது தொழிற்படிப்பு மாணவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹2,50,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Verify community certificate and income certificate issued through TN e-Sevai.", "Submit through your college/school scholarship nodal officer."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Jul 2026", "end_date": "31 Oct 2026"}, {"slug": "bc-mbc-free-education", "category": "TN BC/MBC/DNC", "title": "TN BC / MBC / DNC Free Education Scheme (UG)", "title_ta": "BC / MBC / DNC இலவச கல்வித் திட்டம் (இளங்கலை)", "amount": "Full tuition fee exemption (Govt / Aided Colleges)", "amount_ta": "முழு கல்விக் கட்டண விலக்கு (அரசு / உதவி பெறும் கல்லூரி)", "info_url": "https://bcmbcmw.tn.gov.in/welfschemes.htm", "portal_name": "TN BC/MBC Welfare Portal", "portal_name_ta": "தமிழ்நாடு பிற்படுத்தப்பட்டோர் நல போர்ட்டல்", "portal_url": "https://bcmbcmw.tn.gov.in/", "eligibility": ["BC / MBC / DNC students pursuing 3-year UG degree in Government or Govt-Aided colleges.", "First graduate in the family or annual family income within ₹2,50,000."], "eligibility_ta": ["அரசு அல்லது அரசு உதவி பெறும் கல்லூரிகளில் இளங்கலை பயிலும் BC / MBC / DNC மாணவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹2,50,000-க்குள் அல்லது முதல் பட்டதாரி."], "instructions": ["Keep your First Graduate Certificate ready if claiming exemption under that category.", "Cross-check name and community across Aadhaar and college admission records."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Jul 2026", "end_date": "31 Oct 2026"}, {"slug": "minority-postmatric", "category": "Minorities", "title": "Minority Community Post-Matric Scholarship (NSP)", "title_ta": "சிறுபான்மையினர் போஸ்ட் மெட்ரிக் உதவித்தொகை (NSP)", "amount": "Up to ₹10,000 + admission/tuition fees", "amount_ta": "₹10,000 வரை + கல்விக் கட்டணம்", "info_url": "https://scholarships.gov.in/", "portal_name": "National Scholarship Portal (NSP)", "portal_name_ta": "தேசிய உதவித்தொகை போர்ட்டல் (NSP)", "portal_url": "https://scholarships.gov.in/", "eligibility": ["Students belonging to notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).", "Studying Class 11, 12, UG, PG, Diploma, or PhD.", "Annual family income within ₹2,00,000."], "eligibility_ta": ["இஸ்லாமியர், கிறிஸ்தவர், சீக்கியர், பௌத்தர், சமணர் ஆகிய சிறுபான்மையினர் மாணவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹2,00,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Complete One-Time Registration (OTR) on NSP using Aadhaar e-KYC.", "Ensure bank account is Aadhaar-seeded for DBT credit."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Aug 2026", "end_date": "31 Oct 2026"}, {"slug": "nsp-csss", "category": "Central Govt", "title": "Central Sector Scheme of Scholarship (CSSS)", "title_ta": "மத்திய அரசின் கல்லூரி & பல்கலைக்கழக உதவித்தொகை (CSSS)", "amount": "₹12,000 – ₹20,000 / year", "amount_ta": "ஆண்டுக்கு ₹12,000 – ₹20,000", "info_url": "https://scholarships.gov.in/", "portal_name": "National Scholarship Portal (NSP)", "portal_name_ta": "தேசிய உதவித்தொகை போர்ட்டல் (NSP)", "portal_url": "https://scholarships.gov.in/", "eligibility": ["Open to ALL communities (SC, ST, SCC, BC, MBC, OC).", "Students pursuing regular UG or PG courses in recognized colleges/universities.", "Annual family income must not exceed ₹4,50,000."], "eligibility_ta": ["அனைத்து சமூக (SC, ST, BC, MBC, OC) மாணவர்களும் விண்ணப்பிக்கலாம்.", "குடும்ப ஆண்டு வருமானம் ₹4,50,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Requires scoring above the 80th percentile in Class 12 board exams.", "Apply online on the National Scholarship Portal (NSP) before deadline."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Aug 2026", "end_date": "31 Oct 2026"}, {"slug": "nsp-pragati", "category": "Central Govt", "title": "AICTE Pragati Scholarship (Girl Students)", "title_ta": "AICTE பிரகதி உதவித்தொகை (மாணவியர் மட்டும்)", "amount": "₹50,000 / year", "amount_ta": "ஆண்டுக்கு ₹50,000", "info_url": "https://www.aicte-india.org/schemes/students-development-schemes/Pragati", "portal_name": "National Scholarship Portal (AICTE)", "portal_name_ta": "NSP / AICTE போர்ட்டல்", "portal_url": "https://scholarships.gov.in/", "eligibility": ["Exclusively for female students (all communities eligible).", "Enrolled in technical Degree (UG) or Diploma in AICTE-approved colleges.", "Annual family income must not exceed ₹8,00,000."], "eligibility_ta": ["அனைத்து சமூக மாணவியருக்கும் (பெண்கள் மட்டும்).", "AICTE அங்கீகாரம் பெற்ற கல்லூரிகளில் தொழில்நுட்ப UG / டிப்ளமோ பயில்பவர்கள்.", "குடும்ப ஆண்டு வருமானம் ₹8,00,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Keep college admission letter, fee receipt, and income certificate ready.", "Maximum two girl children per family can avail this scheme."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Aug 2026", "end_date": "31 Oct 2026"}, {"slug": "nsp-nmms", "category": "Central Govt", "title": "National Means-cum-Merit Scholarship (NMMS)", "title_ta": "தேசிய வருவாய் வழி மற்றும் திறன் படிப்பு உதவித்தொகை (NMMS)", "amount": "₹12,000 / year", "amount_ta": "ஆண்டுக்கு ₹12,000", "info_url": "https://scholarships.gov.in/", "portal_name": "National Scholarship Portal (NSP)", "portal_name_ta": "தேசிய உதவித்தொகை போர்ட்டல் (NSP)", "portal_url": "https://scholarships.gov.in/", "eligibility": ["Open to ALL communities studying in Government or Govt-Aided schools only.", "Classes 9 to 12 (selected via Class 8 NMMS exam).", "Annual family income must not exceed ₹3,50,000."], "eligibility_ta": ["அரசு அல்லது அரசு உதவி பெறும் பள்ளிகளில் 9–12 வகுப்பு பயிலும் அனைத்து சமூக மாணவர்களும்.", "குடும்ப ஆண்டு வருமானம் ₹3,50,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Private school students are not eligible for NMMS.", "Ensure bank account is linked with Aadhaar for NSP DBT payments."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Aug 2026", "end_date": "30 Sep 2026"}, {"slug": "sbi-asha", "category": "Private / Bank CSR", "title": "SBI Asha Scholarship Program (State Bank of India)", "title_ta": "SBI ஆஷா உதவித்தொகைத் திட்டம் (வங்கி)", "amount": "₹15,000 – ₹70,000 / year", "amount_ta": "ஆண்டுக்கு ₹15,000 – ₹70,000", "info_url": "https://www.buddy4study.com/page/sbi-asha-scholarship-program", "portal_name": "SBI Asha (Buddy4Study)", "portal_name_ta": "SBI ஆஷா போர்ட்டல்", "portal_url": "https://www.buddy4study.com/page/sbi-asha-scholarship-program", "eligibility": ["Open to ALL communities and ALL religions across India.", "Students in Classes 6–12, UG, PG, or Diploma/IIT/IIM courses.", "Annual family income within ₹3,00,000 (school) / ₹6,00,000 (college)."], "eligibility_ta": ["அனைத்து சமூக மற்றும் மத மாணவர்களும் விண்ணப்பிக்கலாம்.", "பள்ளி (6–12), UG, PG, டிப்ளமோ மாணவர்கள்; குடும்ப வருமானம் ₹3L–₹6L-க்குள்."], "instructions": ["Minimum 75% marks in the previous academic year required.", "Scan fee receipt, admission proof, marksheet, and income certificate before applying."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Aug 2026", "end_date": "30 Nov 2026"}, {"slug": "hdfc-parivartan", "category": "Private / Bank CSR", "title": "HDFC Bank Parivartan's ECSS Programme", "title_ta": "HDFC வங்கி பரிவர்த்தன் உதவித்தொகைத் திட்டம்", "amount": "₹15,000 – ₹75,000 / year", "amount_ta": "ஆண்டுக்கு ₹15,000 – ₹75,000", "info_url": "https://www.buddy4study.com/page/hdfc-bank-parivartans-ecss-programme", "portal_name": "HDFC Parivartan Portal", "portal_name_ta": "HDFC பரிவர்த்தன் போர்ட்டல்", "portal_url": "https://www.buddy4study.com/page/hdfc-bank-parivartans-ecss-programme", "eligibility": ["Open to ALL communities and ALL religions (Govt & Private schools/colleges).", "Classes 1–12, Diploma, UG, and PG students.", "Annual family income must not exceed ₹2,50,000."], "eligibility_ta": ["அனைத்து சமூக மற்றும் மத மாணவர்களும் (அரசு / தனியார்).", "குடும்ப ஆண்டு வருமானம் ₹2,50,000-க்குள் இருக்க வேண்டும்."], "instructions": ["Keep personal/family crisis proof ready if applying under the need-based category.", "Minimum 55% marks in the previous qualifying exam."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Jul 2026", "end_date": "31 Dec 2026"}, {"slug": "reliance-foundation", "category": "Private / Bank CSR", "title": "Reliance Foundation Undergraduate Scholarship", "title_ta": "ரிலையன்ஸ் அறக்கட்டளை இளங்கலை உதவித்தொகை", "amount": "Up to ₹2,00,000 (degree duration)", "amount_ta": "₹2,00,000 வரை (பட்டப்படிப்பு காலம் முழுவதும்)", "info_url": "https://www.scholarships.reliancefoundation.org/", "portal_name": "Reliance Foundation Portal", "portal_name_ta": "ரிலையன்ஸ் அறக்கட்டளை போர்ட்டல்", "portal_url": "https://www.scholarships.reliancefoundation.org/", "eligibility": ["Open to ALL communities and ALL religions.", "1st-year regular Undergraduate (UG) students in any stream (Govt or Private college).", "Annual household income up to ₹15,00,000 (preference for under ₹2.5L)."], "eligibility_ta": ["அனைத்து சமூக மற்றும் மத மாணவர்களும் (அரசு / தனியார் கல்லூரி).", "இளங்கலை (UG) மாணவர்கள்; குடும்ப வருமானம் ₹15,00,000-க்குள்."], "instructions": ["Includes an online aptitude test as part of selection.", "Upload Class 10 & 12 marksheets, bonafide certificate, and income proof."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Aug 2026", "end_date": "15 Oct 2026"}, {"slug": "tata-capital-pankh", "category": "Private / Bank CSR", "title": "Tata Capital Pankh Scholarship Program", "title_ta": "டாடா கேபிடல் பங்க் உதவித்தொகைத் திட்டம்", "amount": "Up to 80% of tuition fees (max ₹12,000 – ₹50,000)", "amount_ta": "கல்விக் கட்டணத்தில் 80% வரை (₹12,000 – ₹50,000)", "info_url": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-program", "portal_name": "Tata Capital Pankh Portal", "portal_name_ta": "டாடா கேபிடல் போர்ட்டல்", "portal_url": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-program", "eligibility": ["Open to ALL communities and ALL religions.", "Students in Classes 11–12, Diploma, or Undergraduate (UG) courses.", "Annual family income must not exceed ₹2,50,000."], "eligibility_ta": ["அனைத்து சமூக மற்றும் மத மாணவர்களும்.", "11–12, டிப்ளமோ அல்லது UG மாணவர்கள்; குடும்ப வருமானம் ₹2,50,000-க்குள்."], "instructions": ["Requires minimum 60% marks in the previous academic year.", "Verify name and bank details before final upload."], "required_docs": [{"type": "aadhaar", "name": "Aadhaar Card", "name_ta": "ஆதார் அட்டை", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "community_certificate", "name": "Community Certificate", "name_ta": "சாதிச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "income_certificate", "name": "Income Certificate", "name_ta": "வருமானச் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}, {"type": "bank_passbook", "name": "Bank Passbook Front Page", "name_ta": "வங்கி கணக்குப் புத்தகம்", "format": "PDF / JPG / PNG", "max_size": "100 KB – 1 MB", "mandatory": true}, {"type": "marksheet", "name": "Latest Marksheet", "name_ta": "மதிப்பெண் சான்றிதழ்", "format": "PDF / JPG / PNG", "max_size": "200 KB – 2 MB", "mandatory": true}], "start_date": "01 Jul 2026", "end_date": "30 Nov 2026"}];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector('main form');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inst = document.getElementById('institution').value;
+    const lvl = document.getElementById('level').value;
+    const rel = document.getElementById('religion').value;
+    const comm = document.getElementById('community').value;
+    const incRaw = document.getElementById('income').value.trim();
+    const inc = incRaw ? parseInt(incRaw, 10) : null;
+    const gen = document.getElementById('gender').value;
+    if (!inst || !lvl || !rel || !comm || !gen) return;
+
+    const isAdw = ['SC', 'ST', 'SCC'].includes(comm);
+    const isSchool = ['govt_school', 'aided_school', 'pvt_school'].includes(inst);
+    const isGovtSchool = ['govt_school', 'aided_school'].includes(inst);
+    const isCollege = ['govt_college', 'pvt_college'].includes(inst);
+
+    const rows = ALL_SCHOLARSHIPS.map((s) => {
+      const slug = s.slug;
+      const cat = s.category || 'TN State (ADW)';
+      const reasons = [];
+
+      if (cat === 'TN State (ADW)') {
+        if (!isAdw) reasons.push(`Community '${comm}' is not eligible under ADW schemes (only SC / ST / SCC qualify).`);
+        else if (comm === 'SCC' && ['prematric', 'girl-child-incentive'].includes(slug)) {
+          reasons.push('SCC are primarily covered under state post-matric / special schemes.');
+        }
+        if (comm === 'SC' && !['hindu', 'sikh', 'buddhist'].includes(rel)) {
+          reasons.push('For this religion, SC status may be classified as SCC or Minority.');
+        }
+      } else if (slug === 'bc-mbc-postmatric') {
+        if (!['BC', 'MBC'].includes(comm)) reasons.push('Only BC / MBC / DNC communities qualify.');
+        if (!['class_11_12', 'ug', 'pg', 'diploma', 'law_final'].includes(lvl)) reasons.push('Requires Class 11–12, UG, PG, Diploma, or professional course.');
+        if (inc !== null && inc > 250000) reasons.push('Income exceeds ₹2,50,000 limit.');
+      } else if (slug === 'bc-mbc-free-education') {
+        if (!['BC', 'MBC'].includes(comm)) reasons.push('Only BC / MBC / DNC communities qualify.');
+        if (inst !== 'govt_college' || lvl !== 'ug') reasons.push('Requires UG degree in a Govt / Govt-Aided college.');
+        if (inc !== null && inc > 250000) reasons.push('Income exceeds ₹2,50,000 limit.');
+      } else if (slug === 'minority-postmatric') {
+        if (!['muslim', 'christian', 'sikh', 'buddhist', 'jain'].includes(rel)) reasons.push('Only notified minority religions qualify.');
+        if (!['class_11_12', 'ug', 'pg', 'diploma', 'phd', 'law_final'].includes(lvl)) reasons.push('Requires Class 11–12 or college enrollment.');
+        if (inc !== null && inc > 200000) reasons.push('Income exceeds ₹2,00,000 limit.');
+      } else if (slug === 'nsp-csss') {
+        if (!isCollege || !['ug', 'pg'].includes(lvl)) reasons.push('Requires regular UG or PG enrollment.');
+        if (inc !== null && inc > 450000) reasons.push('Income exceeds ₹4,50,000 limit.');
+      } else if (slug === 'nsp-pragati') {
+        if (gen !== 'female') reasons.push('Exclusively for female students.');
+        if (!isCollege || !['ug', 'diploma'].includes(lvl)) reasons.push('Requires technical UG or Diploma enrollment.');
+        if (inc !== null && inc > 800000) reasons.push('Income exceeds ₹8,00,000 limit.');
+      } else if (slug === 'nsp-nmms') {
+        if (!isGovtSchool || !['class_9_10', 'class_11_12'].includes(lvl)) reasons.push('Only Class 9–12 in Govt / Aided schools qualify.');
+        if (inc !== null && inc > 350000) reasons.push('Income exceeds ₹3,50,000 limit.');
+      } else if (slug === 'sbi-asha') {
+        if (!['class_3_8', 'class_9_10', 'class_11_12', 'ug', 'pg', 'diploma'].includes(lvl)) reasons.push('Requires school, UG, PG, or Diploma enrollment.');
+        const cap = isSchool ? 300000 : 600000;
+        if (inc !== null && inc > cap) reasons.push(`Income exceeds ₹${cap.toLocaleString('en-IN')} limit.`);
+      } else if (slug === 'hdfc-parivartan') {
+        if (!['class_3_8', 'class_9_10', 'class_11_12', 'ug', 'pg', 'diploma'].includes(lvl)) reasons.push('Requires school, Diploma, UG, or PG enrollment.');
+        if (inc !== null && inc > 250000) reasons.push('Income exceeds ₹2,50,000 limit.');
+      } else if (slug === 'reliance-foundation') {
+        if (!isCollege || lvl !== 'ug') reasons.push('Only regular UG college students qualify.');
+        if (inc !== null && inc > 1500000) reasons.push('Income exceeds ₹15,00,000 limit.');
+      } else if (slug === 'tata-capital-pankh') {
+        if (!['class_11_12', 'diploma', 'ug'].includes(lvl)) reasons.push('Requires Class 11–12, Diploma, or UG enrollment.');
+        if (inc !== null && inc > 250000) reasons.push('Income exceeds ₹2,50,000 limit.');
+      }
+
+      if (slug === 'prematric' && (!isSchool || lvl !== 'class_9_10')) reasons.push('Only Class 9 & 10 school students qualify.');
+      if (slug === 'postmatric' && !['class_11_12', 'ug', 'pg', 'diploma', 'law_final'].includes(lvl)) reasons.push('Requires Class 11–12, UG, PG, Diploma, or professional course.');
+      if (slug === 'higher-education-special' && (!isCollege || !['ug', 'pg', 'diploma'].includes(lvl))) reasons.push('Only college hostellers (UG/PG/Diploma) qualify.');
+      if (slug === 'overseas' && !['overseas', 'pg', 'phd'].includes(lvl)) reasons.push('Only Master / PhD overseas applicants qualify.');
+      if (slug === 'phd' && (!isCollege || lvl !== 'phd')) reasons.push('Only full-time PhD scholars qualify.');
+      if (slug === 'state-special-postmatric' && !['class_11_12', 'ug', 'pg', 'diploma', 'law_final'].includes(lvl)) reasons.push('Requires Class 11 to PG / Diploma.');
+      if (slug === 'law-internship' && (!isCollege || lvl !== 'law_final')) reasons.push('Only final-year Law College students qualify.');
+      if (slug === 'girl-child-incentive' && (gen !== 'female' || !isGovtSchool || !['class_3_8', 'class_9_10'].includes(lvl))) reasons.push('Only girl students in Govt / Aided schools qualify.');
+      if (slug === 'skill-voucher' && !['skill', 'diploma', 'ug', 'class_11_12'].includes(lvl)) reasons.push('Requires approved skill/vocational enrollment.');
+
+      return {
+        s,
+        eligible: reasons.length === 0,
+        reasons: reasons.length ? reasons : ['Matches community, institution, course level, and income guidelines.'],
+      };
+    }).sort((a, b) => (a.eligible === b.eligible ? 0 : a.eligible ? -1 : 1));
+
+    const avail = rows.filter((r) => r.eligible).length;
+    const unavail = rows.length - avail;
+    const wrap = document.getElementById('staticResultsWrap');
+    wrap.innerHTML =
+      `<div class="grid-2" style="margin-bottom:20px;">
+        <div class="stat-card" style="border-left-color:var(--ok);"><div class="stat-value" style="color:var(--ok);">${avail}</div><div class="stat-label">Available Scholarships</div></div>
+        <div class="stat-card" style="border-left-color:var(--err);"><div class="stat-value" style="color:var(--err);">${unavail}</div><div class="stat-label">Not Available</div></div>
+      </div>
+      <div class="card"><h2 style="margin-bottom:14px;">Eligibility Results</h2><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Scholarship &amp; Category</th><th>Status</th><th>Reason</th><th>Action</th></tr></thead><tbody>` +
+      rows.map((r) => `<tr>
+        <td><span class="badge badge-info" style="margin-bottom:4px;">${r.s.category}</span><br><strong>${r.s.title}</strong>
+        <div style="font-size:0.78rem;color:var(--ink-muted);">Start: ${r.s.start_date} | End: ${r.s.end_date}</div></td>
+        <td>${r.eligible ? '<span class="badge badge-ok">Available</span>' : '<span class="badge badge-err">Not Available</span>'}</td>
+        <td style="font-size:0.85rem;">${r.reasons.join('<br>')}</td>
+        <td><div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn btn-primary btn-sm" href="scholarships/${r.s.slug}.html">View Details</a>
+          ${r.eligible ? `<a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="${r.s.portal_url}">Official Portal &#8599;</a>` : ''}
+        </div></td>
+      </tr>`).join('') +
+      '</tbody></table></div></div>';
+    wrap.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
