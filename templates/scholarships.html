@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Scholarships — Tamil Nadu Government Schemes | GovDoc AI{% endblock %}
+{% block body %}
+<section class="hero" style="padding:36px 0 32px;">
+  <div class="wrap">
+    <div class="eyebrow">Directorate of Adi Dravidar Welfare &middot; Scholarships</div>
+    <h1 style="font-size:2rem;margin-bottom:8px;">
+      {% if current_lang == 'ta' %}உதவித்தொகை திட்டங்கள்{% else %}Available Scholarship Schemes{% endif %}
+    </h1>
+    <p class="lead" style="margin-bottom:14px;">
+      {% if current_lang == 'ta' %}
+        திட்டத்தைத் தேர்ந்தெடுத்து தகுதி, வழிகாட்டுதல்கள், தேவையான ஆவணங்கள் மற்றும் கோப்பு அளவுகளைப் பார்வையிட்டு, ஆவணச் சரிபார்ப்பைத் தொடங்கவும்.
+      {% else %}
+        Click any scholarship below to view eligibility, instructions, required documents, file size limits, and scan your documents for mistakes before applying.
+      {% endif %}
+    </p>
+    <a href="{{ url_for('eligibility_check') }}" class="btn btn-gold">
+      &#128269; {% if current_lang == 'ta' %}உங்கள் தகுதியைச் சரிபார்க்கவும்{% else %}Check My Eligibility{% endif %}
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid-3">
+      {% for s in scholarships %}
+      <div class="card service-card">
+        <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="badge {% if s.category == 'Central Govt' %}badge-warn{% elif s.category == 'Private / Bank CSR' %}badge-ok{% else %}badge-info{% endif %}">{{ s.category }}</span>
+            <span class="badge badge-info">{{ s.required_docs|length }} Docs</span>
+          </div>
+          <h3 class="card-title">{{ s.title }}</h3>
+          <div style="color:var(--gov-blue);font-size:0.87rem;font-weight:600;margin-bottom:8px;font-family:var(--font-ta);">{{ s.title_ta }}</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.9rem;">
+            {% if current_lang == 'ta' %}{{ s.amount_ta }}{% else %}{{ s.amount }}{% endif %}
+          </p>
+          <div style="font-size:0.79rem;color:var(--ink-muted);margin-bottom:12px;padding:6px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">{{ s.start_date }}</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">{{ s.end_date }}</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="{{ url_for('scholarship_detail', slug=s.slug) }}" class="btn btn-primary btn-sm" style="width:100%;">
+            {% if current_lang == 'ta' %}தகுதி &amp; ஆவண சரிபார்ப்பு &rarr;{% else %}View Details &amp; Scan Docs &rarr;{% endif %}
+          </a>
+          <a href="{{ s.portal_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="width:100%;">
+            {{ s.portal_name }} &#8599;
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

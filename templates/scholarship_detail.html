@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}{{ sch.title }} — Eligibility &amp; Document Scan | GovDoc AI{% endblock %}
+{% block body %}
+<section class="hero" style="padding:32px 0 28px;">
+  <div class="wrap">
+    <div style="margin-bottom:10px;">
+      <a href="{{ url_for('scholarships_list') }}" style="color:#f4e6be;font-size:0.85rem;">&larr; All Scholarships</a>
+    </div>
+    <h1 style="font-size:1.95rem;margin-bottom:6px;">{{ sch.title }}</h1>
+    <div style="font-family:var(--font-ta);color:#f4e6be;font-size:1.05rem;font-weight:600;margin-bottom:10px;">{{ sch.title_ta }}</div>
+    <p class="lead" style="margin-bottom:0;">
+      <strong>Benefit:</strong> {{ sch.amount }} &nbsp;|&nbsp;
+      <strong>Start Date:</strong> {{ sch.start_date }} &nbsp;|&nbsp;
+      <strong>End Date:</strong> {{ sch.end_date }} &nbsp;|&nbsp;
+      <strong>Helpline:</strong> 1800 599 7638
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <!-- Action Banner: Govt Document Scanning -->
+    <div class="card" style="margin-bottom:24px;border-left:5px solid var(--gov-gold);background:var(--gov-gold-soft);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+        <div>
+          <h2 style="border:none;padding:0;margin:0 0 4px;font-size:1.25rem;color:var(--gov-navy);">
+            {% if current_lang == 'ta' %}அரசு ஆவண ஸ்கேனிங் &amp; பிழை கண்டறிதல்{% else %}Govt Document Scanning &amp; Mismatch Check{% endif %}
+          </h2>
+          <p style="margin:0;color:#4a3500;font-size:0.9rem;">
+            {% if current_lang == 'ta' %}
+              விண்ணப்பிக்கும் முன் உங்கள் ஆவணங்களைப் பதிவேற்றி பெயர், பிறந்த தேதி, வருமானம் மற்றும் செல்லுபடியாகும் தேதிகளைச் சரிபார்க்கவும். பிழைகளை எங்கு, எப்படி மாற்றுவது என்ற அதிகாரப்பூர்வ இணைப்பும் வழங்கப்படும்.
+            {% else %}
+              Upload your documents to scan and detect mismatches before applying. You will get exact guidance on where and how to correct each mistake with official government website links.
+            {% endif %}
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="{{ url_for('applications.new_application') }}" class="btn btn-primary btn-lg">
+            &#128196; {% if current_lang == 'ta' %}ஆவணங்களை ஸ்கேன் செய்க{% else %}Start Govt Document Scan{% endif %}
+          </a>
+          <a href="{{ sch.portal_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            Official Portal &#8599;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <!-- Eligibility -->
+      <div class="card">
+        <h3 class="card-title" style="border-bottom:2px solid var(--gov-navy);padding-bottom:8px;margin-bottom:12px;">
+          {% if current_lang == 'ta' %}தகுதி நிபந்தனைகள் (Eligibility){% else %}Eligibility Criteria{% endif %}
+        </h3>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
+          {% if current_lang == 'ta' %}
+            {% for item in sch.eligibility_ta %}<li>{{ item }}</li>{% endfor %}
+          {% else %}
+            {% for item in sch.eligibility %}<li>{{ item }}</li>{% endfor %}
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Instructions -->
+      <div class="card">
+        <h3 class="card-title" style="border-bottom:2px solid var(--gov-gold);padding-bottom:8px;margin-bottom:12px;">
+          {% if current_lang == 'ta' %}விண்ணப்ப வழிமுறைகள் (Instructions){% else %}Application Instructions{% endif %}
+        </h3>
+        <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
+          {% for step in sch.instructions %}<li>{{ step }}</li>{% endfor %}
+        </ol>
+        <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:0.86rem;">
+          <strong>Official Info Page:</strong>
+          <a href="{{ sch.info_url }}" target="_blank" rel="noopener noreferrer">{{ sch.info_url }} &#8599;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Required Documents & File Size Table -->
+    <div class="card" style="margin-bottom:24px;">
+      <h3 class="card-title" style="margin-bottom:12px;">
+        {% if current_lang == 'ta' %}தேவையான ஆவணங்கள் மற்றும் கோப்பு அளவு (Required Documents &amp; File Size){% else %}Required Documents &amp; File Size Guidelines{% endif %}
+      </h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Document</th>
+              <th>Allowed Format</th>
+              <th>Recommended File Size</th>
+              <th>Type</th>
+              <th>Where to Fix Mistakes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in sch.required_docs %}
+            {% set guide = correction_guide_for(d.type) %}
+            <tr>
+              <td class="tabular">{{ loop.index }}</td>
+              <td>
+                <strong>{{ d.name }}</strong>
+                <div style="font-size:0.8rem;color:var(--gov-blue);font-family:var(--font-ta);">{{ d.name_ta }}</div>
+              </td>
+              <td><code>{{ d.format }}</code></td>
+              <td class="tabular">{{ d.max_size }}</td>
+              <td>
+                {% if d.mandatory %}
+                  <span class="badge badge-err">Mandatory</span>
+                {% else %}
+                  <span class="badge badge-info">Optional</span>
+                {% endif %}
+              </td>
+              <td style="font-size:0.83rem;">
+                <a href="{{ guide.url }}" target="_blank" rel="noopener noreferrer">{{ guide.link_label }} &#8599;</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <a href="{{ url_for('applications.new_application') }}" class="btn btn-primary btn-lg">
+        Upload &amp; Scan Documents for Mismatches &rarr;
+      </a>
+      <a href="{{ sch.portal_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
+        Apply on {{ sch.portal_name }} &#8599;
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

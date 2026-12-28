@@ -1,7 +1,13 @@
 """GovDoc AI — Main Flask Application Entry Point."""
-from flask import Flask, render_template, session, jsonify
+from flask import Flask, render_template, session, jsonify, abort, request
 from config import Config
 from services.supabase_service import repo
+from services.scholarship_catalog import (
+    SCHOLARSHIPS,
+    SCHOLARSHIPS_BY_SLUG,
+    correction_guide_for,
+    evaluate_eligibility,
+)
 from ai_engine.tamil_nlp import doc_label, field_label
 from routes.auth import auth_bp
 from routes.applications import applications_bp
@@ -32,6 +38,7 @@ def create_app() -> Flask:
             "schema_missing": getattr(repo, "schema_missing", False),
             "doc_label": doc_label,
             "field_label": field_label,
+            "correction_guide_for": correction_guide_for,
         }
 
     @app.after_request
@@ -44,7 +51,58 @@ def create_app() -> Flask:
     @app.route("/")
     def index():
         services = repo.list_services()
-        return render_template("index.html", services=services)
+        return render_template("index.html", services=services, scholarships=SCHOLARSHIPS)
+
+    @app.route("/scholarships")
+    def scholarships_list():
+        return render_template("scholarships.html", scholarships=SCHOLARSHIPS)
+
+    @app.route("/scholarships/<slug>")
+    def scholarship_detail(slug):
+        sch = SCHOLARSHIPS_BY_SLUG.get(slug)
+        if not sch:
+            abort(404)
+        return render_template("scholarship_detail.html", sch=sch)
+
+    @app.route("/contact")
+    def contact():
+        return render_template("contact.html")
+
+    @app.route("/eligibility-check", methods=["GET", "POST"])
+    def eligibility_check():
+        form_data = {
+            "institution": "",
+            "level": "",
+            "religion": "",
+            "community": "",
+            "income": "",
+            "gender": "",
+        }
+        results = None
+        if request.method == "POST":
+            form_data = {
+                "institution": request.form.get("institution", "").strip(),
+                "level": request.form.get("level", "").strip(),
+                "religion": request.form.get("religion", "").strip(),
+                "community": request.form.get("community", "").strip(),
+                "income": request.form.get("income", "").strip(),
+                "gender": request.form.get("gender", "").strip(),
+            }
+            income_val = None
+            if form_data["income"]:
+                try:
+                    income_val = int(float(form_data["income"]))
+                except ValueError:
+                    income_val = None
+            results = evaluate_eligibility(
+                institution=form_data["institution"],
+                level=form_data["level"],
+                religion=form_data["religion"],
+                community=form_data["community"],
+                income=income_val,
+                gender=form_data["gender"],
+            )
+        return render_template("eligibility_check.html", form_data=form_data, results=results)
 
     @app.route("/api/health")
     def health():

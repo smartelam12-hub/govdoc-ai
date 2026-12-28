@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Scholarship Eligibility Check — GovDoc AI{% endblock %}
+{% block body %}
+<section class="hero" style="padding:32px 0 28px;">
+  <div class="wrap">
+    <div style="margin-bottom:8px;font-size:0.84rem;color:#f4e6be;">
+      <a href="{{ url_for('index') }}" style="color:#f4e6be;">Home</a> &rsaquo; Eligibility Check
+    </div>
+    <h1 style="font-size:2rem;margin-bottom:6px;">
+      {% if current_lang == 'ta' %}உதவித்தொகை தகுதிச் சரிபார்ப்பு{% else %}Scholarship Eligibility Check{% endif %}
+    </h1>
+    <p class="lead" style="margin-bottom:0;">
+      {% if current_lang == 'ta' %}
+        தமிழ்நாடு அரசு (ADW, BC/MBC/DNC, சிறுபான்மையினர்), மத்திய அரசு மற்றும் தனியார் / வங்கி நிறுவன உதவித்தொகைகளுக்கு உங்கள் தகுதியை ஒரே இடத்தில் சரிபார்க்கவும்.
+      {% else %}
+        Check eligibility across TN State (ADW &amp; BC/MBC/DNC), Central Govt (NSP/AICTE), and Private Bank / Corporate CSR scholarships with clear reasons.
+      {% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card" style="margin-bottom:26px;border-top:4px solid var(--gov-navy);">
+      <h2 style="margin-bottom:16px;">{% if current_lang == 'ta' %}உங்கள் விவரங்களை உள்ளிடவும்{% else %}Enter Your Details{% endif %}</h2>
+      <form method="post" action="{{ url_for('eligibility_check') }}">
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="institution">Institution Type (கல்வி நிறுவனம்)</label>
+            <select class="form-control" id="institution" name="institution" required>
+              <option value="" {% if not form_data.institution %}selected{% endif %}>-- Select --</option>
+              <option value="govt_school" {% if form_data.institution == 'govt_school' %}selected{% endif %}>Government School (அரசுப் பள்ளி)</option>
+              <option value="aided_school" {% if form_data.institution == 'aided_school' %}selected{% endif %}>Govt-Aided School (அரசு உதவி பெறும் பள்ளி)</option>
+              <option value="pvt_school" {% if form_data.institution == 'pvt_school' %}selected{% endif %}>Private School (தனியார் பள்ளி)</option>
+              <option value="govt_college" {% if form_data.institution == 'govt_college' %}selected{% endif %}>Govt University / College (அரசுக் கல்லூரி)</option>
+              <option value="pvt_college" {% if form_data.institution == 'pvt_college' %}selected{% endif %}>Private University / College (தனியார் கல்லூரி)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="level">Course / Class Level (படிப்பு)</label>
+            <select class="form-control" id="level" name="level" required>
+              <option value="" {% if not form_data.level %}selected{% endif %}>-- Select --</option>
+              <option value="class_3_8" {% if form_data.level == 'class_3_8' %}selected{% endif %}>Classes 3 to 8</option>
+              <option value="class_9_10" {% if form_data.level == 'class_9_10' %}selected{% endif %}>Classes 9 &amp; 10</option>
+              <option value="class_11_12" {% if form_data.level == 'class_11_12' %}selected{% endif %}>Classes 11 &amp; 12</option>
+              <option value="ug" {% if form_data.level == 'ug' %}selected{% endif %}>Undergraduate (UG)</option>
+              <option value="pg" {% if form_data.level == 'pg' %}selected{% endif %}>Postgraduate (PG)</option>
+              <option value="diploma" {% if form_data.level == 'diploma' %}selected{% endif %}>Diploma / Polytechnic / ITI</option>
+              <option value="law_final" {% if form_data.level == 'law_final' %}selected{% endif %}>Law College Final Year</option>
+              <option value="phd" {% if form_data.level == 'phd' %}selected{% endif %}>Full-Time PhD</option>
+              <option value="overseas" {% if form_data.level == 'overseas' %}selected{% endif %}>Overseas Master's / PhD</option>
+              <option value="skill" {% if form_data.level == 'skill' %}selected{% endif %}>Skill Development Course</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="religion">Religion (மதம்)</label>
+            <select class="form-control" id="religion" name="religion" required>
+              <option value="" {% if not form_data.religion %}selected{% endif %}>-- Select --</option>
+              <option value="hindu" {% if form_data.religion == 'hindu' %}selected{% endif %}>Hindu (இந்து)</option>
+              <option value="christian" {% if form_data.religion == 'christian' %}selected{% endif %}>Christian (கிறிஸ்தவர்)</option>
+              <option value="muslim" {% if form_data.religion == 'muslim' %}selected{% endif %}>Muslim (இஸ்லாமியர்)</option>
+              <option value="sikh" {% if form_data.religion == 'sikh' %}selected{% endif %}>Sikh (சீக்கியர்)</option>
+              <option value="buddhist" {% if form_data.religion == 'buddhist' %}selected{% endif %}>Buddhist (பௌத்தர்)</option>
+              <option value="jain" {% if form_data.religion == 'jain' %}selected{% endif %}>Jain (சமணர்)</option>
+              <option value="other" {% if form_data.religion == 'other' %}selected{% endif %}>Other (மற்றவை)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="community">Caste / Community (சாதி / சமூகம்)</label>
+            <select class="form-control" id="community" name="community" required>
+              <option value="" {% if not form_data.community %}selected{% endif %}>-- Select --</option>
+              <option value="SC" {% if form_data.community == 'SC' %}selected{% endif %}>SC (ஆதி திராவிடர்)</option>
+              <option value="ST" {% if form_data.community == 'ST' %}selected{% endif %}>ST (பழங்குடியினர்)</option>
+              <option value="SCC" {% if form_data.community == 'SCC' %}selected{% endif %}>SCC (SC Converted Christian)</option>
+              <option value="BC" {% if form_data.community == 'BC' %}selected{% endif %}>BC (பிற்படுத்தப்பட்டோர்)</option>
+              <option value="MBC" {% if form_data.community == 'MBC' %}selected{% endif %}>MBC / DNC (மிகவும் பிற்படுத்தப்பட்டோர்)</option>
+              <option value="OC" {% if form_data.community == 'OC' %}selected{% endif %}>OC / General</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="income">Annual Family Income (₹, optional)</label>
+            <input class="form-control tabular" id="income" name="income" type="number" min="0" step="1000" placeholder="e.g., 180000" value="{{ form_data.income or '' }}">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="gender">Gender (பாலினம்)</label>
+            <select class="form-control" id="gender" name="gender" required>
+              <option value="" {% if not form_data.gender %}selected{% endif %}>-- Select --</option>
+              <option value="female" {% if form_data.gender == 'female' %}selected{% endif %}>Female (பெண்)</option>
+              <option value="male" {% if form_data.gender == 'male' %}selected{% endif %}>Male (ஆண்)</option>
+              <option value="other" {% if form_data.gender == 'other' %}selected{% endif %}>Other (மற்றவை)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">
+          &#128269; {% if current_lang == 'ta' %}தகுதியைத் தேடுக (Search){% else %}Search Eligibility{% endif %}
+        </button>
+      </form>
+    </div>
+
+    {% if results is not none %}
+      {% set available_count = results|selectattr('eligible')|list|length %}
+      {% set unavailable_count = (results|length) - available_count %}
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="stat-card" style="border-left-color:var(--ok);">
+          <div class="stat-value" style="color:var(--ok);">{{ available_count }}</div>
+          <div class="stat-label">Available Scholarships (தகுதியானவை)</div>
+        </div>
+        <div class="stat-card" style="border-left-color:var(--err);">
+          <div class="stat-value" style="color:var(--err);">{{ unavailable_count }}</div>
+          <div class="stat-label">Not Available (தகுதியற்றவை)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:14px;">{% if current_lang == 'ta' %}தேடல் முடிவுகள் (அரசு, மத்திய அரசு &amp; தனியார்){% else %}Eligibility Results (State, Central Govt &amp; Private / Bank){% endif %}</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Scholarship Scheme &amp; Category</th>
+                <th>Status</th>
+                <th>Reason (காரணம்)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in results %}
+              <tr>
+                <td>
+                  <div style="margin-bottom:4px;">
+                    <span class="badge {% if r.scholarship.category == 'Central Govt' %}badge-warn{% elif r.scholarship.category == 'Private / Bank CSR' %}badge-ok{% elif r.scholarship.category == 'TN BC/MBC/DNC' or r.scholarship.category == 'Minorities' %}badge-info{% else %}badge-info{% endif %}">
+                      {{ r.scholarship.category }}
+                    </span>
+                  </div>
+                  <strong>{{ r.scholarship.title }}</strong>
+                  <div style="font-size:0.8rem;color:var(--gov-blue);font-family:var(--font-ta);">{{ r.scholarship.title_ta }}</div>
+                  <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:2px;">{{ r.scholarship.amount }}</div>
+                  <div style="font-size:0.77rem;color:var(--ink-2);margin-top:3px;">
+                    <strong>Start:</strong> {{ r.scholarship.start_date }} &nbsp;|&nbsp; <strong>End:</strong> {{ r.scholarship.end_date }}
+                  </div>
+                </td>
+                <td>
+                  {% if r.eligible %}
+                    <span class="badge badge-ok">Available</span>
+                  {% else %}
+                    <span class="badge badge-err">Not Available</span>
+                  {% endif %}
+                </td>
+                <td style="font-size:0.85rem;">
+                  <ul style="margin:0;padding-left:16px;">
+                    {% if current_lang == 'ta' %}
+                      {% for msg in r.reasons_ta %}<li>{{ msg }}</li>{% endfor %}
+                    {% else %}
+                      {% for msg in r.reasons %}<li>{{ msg }}</li>{% endfor %}
+                    {% endif %}
+                  </ul>
+                </td>
+                <td style="white-space:nowrap;">
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <a href="{{ url_for('scholarship_detail', slug=r.scholarship.slug) }}" class="btn btn-primary btn-sm">View &amp; Scan Docs</a>
+                    {% if r.eligible %}
+                      <a href="{{ r.scholarship.portal_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

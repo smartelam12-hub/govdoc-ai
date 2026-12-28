@@ -1,85 +1,201 @@
 {% extends "base.html" %}
 {% block body %}
+<!-- Full-Width Government Banner Image Carousel -->
+<section class="gov-carousel" id="govCarousel" aria-label="Featured Banners">
+  <div class="gov-carousel-track" id="carouselTrack">
+    <div class="gov-carousel-slide">
+      <img src="{{ url_for('static', filename='images/banner-1.jpg') }}" alt="Tamil Nadu Heritage Landmarks">
+    </div>
+    <div class="gov-carousel-slide">
+      <img src="{{ url_for('static', filename='images/banner-2.jpg') }}" alt="Tamil Nadu Independence Day Celebration">
+    </div>
+  </div>
+  <button type="button" class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Previous slide">&#10094;</button>
+  <button type="button" class="carousel-btn next" onclick="moveSlide(1)" aria-label="Next slide">&#10095;</button>
+  <div class="carousel-dots" id="carouselDots">
+    <button type="button" class="carousel-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+    <button type="button" class="carousel-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+  </div>
+</section>
+
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Tamil Nadu · OCR + NLP + Cross-Document AI</div>
+      <div class="eyebrow">
+        {% if current_lang == 'ta' %}தமிழ்நாடு ஆவண முன்-சரிபார்ப்பு &middot; OCR + AI{% else %}Tamil Nadu Document Pre-Verification &middot; OCR + Rule Engine{% endif %}
+      </div>
       <h1>
         {% if current_lang == 'ta' %}
           விண்ணப்பிக்கும் முன் உங்கள் அரசு ஆவணங்களைத் துல்லியமாகச் சரிபார்க்கவும்
         {% else %}
-          Verify government documents before you apply — explained in Tamil and English
+          Verify Required Documents Before Submitting Your Application
         {% endif %}
       </h1>
       <p class="lead">
-        GovDoc AI extracts key details from uploaded PDFs and photos, cross-checks names, dates, income and validity across all required documents, flags low-confidence scans for review, and generates a personalized correction checklist.
+        {% if current_lang == 'ta' %}
+          பதிவேற்றிய PDF மற்றும் புகைப்பட ஆவணங்களிலிருந்து பெயர், பிறந்த தேதி, வருமானம் மற்றும் செல்லுபடியாகும் தேதிகளைப் பரிசோதித்து, பிழைகளைத் தமிழ் மற்றும் ஆங்கிலத்தில் எளிதாக விளக்கி திருத்தப் பட்டியலை உருவாக்கும் சேவை.
+        {% else %}
+          Upload PDF or photo copies of your certificates. Our verification engine extracts key details, cross-checks names, dates, income, and validity across all required documents, and provides a clear Tamil &amp; English correction checklist before official submission.
+        {% endif %}
       </p>
       <div class="hero-actions">
-        <a href="{{ url_for('auth.register_page') }}" class="btn btn-primary btn-lg">Start Document Check</a>
-        <a href="{{ url_for('auth.login_page') }}" class="btn btn-secondary btn-lg">Try Demo Account</a>
+        <a href="{{ url_for('auth.register_page') }}" class="btn btn-gold btn-lg">
+          {% if current_lang == 'ta' %}புதிய சரிபார்ப்பைத் தொடங்கவும்{% else %}Start Document Verification{% endif %}
+        </a>
+        <a href="{{ url_for('eligibility_check') }}" class="btn btn-secondary btn-lg">
+          &#128269; {% if current_lang == 'ta' %}தகுதி சரிபார்ப்பு{% else %}Check Eligibility{% endif %}
+        </a>
       </div>
     </div>
 
-    <div class="hero-preview" aria-label="Sample verification preview">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong>Scholarship Analysis</strong>
-        <span class="badge badge-err">Needs Correction</span>
+    <div class="hero-preview" aria-label="Verification status summary preview">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        <strong style="color:var(--gov-navy);">Scholarship Verification Summary</strong>
+        <span class="badge badge-warn">Action Required</span>
       </div>
-      <div class="preview-row"><span>Aadhaar Card</span><span class="badge badge-ok">Matched</span></div>
-      <div class="preview-row"><span>Community Certificate</span><span class="badge badge-ok">Matched</span></div>
-      <div class="preview-row"><span>Income Certificate</span><span class="badge badge-warn">Name variation</span></div>
-      <div class="preview-row"><span>Bank Passbook</span><span class="badge badge-ok">Matched</span></div>
-      <div class="preview-row"><span>Passport Photograph</span><span class="badge badge-err">Missing</span></div>
+      <div class="preview-row"><span>Aadhaar Card</span><span class="badge badge-ok">Verified</span></div>
+      <div class="preview-row"><span>Community Certificate</span><span class="badge badge-ok">Verified</span></div>
+      <div class="preview-row"><span>Income Certificate</span><span class="badge badge-warn">Name Mismatch</span></div>
+      <div class="preview-row"><span>Bank Passbook</span><span class="badge badge-ok">Verified</span></div>
+      <div class="preview-row"><span>Passport Photograph</span><span class="badge badge-err">Not Uploaded</span></div>
       <div class="preview-ta">
-        <strong>தமிழ் AI விளக்கம்:</strong> உங்கள் வருமானச் சான்றிதழில் உள்ள பெயர் ஆதார் அட்டையுடன் சிறிய வேறுபாட்டுடன் உள்ளது. பாஸ்போர்ட் அளவு புகைப்படத்தையும் பதிவேற்றவும்.
+        <strong>தமிழ் விளக்கம்:</strong> வருமானச் சான்றிதழில் உள்ள பெயர் ஆதார் அட்டையுடன் சிறிய வேறுபாட்டுடன் உள்ளது. பாஸ்போர்ட் அளவு புகைப்படத்தைப் பதிவேற்றி மீண்டும் சரிபார்க்கவும்.
       </div>
     </div>
   </div>
 </section>
+
+<div class="portal-stats">
+  <div class="wrap grid-4">
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">{{ services|length }}</div>
+      <div class="portal-stat-text">{% if current_lang == 'ta' %}ஆதரிக்கப்படும் சேவைகள்{% else %}Supported Citizen Services{% endif %}</div>
+    </div>
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">8</div>
+      <div class="portal-stat-text">{% if current_lang == 'ta' %}தானியங்கி சரிபார்ப்பு விதிகள்{% else %}Automated Verification Rules (R001–R008){% endif %}</div>
+    </div>
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">2</div>
+      <div class="portal-stat-text">{% if current_lang == 'ta' %}தமிழ் &amp; ஆங்கில ஆதரவு{% else %}Bilingual Reports (Tamil &amp; English){% endif %}</div>
+    </div>
+    <div class="portal-stat-item">
+      <div class="portal-stat-num">PDF</div>
+      <div class="portal-stat-text">{% if current_lang == 'ta' %}பதிவிறக்கக்கூடிய அறிக்கை{% else %}Masked &amp; Downloadable Report{% endif %}</div>
+    </div>
+  </div>
+</div>
 
 <section class="section">
   <div class="wrap">
-    <h2>How the 5-Stage Verification Pipeline Works</h2>
-    <p class="section-sub">A local-first, confidence-aware framework designed to reduce false mismatch alerts and improve citizen clarity.</p>
+    <h2>{% if current_lang == 'ta' %}5-கட்ட ஆவணச் சரிபார்ப்பு செயல்முறை{% else %}5-Stage Verification Process{% endif %}</h2>
+    <p class="section-sub">{% if current_lang == 'ta' %}விண்ணப்ப நிராகரிப்பைக் குறைக்க வடிவமைக்கப்பட்ட எளிய மற்றும் வெளிப்படையான சரிபார்ப்பு முறை.{% else %}A transparent, confidence-aware workflow to help citizens catch document discrepancies before submission.{% endif %}</p>
     <div class="grid-3">
       <div class="card">
         <div class="badge badge-info" style="margin-bottom:10px;">Stage 1 &amp; 2</div>
-        <h3 class="card-title">OpenCV Preprocessing &amp; OCR</h3>
-        <p class="card-muted" style="margin:0;">Denoises, deskews and enhances scans before extracting Tamil &amp; English text with per-field confidence scores.</p>
+        <h3 class="card-title">Image Enhancement &amp; OCR</h3>
+        <p class="card-muted" style="margin:0;">Preprocesses scanned PDFs and photos to improve clarity, then extracts Tamil and English text with per-field confidence scores.</p>
       </div>
       <div class="card">
         <div class="badge badge-info" style="margin-bottom:10px;">Stage 3 &amp; 4</div>
-        <h3 class="card-title">NLP Extraction &amp; 8-Rule Engine</h3>
-        <p class="card-muted" style="margin:0;">Extracts names, DOB, certificate numbers, income and IFSC codes, then cross-checks rules R001–R008 with fuzzy matching and duplicate hash detection.</p>
+        <h3 class="card-title">Field Extraction &amp; Rule Engine</h3>
+        <p class="card-muted" style="margin:0;">Extracts name, date of birth, income, certificate number, and IFSC, then cross-checks rules R001–R008 including duplicate detection.</p>
       </div>
       <div class="card">
         <div class="badge badge-info" style="margin-bottom:10px;">Stage 5</div>
-        <h3 class="card-title">Grounded Tamil AI Explanation</h3>
-        <p class="card-muted" style="margin:0;">Explains verified discrepancies in simple Tamil and English with voice read-aloud, interactive checklist and downloadable PDF report.</p>
+        <h3 class="card-title">Bilingual Checklist &amp; PDF Report</h3>
+        <p class="card-muted" style="margin:0;">Provides clear Tamil and English explanations with voice read-aloud, correction checklist, and masked PDF verification summary.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="background:var(--surface);border-top:1px solid var(--border);">
+<section class="section" id="scholarships">
   <div class="wrap">
-    <h2>Supported Tamil Nadu Government Services</h2>
-    <p class="section-sub">Select a service to verify required documents and cross-document consistency.</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+      <div>
+        <h2>{% if current_lang == 'ta' %}தமிழ்நாடு உதவித்தொகை திட்டங்கள்{% else %}Tamil Nadu Scholarship Schemes{% endif %}</h2>
+        <p class="section-sub" style="margin-bottom:0;">{% if current_lang == 'ta' %}தகுதி, வழிமுறைகள், தேவையான ஆவணங்கள் மற்றும் கோப்பு அளவுகளைக் காண எந்தத் திட்டத்தையும் கிளிக் செய்யவும்.{% else %}Click any scholarship to view eligibility, instructions, required documents &amp; file size, and run Govt Document Scanning.{% endif %}</p>
+      </div>
+      <a href="{{ url_for('scholarships_list') }}" class="btn btn-secondary btn-sm">View All ({{ scholarships|length }}) &rarr;</a>
+    </div>
     <div class="grid-3">
-      {% for s in services %}
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      {% for s in scholarships %}
+      <div class="card service-card">
         <div>
-          <h3 class="card-title">{{ s.service_name }}</h3>
-          <div style="color:var(--accent);font-size:0.86rem;font-weight:600;margin-bottom:8px;">{{ s.service_name_ta }}</div>
-          <p class="card-muted" style="margin:0 0 14px;">{{ s.description }}</p>
+          <h3 class="card-title">{{ s.title }}</h3>
+          <div style="color:var(--gov-blue);font-size:0.86rem;font-weight:600;margin-bottom:6px;font-family:var(--font-ta);">{{ s.title_ta }}</div>
+          <p style="margin:0 0 8px;font-weight:700;color:var(--ok);font-size:0.88rem;">
+            {% if current_lang == 'ta' %}{{ s.amount_ta }}{% else %}{{ s.amount }}{% endif %}
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:10px;padding:5px 8px;background:var(--surface-alt);border-radius:var(--radius-xs);border:1px solid var(--border);">
+            <strong>Start:</strong> <span class="tabular">{{ s.start_date }}</span> &nbsp;|&nbsp;
+            <strong>End:</strong> <span class="tabular">{{ s.end_date }}</span>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);">
-          <span class="badge badge-info tabular">{{ s.required_documents|length }} Docs</span>
-          <a href="{{ url_for('applications.new_application') }}" style="font-weight:600;font-size:0.86rem;">Check requirements &rarr;</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <a href="{{ url_for('scholarship_detail', slug=s.slug) }}" class="btn btn-primary btn-sm" style="flex:1;">View &amp; Scan Docs</a>
+          <a href="{{ s.portal_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal &#8599;</a>
         </div>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
+
+<section class="section section-alt" id="services">
+  <div class="wrap">
+    <h2>{% if current_lang == 'ta' %}ஆதரிக்கப்படும் சான்றிதழ் மற்றும் சேவைகள்{% else %}Supported Services &amp; Certificates{% endif %}</h2>
+    <p class="section-sub">{% if current_lang == 'ta' %}உங்கள் தேவையான சேவையைத் தேர்ந்தெடுத்து ஆவணப் பட்டியலையும் சரிபார்ப்பையும் தொடங்கவும்.{% else %}Select a service to view required documents and begin your pre-submission verification.{% endif %}</p>
+    <div class="grid-3">
+      {% for s in services %}
+      <div class="card service-card">
+        <div>
+          <div style="margin-bottom:8px;">
+            <span class="badge badge-info tabular">{{ s.required_documents|length }} Required Docs</span>
+          </div>
+          <h3 class="card-title">{{ s.service_name }}</h3>
+          <div style="color:var(--gov-blue);font-size:0.88rem;font-weight:600;margin-bottom:8px;font-family:var(--font-ta);">{{ s.service_name_ta }}</div>
+          <p class="card-muted" style="margin:0 0 16px;">{{ s.description }}</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="{{ url_for('applications.new_application') }}" class="btn btn-primary btn-sm">Check Documents &rarr;</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  let idx = 0;
+  const track = document.getElementById('carouselTrack');
+  const dots = document.querySelectorAll('#carouselDots .carousel-dot');
+  const total = dots.length;
+  let timer = null;
+
+  function render() {
+    if (!track) return;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  window.moveSlide = function (step) {
+    idx = (idx + step + total) % total;
+    render();
+  };
+  window.goToSlide = function (i) {
+    idx = i;
+    render();
+  };
+  function start() { timer = setInterval(() => window.moveSlide(1), 4500); }
+  function stop() { if (timer) clearInterval(timer); }
+  const box = document.getElementById('govCarousel');
+  if (box) {
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    start();
+  }
+})();
+</script>
 {% endblock %}

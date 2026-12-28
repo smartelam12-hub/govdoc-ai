@@ -52,16 +52,6 @@
         <button type="submit" class="btn btn-primary" style="width:100%;">Login with Password</button>
       </form>
 
-      {% if db_mode == 'local' %}
-      <div style="margin-top:18px;padding:12px;background:var(--surface-alt);border-radius:var(--radius-sm);font-size:0.83rem;">
-        <div style="font-weight:700;margin-bottom:6px;">Local Demo Accounts (Password Tab)</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="switchAuthTab('pw');fillDemoCreds('student@govdoc.demo','Demo@1234')">Fill Student Demo</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="switchAuthTab('pw');fillDemoCreds('admin@govdoc.demo','Admin@1234')">Fill Admin Demo</button>
-        </div>
-      </div>
-      {% endif %}
-
       <p class="card-muted" style="margin:16px 0 0;text-align:center;">
         New user? <a href="{{ url_for('auth.register_page') }}">Register with Gmail / Mobile OTP</a>
       </p>

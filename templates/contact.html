@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Directorate of Adi Dravidar Welfare | GovDoc AI{% endblock %}
+{% block body %}
+<section class="hero" style="padding:32px 0 28px;">
+  <div class="wrap">
+    <div style="margin-bottom:8px;font-size:0.84rem;color:#f4e6be;">
+      <a href="{{ url_for('index') }}" style="color:#f4e6be;">Home</a> &rsaquo; Contact Us
+    </div>
+    <h1 style="font-size:2rem;margin-bottom:6px;">
+      {% if current_lang == 'ta' %}தொடர்பு கொள்ள{% else %}Contact Us{% endif %}
+    </h1>
+    <p class="lead" style="margin-bottom:0;">
+      {% if current_lang == 'ta' %}
+        ஆதி திராவிடர் நல இயக்குநரகம் மற்றும் அனைத்து 38 மாவட்ட அலுவலகங்களின் தொடர்பு விவரங்கள்
+      {% else %}
+        Reach out to the Directorate of Adi Dravidar Welfare &amp; all 38 District Offices (DADWO)
+      {% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <!-- Quick Info Cards -->
+    <div class="grid-4" style="margin-bottom:28px;">
+      <div class="card" style="border-top:3px solid var(--gov-navy);">
+        <div class="badge badge-info" style="margin-bottom:8px;">{% if current_lang == 'ta' %}துறையின் பெயர்{% else %}Department Name{% endif %}</div>
+        <div style="font-weight:700;color:var(--gov-navy);font-size:0.93rem;">
+          {% if current_lang == 'ta' %}ஆதி திராவிடர் நல இயக்குநரகம்{% else %}Directorate of Adi Dravidar Welfare{% endif %}
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gov-gold);">
+        <div class="badge badge-warn" style="margin-bottom:8px;">{% if current_lang == 'ta' %}அலுவலக முகவரி{% else %}Address{% endif %}</div>
+        <div style="font-size:0.88rem;color:var(--ink);">
+          {% if current_lang == 'ta' %}ஆதி திராவிடர் நல இயக்குநரகம், சேப்பாக்கம், சென்னை - 600005{% else %}Directorate of Adi Dravidar Welfare, Chepauk, Chennai - 600005{% endif %}
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--ok);">
+        <div class="badge badge-ok" style="margin-bottom:8px;">{% if current_lang == 'ta' %}தொலைபேசி{% else %}Phone &amp; Toll Free{% endif %}</div>
+        <div class="tabular" style="font-weight:700;color:var(--ink);font-size:0.95rem;">044-28586689</div>
+        <div class="tabular" style="font-size:0.82rem;color:var(--ink-muted);">Toll Free: 1800 599 7638</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--err);">
+        <div class="badge badge-err" style="margin-bottom:8px;">{% if current_lang == 'ta' %}மின்னஞ்சல்{% else %}Email ID{% endif %}</div>
+        <a href="mailto:adw@tn.gov.in" style="font-weight:700;font-size:0.95rem;">adw@tn.gov.in</a>
+        <div style="font-size:0.82rem;color:var(--ink-muted);">Helpline: 1800 2021 989 | 14566</div>
+      </div>
+    </div>
+
+    <!-- Important Contacts -->
+    <div class="card" style="margin-bottom:28px;">
+      <h2 style="margin-bottom:14px;">{% if current_lang == 'ta' %}முக்கிய தொடர்புகள்{% else %}Important Contacts{% endif %}</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{% if current_lang == 'ta' %}துறை{% else %}Department{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}அலுவலர்{% else %}Officer{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}தொலைபேசி{% else %}Phone{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}மின்னஞ்சல்{% else %}Email{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Directorate of Adi Dravidar</td>
+              <td>{% if current_lang == 'ta' %}இயக்குநர்{% else %}Director{% endif %}</td>
+              <td>-</td>
+              <td><a href="mailto:adw.director@gmail.com">adw.director@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td>{% if current_lang == 'ta' %}உதவித்தொகைப் பிரிவு{% else %}Scholarship Division{% endif %}</td>
+              <td>{% if current_lang == 'ta' %}துணை இயக்குநர்{% else %}Deputy Director{% endif %}</td>
+              <td>-</td>
+              <td><a href="mailto:dsaravanan0307@tn.gov.in">dsaravanan0307@tn.gov.in</a></td>
+            </tr>
+            <tr>
+              <td>{% if current_lang == 'ta' %}விடுதி நிர்வாகம்{% else %}Hostel Administration{% endif %}</td>
+              <td>{% if current_lang == 'ta' %}இணை இயக்குநர்{% else %}Joint Director{% endif %}</td>
+              <td>-</td>
+              <td><a href="mailto:thiyagarajanv1705@tn.gov.in">thiyagarajanv1705@tn.gov.in</a></td>
+            </tr>
+            <tr>
+              <td>{% if current_lang == 'ta' %}பழங்குடியினர் நலன்{% else %}Tribal Welfare{% endif %}</td>
+              <td>{% if current_lang == 'ta' %}துணை இயக்குநர்{% else %}Deputy Director{% endif %}</td>
+              <td>-</td>
+              <td><a href="mailto:dir.dtw@tn.gov.in">dir.dtw@tn.gov.in</a></td>
+            </tr>
+            <tr>
+              <td>{% if current_lang == 'ta' %}சமூக நீதி பிரிவு{% else %}Social Justice Cell{% endif %}</td>
+              <td>{% if current_lang == 'ta' %}உதவி இயக்குநர்{% else %}Assistant Director{% endif %}</td>
+              <td>-</td>
+              <td><a href="mailto:umashankar2306@tn.gov.in">umashankar2306@tn.gov.in</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All 38 District Office Contacts -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <h2 style="margin-bottom:4px;">{% if current_lang == 'ta' %}மாவட்ட அலுவலகத் தொடர்புகள் (38 மாவட்டங்கள்){% else %}District Office Contacts (DADWO){% endif %}</h2>
+          <p class="card-muted" style="margin:0 0 0 16px;">District Adi-Dravidar Welfare Officer in Tamil Nadu &ndash; All 38 Districts</p>
+        </div>
+        <input
+          type="search"
+          id="districtFilter"
+          class="form-control"
+          placeholder="Search district (e.g., Chennai, Madurai)..."
+          style="max-width:300px;"
+          oninput="filterDistricts(this.value)"
+        >
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="districtTable">
+          <thead>
+            <tr>
+              <th>{% if current_lang == 'ta' %}மாவட்டம்{% else %}District{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}முகவரி{% else %}Address{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}அலுவலக எண்{% else %}Office Phone{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}கைபேசி எண்{% else %}Contact Number{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}மின்னஞ்சல்{% else %}Email{% endif %}</th>
+              <th>{% if current_lang == 'ta' %}இடம்{% else %}Location{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% set districts = [
+              ("Ariyalur", "அரியலூர்", "04329-228155", "7338801252", "dadwoalr@gmail.com", "621704"),
+              ("Chengalpattu", "செங்கல்பட்டு", "-", "8925307555", "dadwocpt@gmail.com", "603002"),
+              ("Chennai", "சென்னை", "25225657", "7338801253", "dadwochennai@gmail.com", "600001"),
+              ("Coimbatore", "கோயம்புத்தூர்", "0422-2303778", "7338801254", "cbedadwo@gmail.com", "641018"),
+              ("Cuddalore", "கடலூர்", "04142-232490", "7338801255", "dadwocudd@gmail.com", "607001"),
+              ("Dharmapuri", "தர்மபுரி", "04342-230226", "7338801256", "dadwod@gmail.com", "636705"),
+              ("Dindigul", "திண்டுக்கல்", "0451-2461812", "7338801257", "dadwodgl123@gmail.com", "624004"),
+              ("Erode", "ஈரோடு", "0424-2260455", "7338801258", "dadwoerd@gmail.com", "638011"),
+              ("Kallakurichi", "கள்ளக்குறிச்சி", "-", "8925697555", "dadwokki@gmail.com", "606202"),
+              ("Kanchipuram", "காஞ்சிபுரம்", "27236655", "7338801259", "dadwkpm@gmail.com", "631501"),
+              ("Kanyakumari", "கன்னியாகுமரி", "04652-232023", "7338801260", "dadwokkm@gmail.com", "629001"),
+              ("Karur", "கரூர்", "04324-255240", "7338801261", "adw.karur@gmail.com", "639007"),
+              ("Krishnagiri", "கிருஷ்ணகிரி", "04343-239030", "7338801262", "kgidadwo@gmail.com", "635115"),
+              ("Madurai", "மதுரை", "0452-2536070", "7338801263", "dadwomadurai@gmail.com", "625020"),
+              ("Mayiladuthurai", "மயிலாடுதுறை", "04364-290765", "8925437555", "dadwo.myld@gmail.com", "609001"),
+              ("Nagapattinam", "நாகப்பட்டினம்", "04365-250900", "7338801264", "dadwo.ngt@gmail.com", "622005"),
+              ("Namakkal", "நாமக்கல்", "04286-280101", "7338801265", "namakkaldadwo@gmail.com", "637003"),
+              ("Nilgiris", "நீலகிரி", "0423-2450227", "7338801266", "dadwothenilgiris@gmail.com", "643001"),
+              ("Perambalur", "பெரம்பலூர்", "04328-225235", "7338801267", "dadwo.perambalur@gmail.com", "621212"),
+              ("Pudukkottai", "புதுக்கோட்டை", "04322-220418", "7338801268", "dadwpdk@gmail.com", "622005"),
+              ("Ramanathapuram", "ராமநாதபுரம்", "04567-232101", "7338801269", "dadworamnad@gmail.com", "623503"),
+              ("Ranipet", "ராணிப்பேட்டை", "-", "8925617555", "dadworpt@gmail.com", "632401"),
+              ("Salem", "சேலம்", "0427-2450241", "7338801270", "dadwosalem@gmail.com", "636001"),
+              ("Sivagangai", "சிவகங்கை", "04575-240766", "7338801271", "dadwsvg@gmail.com", "630562"),
+              ("Tenkasi", "தென்காசி", "-", "8925047555", "dadwtenkasi@gmail.com", "627811"),
+              ("Thanjavur", "தஞ்சாவூர்", "04362-230662", "7338801272", "dadwotnj@gmail.com", "613001"),
+              ("Theni", "தேனி", "04546-255356", "7338801273", "thenidadw@gmail.com", "625531"),
+              ("Thoothukudi", "தூத்துக்குடி", "0461-2340607", "7338801280", "dadwoaw8@gmail.com", "628101"),
+              ("Tiruchirappalli", "திருச்சிராப்பள்ளி", "0431-2410116", "7338801279", "trichydadwo@gmail.com", "620001"),
+              ("Tirunelveli", "திருநெல்வேலி", "0462-2501074", "7338801275", "dadwtnv@gmail.com", "627009"),
+              ("Tirupathur", "திருப்பத்தூர்", "-", "8925407555", "dadwotpt@gmail.com", "635601"),
+              ("Tiruppur", "திருப்பூர்", "0421-2218820", "7338801274", "dadwotiruppur@gmail.com", "641604"),
+              ("Tiruvallur", "திருவள்ளூர்", "044-27661222", "7338801276", "dadwotiruvallur@gmail.com", "602001"),
+              ("Tiruvannamalai", "திருவண்ணாமலை", "04175-232915", "7338801277", "dadwotntvm@gmail.com", "606604"),
+              ("Tiruvarur", "திருவாரூர்", "04366-220528", "7338801278", "dadwo.tntvr@gmail.com", "610004"),
+              ("Vellore", "வேலூர்", "0416-2252661", "7338801281", "dadwo37@gmail.com", "632004"),
+              ("Viluppuram", "விழுப்புரம்", "04146-222954", "7338801282", "dadwovpm@gmail.com", "605602"),
+              ("Virudhunagar", "விருதுநகர்", "04562-252710", "7338801283", "vnrdadwo@gmail.com", "626002")
+            ] %}
+            {% for name, name_ta, office, mobile, email, pin in districts %}
+            <tr data-search="{{ (name ~ ' ' ~ name_ta ~ ' ' ~ email)|lower }}">
+              <td>
+                <strong>{% if current_lang == 'ta' %}{{ name_ta }}{% else %}{{ name }}{% endif %}</strong>
+                {% if current_lang != 'ta' %}
+                  <div style="font-size:0.78rem;color:var(--gov-blue);font-family:var(--font-ta);">{{ name_ta }}</div>
+                {% endif %}
+              </td>
+              <td style="font-size:0.84rem;">District Adi-Dravidar and Tribal Welfare Officer, Collectorate Campus</td>
+              <td class="tabular">{{ office }}</td>
+              <td class="tabular">{{ mobile }}</td>
+              <td><a href="mailto:{{ email }}">{{ email }}</a></td>
+              <td>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Collectorate+{{ name }}+{{ pin }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding:3px 9px;font-size:0.76rem;white-space:nowrap;">
+                  {% if current_lang == 'ta' %}வரைபடம்{% else %}View Map{% endif %} &#8599;
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function filterDistricts(q) {
+  const term = (q || '').trim().toLowerCase();
+  document.querySelectorAll('#districtTable tbody tr').forEach(tr => {
+    const text = tr.getAttribute('data-search') || '';
+    tr.style.display = text.includes(term) ? '' : 'none';
+  });
+}
+</script>
+{% endblock %}

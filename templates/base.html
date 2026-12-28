@@ -3,53 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}GovDoc AI — Tamil Nadu Government Document Assistant{% endblock %}</title>
+  <title>{% block title %}GovDoc AI — Citizen Document Pre-Verification Portal{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Arima:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <header class="topbar">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="gov-tricolor" aria-hidden="true"></div>
+
+  <!-- Accessibility & Language Utility Bar -->
+  <div class="gov-utility">
+    <div class="wrap gov-utility-inner">
+      <div class="gov-utility-left">
+        <span>{% if current_lang == 'ta' %}தமிழ்நாடு குடிமக்கள் ஆவண முன்-சரிபார்ப்பு சேவை{% else %}Tamil Nadu Citizen Document Pre-Verification Service{% endif %}</span>
+      </div>
+      <div class="gov-utility-right">
+        <span aria-label="Text size controls">
+          <button type="button" class="font-btn" onclick="changeFontSize(-1)" title="Decrease text size">A-</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(0)" title="Default text size">A</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(1)" title="Increase text size">A+</button>
+        </span>
+        <div class="lang-switch" title="Preferred language">
+          <a href="{{ url_for('auth.set_language', lang='ta') }}" class="{% if current_lang == 'ta' %}active{% endif %}">தமிழ்</a>
+          <a href="{{ url_for('auth.set_language', lang='en') }}" class="{% if current_lang == 'en' %}active{% endif %}">English</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Header -->
+  <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="{{ url_for('index') }}">
-        <span class="brand-mark">GD</span>
+        <img src="{{ url_for('static', filename='images/tn-logo.png') }}" alt="Portal Logo" style="height:56px;width:56px;object-fit:contain;flex-shrink:0;">
         <span>
-          GovDoc AI
-          <span class="brand-sub">{% if current_lang == 'ta' %}அரசு ஆவணச் சரிபார்ப்பு உதவியாளர்{% else %}TN Document Verification Assistant{% endif %}</span>
+          <span class="brand-title">GovDoc AI Portal</span>
+          <span class="brand-sub">{% if current_lang == 'ta' %}அரசு ஆவணச் சரிபார்ப்பு உதவியாளர் &middot; குடிமக்கள் வழிகாட்டி{% else %}Document Verification &amp; Citizen Assistance Portal (Independent Guidance Tool){% endif %}</span>
         </span>
       </a>
 
-      <nav class="nav-links">
+      <div style="display:flex;align-items:center;gap:10px;">
         {% if session.get('user_id') %}
-          <a class="nav-link" href="{{ url_for('applications.dashboard') }}">Dashboard</a>
-          <a class="nav-link" href="{{ url_for('applications.new_application') }}">New Check</a>
-          {% if session.get('role') == 'admin' %}
-            <a class="nav-link" href="{{ url_for('applications.admin_dashboard') }}">Admin</a>
-          {% endif %}
-          <div class="lang-switch" title="Preferred language">
-            <a href="{{ url_for('auth.set_language', lang='ta') }}" class="{% if current_lang == 'ta' %}active{% endif %}">தமிழ்</a>
-            <a href="{{ url_for('auth.set_language', lang='en') }}" class="{% if current_lang == 'en' %}active{% endif %}">EN</a>
-          </div>
-          <form action="{{ url_for('auth.logout') }}" method="post" style="display:inline;margin:0;">
-            <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+          <form action="{{ url_for('auth.logout') }}" method="post" style="margin:0;">
+            <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>
           </form>
         {% else %}
-          <div class="lang-switch" title="Preferred language">
-            <a href="{{ url_for('auth.set_language', lang='ta') }}" class="{% if current_lang == 'ta' %}active{% endif %}">தமிழ்</a>
-            <a href="{{ url_for('auth.set_language', lang='en') }}" class="{% if current_lang == 'en' %}active{% endif %}">EN</a>
-          </div>
-          <a class="nav-link" href="{{ url_for('auth.login_page') }}">Login</a>
-          <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register_page') }}">Create Account</a>
+          <a class="btn btn-secondary btn-sm" href="{{ url_for('auth.login_page') }}">Citizen Login</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register_page') }}">Register</a>
         {% endif %}
-      </nav>
+      </div>
+    </div>
+
+    <div class="gov-nav-bar">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="btn btn-ghost btn-sm" id="menuToggle" aria-label="Toggle menu" style="display:none;color:#fff;">☰ Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a class="nav-link" href="{{ url_for('index') }}">{% if current_lang == 'ta' %}முகப்பு{% else %}Home{% endif %}</a>
+          <a class="nav-link" href="{{ url_for('scholarships_list') }}">{% if current_lang == 'ta' %}உதவித்தொகைகள்{% else %}Scholarships{% endif %}</a>
+          <a class="nav-link" href="{{ url_for('eligibility_check') }}">{% if current_lang == 'ta' %}தகுதி சரிபார்ப்பு{% else %}Eligibility Check{% endif %}</a>
+          <a class="nav-link" href="{{ url_for('index') }}#services">{% if current_lang == 'ta' %}சேவைகள்{% else %}Services{% endif %}</a>
+          {% if session.get('user_id') %}
+            <a class="nav-link" href="{{ url_for('applications.dashboard') }}">{% if current_lang == 'ta' %}எனது விண்ணப்பங்கள்{% else %}My Applications{% endif %}</a>
+            <a class="nav-link" href="{{ url_for('applications.new_application') }}">{% if current_lang == 'ta' %}புதிய சரிபார்ப்பு{% else %}New Verification{% endif %}</a>
+            {% if session.get('role') == 'admin' %}
+              <a class="nav-link" href="{{ url_for('applications.admin_dashboard') }}">Admin Portal</a>
+            {% endif %}
+          {% else %}
+            <a class="nav-link" href="{{ url_for('applications.new_application') }}">{% if current_lang == 'ta' %}ஆவணப் பட்டியல்{% else %}Document Checklist{% endif %}</a>
+            <a class="nav-link" href="{{ url_for('auth.login_page') }}">{% if current_lang == 'ta' %}உள்நுழைவு{% else %}Login{% endif %}</a>
+          {% endif %}
+          <a class="nav-link" href="{{ url_for('contact') }}">{% if current_lang == 'ta' %}தொடர்பு கொள்ள{% else %}Contact Us{% endif %}</a>
+        </nav>
+      </div>
     </div>
   </header>
+
+  <div class="gov-notice">
+    <div class="wrap">
+      <strong>{% if current_lang == 'ta' %}முக்கிய அறிவிப்பு:{% else %}Important Notice:{% endif %}</strong>
+      {% if current_lang == 'ta' %}
+        இது விண்ணப்பிக்கும் முன் ஆவணங்களைச் சரிபார்க்க உதவும் வழிகாட்டிச் சேவை மட்டுமே. அதிகாரப்பூர்வ தமிழ்நாடு அரசு இணையதளம் அல்ல.
+      {% else %}
+        This is a pre-submission document verification assistant only. It does not issue official certificates or government approvals.
+      {% endif %}
+    </div>
+  </div>
 
   {% if schema_missing %}
     <div class="wrap" style="padding-top:14px;">
       <div class="alert alert-warning" style="margin-bottom:0;font-size:0.86rem;">
-        <strong>Supabase tables not created yet (<code>PGRST205</code>):</strong> Running on local SQLite so the app works right now. To switch to Supabase Cloud, run <code>supabase/schema.sql</code> in your Supabase Dashboard &rarr; <strong>SQL Editor</strong> and restart the server.
+        <strong>Database Setup Notice:</strong> Supabase tables are not created yet (<code>PGRST205</code>), so local SQLite is active. Run <code>supabase/schema.sql</code> in Supabase SQL Editor and restart to connect Supabase Cloud.
       </div>
     </div>
   {% endif %}
@@ -64,20 +109,61 @@
     {% endif %}
   {% endwith %}
 
-  {% block body %}{% endblock %}
+  <main id="main-content" class="page-main">
+    {% block body %}{% endblock %}
+  </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>GovDoc AI</strong> — Confidence-Aware Multilingual Document Verification Prototype.
-        <span class="badge badge-info" style="margin-left:6px;">DB: {{ db_mode|upper }}</span>
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <h4>GovDoc AI Portal</h4>
+        <p style="margin:0;color:#cfdbe8;max-width:380px;">
+          Confidence-aware multilingual document pre-verification system for Scholarship, Community, Income, Nativity, and First Graduate applications.
+        </p>
       </div>
-      <div>
-        Pre-submission guidance only. Not an official Tamil Nadu Government portal or approval.
+      <div class="footer-col">
+        <h4>Citizen Services</h4>
+        <a href="{{ url_for('index') }}#services">Supported Certificates</a>
+        <a href="{{ url_for('applications.new_application') }}">Start Document Check</a>
+        <a href="{{ url_for('auth.login_page') }}">Citizen Login</a>
+        <a href="{{ url_for('auth.register_page') }}">New Citizen Registration</a>
+        <a href="{{ url_for('contact') }}">Contact Us (All 38 Districts)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Disclaimer</h4>
+        <p style="margin:0;color:#cfdbe8;font-size:0.8rem;">
+          Uploaded Aadhaar and bank identifiers are automatically masked in reports. Files are stored privately. Pre-submission guidance only — not an official Tamil Nadu Government portal.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-inner">
+        <span>&copy; 2026 GovDoc AI &mdash; Citizen Document Pre-Verification Prototype.</span>
+        <span>Languages: தமிழ் &amp; English</span>
       </div>
     </div>
   </footer>
 
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>
+    function changeFontSize(step) {
+      const root = document.documentElement;
+      if (step === 0) { root.style.fontSize = '16px'; return; }
+      const cur = parseFloat(getComputedStyle(root).fontSize) || 16;
+      root.style.fontSize = Math.min(20, Math.max(13, cur + step)) + 'px';
+    }
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    function syncMenu() { toggle.style.display = window.innerWidth <= 720 ? 'inline-flex' : 'none'; }
+    syncMenu(); window.addEventListener('resize', syncMenu);
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  </script>
+  <style>
+    @media (max-width:720px) {
+      #navLinks { display: none; flex-direction: column; align-items: stretch; width: 100%; padding-bottom: 8px; }
+      #navLinks.open { display: flex; }
+      .topbar-inner { flex-wrap: wrap; }
+    }
+  </style>
 </body>
 </html>

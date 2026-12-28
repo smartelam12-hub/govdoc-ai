@@ -9,11 +9,8 @@
         <p>{{ service.service_name_ta }} &middot; Upload PDF, JPG, or PNG copies (max {{ max_mb }} MB each).</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <form method="post" action="{{ url_for('documents.load_sample_documents', app_id=application.id) }}">
-          <button type="submit" class="btn btn-secondary">Load Demo Student Docs</button>
-        </form>
         <form method="post" action="{{ url_for('verification.run_verification', app_id=application.id) }}">
-          <button type="submit" class="btn btn-primary">Run AI Verification &rarr;</button>
+          <button type="submit" class="btn btn-primary">Run Verification &rarr;</button>
         </form>
       </div>
     </div>

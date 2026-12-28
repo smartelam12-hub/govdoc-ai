@@ -100,3 +100,48 @@ function askQuickPrompt(appId, lang, promptText) {
     sendAssistantMessage(appId, lang);
   }
 }
+
+/* ===== 3D Mouse-Tilt Card Effect ===== */
+document.querySelectorAll(".card, .hero-preview").forEach((el) => {
+  el.addEventListener("mousemove", (e) => {
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const dx = (x - cx) / cx;
+    const dy = (y - cy) / cy;
+    const rotateX = (dy * -6).toFixed(2);
+    const rotateY = (dx * 6).toFixed(2);
+    el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02,1.02,1.02)`;
+  });
+  el.addEventListener("mouseleave", () => {
+    el.style.transform = "perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)";
+  });
+});
+
+/* ===== Scroll-Reveal 3D ===== */
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+);
+document.querySelectorAll(".reveal, .card, .stat-card, .section h2").forEach((el) =>
+  observer.observe(el)
+);
+
+/* ===== Parallax Orbs on Move ===== */
+document.addEventListener("mousemove", (e) => {
+  const x = (e.clientX / window.innerWidth) * 100;
+  const y = (e.clientY / window.innerHeight) * 100;
+  document.querySelectorAll(".orb").forEach((orb, i) => {
+    const speed = (i + 1) * 0.06;
+    orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+  });
+});
