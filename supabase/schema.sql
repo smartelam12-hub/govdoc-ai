@@ -175,47 +175,57 @@ ALTER TABLE public.checklist_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- Profiles: users read/update only their own profile (cannot self-escalate role)
+DROP POLICY IF EXISTS "Users select own profile" ON public.profiles;
 CREATE POLICY "Users select own profile" ON public.profiles
     FOR SELECT TO authenticated
     USING ((select auth.uid()) = id);
 
+DROP POLICY IF EXISTS "Users insert own profile" ON public.profiles;
 CREATE POLICY "Users insert own profile" ON public.profiles
     FOR INSERT TO authenticated
     WITH CHECK ((select auth.uid()) = id AND role = 'citizen');
 
+DROP POLICY IF EXISTS "Users update own profile" ON public.profiles;
 CREATE POLICY "Users update own profile" ON public.profiles
     FOR UPDATE TO authenticated
     USING ((select auth.uid()) = id)
     WITH CHECK ((select auth.uid()) = id AND role = 'citizen');
 
 -- Reference tables: readable by all authenticated users and anon for service discovery
+DROP POLICY IF EXISTS "Read active application types" ON public.application_types;
 CREATE POLICY "Read active application types" ON public.application_types
     FOR SELECT TO anon, authenticated
     USING (active = TRUE);
 
+DROP POLICY IF EXISTS "Read required documents" ON public.required_documents;
 CREATE POLICY "Read required documents" ON public.required_documents
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 
 -- Applications: strict ownership by user_id
+DROP POLICY IF EXISTS "Users select own applications" ON public.applications;
 CREATE POLICY "Users select own applications" ON public.applications
     FOR SELECT TO authenticated
     USING ((select auth.uid()) = user_id);
 
+DROP POLICY IF EXISTS "Users insert own applications" ON public.applications;
 CREATE POLICY "Users insert own applications" ON public.applications
     FOR INSERT TO authenticated
     WITH CHECK ((select auth.uid()) = user_id);
 
+DROP POLICY IF EXISTS "Users update own applications" ON public.applications;
 CREATE POLICY "Users update own applications" ON public.applications
     FOR UPDATE TO authenticated
     USING ((select auth.uid()) = user_id)
     WITH CHECK ((select auth.uid()) = user_id);
 
+DROP POLICY IF EXISTS "Users delete own applications" ON public.applications;
 CREATE POLICY "Users delete own applications" ON public.applications
     FOR DELETE TO authenticated
     USING ((select auth.uid()) = user_id);
 
 -- Documents: ownership verified via parent application
+DROP POLICY IF EXISTS "Users select own documents" ON public.documents;
 CREATE POLICY "Users select own documents" ON public.documents
     FOR SELECT TO authenticated
     USING (EXISTS (
@@ -223,6 +233,7 @@ CREATE POLICY "Users select own documents" ON public.documents
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users insert own documents" ON public.documents;
 CREATE POLICY "Users insert own documents" ON public.documents
     FOR INSERT TO authenticated
     WITH CHECK (EXISTS (
@@ -230,6 +241,7 @@ CREATE POLICY "Users insert own documents" ON public.documents
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users update own documents" ON public.documents;
 CREATE POLICY "Users update own documents" ON public.documents
     FOR UPDATE TO authenticated
     USING (EXISTS (
@@ -241,6 +253,7 @@ CREATE POLICY "Users update own documents" ON public.documents
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users delete own documents" ON public.documents;
 CREATE POLICY "Users delete own documents" ON public.documents
     FOR DELETE TO authenticated
     USING (EXISTS (
@@ -249,6 +262,7 @@ CREATE POLICY "Users delete own documents" ON public.documents
     ));
 
 -- Extracted fields: ownership verified via document -> application
+DROP POLICY IF EXISTS "Users select own extracted fields" ON public.extracted_fields;
 CREATE POLICY "Users select own extracted fields" ON public.extracted_fields
     FOR SELECT TO authenticated
     USING (EXISTS (
@@ -257,6 +271,7 @@ CREATE POLICY "Users select own extracted fields" ON public.extracted_fields
         WHERE d.id = document_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users insert own extracted fields" ON public.extracted_fields;
 CREATE POLICY "Users insert own extracted fields" ON public.extracted_fields
     FOR INSERT TO authenticated
     WITH CHECK (EXISTS (
@@ -265,6 +280,7 @@ CREATE POLICY "Users insert own extracted fields" ON public.extracted_fields
         WHERE d.id = document_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users update own extracted fields" ON public.extracted_fields;
 CREATE POLICY "Users update own extracted fields" ON public.extracted_fields
     FOR UPDATE TO authenticated
     USING (EXISTS (
@@ -279,6 +295,7 @@ CREATE POLICY "Users update own extracted fields" ON public.extracted_fields
     ));
 
 -- Verification results: ownership verified via parent application
+DROP POLICY IF EXISTS "Users select own verification results" ON public.verification_results;
 CREATE POLICY "Users select own verification results" ON public.verification_results
     FOR SELECT TO authenticated
     USING (EXISTS (
@@ -286,6 +303,7 @@ CREATE POLICY "Users select own verification results" ON public.verification_res
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users insert own verification results" ON public.verification_results;
 CREATE POLICY "Users insert own verification results" ON public.verification_results
     FOR INSERT TO authenticated
     WITH CHECK (EXISTS (
@@ -293,6 +311,7 @@ CREATE POLICY "Users insert own verification results" ON public.verification_res
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users delete own verification results" ON public.verification_results;
 CREATE POLICY "Users delete own verification results" ON public.verification_results
     FOR DELETE TO authenticated
     USING (EXISTS (
@@ -301,6 +320,7 @@ CREATE POLICY "Users delete own verification results" ON public.verification_res
     ));
 
 -- Checklist items: ownership verified via parent application
+DROP POLICY IF EXISTS "Users select own checklist" ON public.checklist_items;
 CREATE POLICY "Users select own checklist" ON public.checklist_items
     FOR SELECT TO authenticated
     USING (EXISTS (
@@ -308,6 +328,7 @@ CREATE POLICY "Users select own checklist" ON public.checklist_items
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users insert own checklist" ON public.checklist_items;
 CREATE POLICY "Users insert own checklist" ON public.checklist_items
     FOR INSERT TO authenticated
     WITH CHECK (EXISTS (
@@ -315,6 +336,7 @@ CREATE POLICY "Users insert own checklist" ON public.checklist_items
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users update own checklist" ON public.checklist_items;
 CREATE POLICY "Users update own checklist" ON public.checklist_items
     FOR UPDATE TO authenticated
     USING (EXISTS (
@@ -326,6 +348,7 @@ CREATE POLICY "Users update own checklist" ON public.checklist_items
         WHERE a.id = application_id AND a.user_id = (select auth.uid())
     ));
 
+DROP POLICY IF EXISTS "Users delete own checklist" ON public.checklist_items;
 CREATE POLICY "Users delete own checklist" ON public.checklist_items
     FOR DELETE TO authenticated
     USING (EXISTS (
@@ -334,6 +357,7 @@ CREATE POLICY "Users delete own checklist" ON public.checklist_items
     ));
 
 -- Audit logs: users can read only their own entries
+DROP POLICY IF EXISTS "Users select own audit logs" ON public.audit_logs;
 CREATE POLICY "Users select own audit logs" ON public.audit_logs
     FOR SELECT TO authenticated
     USING ((select auth.uid()) = user_id);
@@ -353,6 +377,7 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Folder convention: <user_id>/<application_id>/<filename>
 -- Note: upsert requires SELECT + INSERT + UPDATE policies.
+DROP POLICY IF EXISTS "Users read own storage files" ON storage.objects;
 CREATE POLICY "Users read own storage files" ON storage.objects
     FOR SELECT TO authenticated
     USING (
@@ -360,6 +385,7 @@ CREATE POLICY "Users read own storage files" ON storage.objects
         AND (storage.foldername(name))[1] = (select auth.uid())::text
     );
 
+DROP POLICY IF EXISTS "Users upload own storage files" ON storage.objects;
 CREATE POLICY "Users upload own storage files" ON storage.objects
     FOR INSERT TO authenticated
     WITH CHECK (
@@ -367,6 +393,7 @@ CREATE POLICY "Users upload own storage files" ON storage.objects
         AND (storage.foldername(name))[1] = (select auth.uid())::text
     );
 
+DROP POLICY IF EXISTS "Users update own storage files" ON storage.objects;
 CREATE POLICY "Users update own storage files" ON storage.objects
     FOR UPDATE TO authenticated
     USING (
@@ -378,6 +405,7 @@ CREATE POLICY "Users update own storage files" ON storage.objects
         AND (storage.foldername(name))[1] = (select auth.uid())::text
     );
 
+DROP POLICY IF EXISTS "Users delete own storage files" ON storage.objects;
 CREATE POLICY "Users delete own storage files" ON storage.objects
     FOR DELETE TO authenticated
     USING (
