@@ -9,15 +9,15 @@
       </h1>
       <p class="card-muted" style="margin:0 0 18px;">
         {% if current_lang == 'ta' %}
-          உங்கள் விவரங்களை உள்ளிட்டு, மின்னஞ்சல் அருகில் உள்ள <strong>Get OTP</strong> பட்டனைக் கிளிக் செய்து OTP சரிபார்த்த பின் வலுவான கடவுச்சொல் (Strong Password) அமைத்து பதிவு செய்யவும்.
+          உங்கள் விவரங்களை உள்ளிட்டு, வலுவான கடவுச்சொல் (Strong Password) அமைத்து உடனடியாகப் பதிவு செய்யவும்.
         {% else %}
-          Enter your details, click <strong>Get OTP</strong> next to your email, verify the OTP, set a strong password, and complete registration.
+          Fill in your details and set a strong password to create your account instantly.
         {% endif %}
       </p>
 
       <div id="reg-status" style="display:none;"></div>
 
-      <form id="registerForm" onsubmit="return handleFinalRegister(event);">
+      <form id="registerForm" onsubmit="return handleDirectRegister(event);">
         <div class="form-group">
           <label class="form-label" for="full_name">
             {% if current_lang == 'ta' %}முழுப் பெயர் (Name) *{% else %}Full Name *{% endif %}
@@ -51,25 +51,7 @@
           <label class="form-label" for="email">
             {% if current_lang == 'ta' %}மின்னஞ்சல் முகவரி (Email) *{% else %}Email Address *{% endif %}
           </label>
-          <div style="display:flex;gap:8px;align-items:stretch;">
-            <input class="form-control" id="email" name="email" type="email" required placeholder="name@gmail.com" style="flex:1;">
-            <button type="button" id="btnGetOtp" class="btn btn-secondary" onclick="sendRegOtp()" style="white-space:nowrap;flex-shrink:0;">
-              Get OTP
-            </button>
-          </div>
-        </div>
-
-        <div id="otpSection" class="form-group" style="display:none;padding:12px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);">
-          <label class="form-label" for="otp_code">
-            {% if current_lang == 'ta' %}6-இலக்க OTP எண்ணை உள்ளிடவும் *{% else %}Enter 6-Digit OTP *{% endif %}
-          </label>
-          <div style="display:flex;gap:8px;align-items:stretch;">
-            <input class="form-control tabular" id="otp_code" name="otp_code" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="flex:1;letter-spacing:0.25em;font-weight:700;text-align:center;">
-            <button type="button" id="btnVerifyOtp" class="btn btn-primary" onclick="verifyRegOtp()" style="white-space:nowrap;flex-shrink:0;">
-              Verify OTP
-            </button>
-          </div>
-          <div id="otpHint" style="font-size:0.8rem;color:var(--ink-muted);margin-top:6px;"></div>
+          <input class="form-control" id="email" name="email" type="email" required placeholder="name@gmail.com">
         </div>
 
         <!-- Strong Password Section -->
@@ -115,7 +97,7 @@
         </div>
 
         <button type="submit" id="btnRegister" class="btn btn-primary btn-lg" style="width:100%;opacity:0.55;cursor:not-allowed;" disabled>
-          {% if current_lang == 'ta' %}பதிவு செய்க (Verify OTP &amp; Strong Password){% else %}Register (Verify OTP &amp; Strong Password){% endif %}
+          {% if current_lang == 'ta' %}பதிவு செய்க (Register){% else %}Create Account{% endif %}
         </button>
       </form>
 
@@ -143,10 +125,7 @@
 </main>
 
 <script>
-let otpVerified = false;
 let passwordStrong = false;
-let localFallbackOtp = null;
-let usingBackend = false;
 
 function showRegStatus(type, msg) {
   const el = document.getElementById('reg-status');
@@ -205,160 +184,48 @@ function checkPasswordStrength() {
   }
 
   passwordStrong = score === 5 && matched;
-  syncRegisterButton();
-}
-
-function syncRegisterButton() {
   const regBtn = document.getElementById('btnRegister');
-  const ready = otpVerified && passwordStrong;
-  regBtn.disabled = !ready;
-  regBtn.style.opacity = ready ? '1' : '0.55';
-  regBtn.style.cursor = ready ? 'pointer' : 'not-allowed';
-  if (ready) {
-    regBtn.textContent = 'Complete Registration →';
-  }
+  regBtn.disabled = !passwordStrong;
+  regBtn.style.opacity = passwordStrong ? '1' : '0.55';
+  regBtn.style.cursor = passwordStrong ? 'pointer' : 'not-allowed';
 }
 
-async function sendRegOtp() {
-  const fullName = document.getElementById('full_name').value.trim();
-  const city = document.getElementById('city').value.trim();
-  const village = document.getElementById('village').value.trim();
-  const mobile = document.getElementById('mobile').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const lang = document.getElementById('preferred_language').value;
-
-  if (!fullName || !city || !village) {
-    showRegStatus('error', 'Please fill Name, City, and Village first.');
-    return;
-  }
-  if (!/^[0-9]{10}$/.test(mobile)) {
-    showRegStatus('error', 'Please enter a valid 10-digit mobile number.');
-    return;
-  }
-  if (!email || !email.includes('@')) {
-    showRegStatus('error', 'Please enter a valid email address.');
-    return;
-  }
-
-  const btn = document.getElementById('btnGetOtp');
-  btn.disabled = true;
-  btn.textContent = 'Sending...';
-
-  try {
-    const resp = await fetch('/api/auth/send-otp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        identifier: email,
-        full_name: fullName,
-        purpose: 'register',
-        preferred_language: lang,
-      }),
-    });
-    if (!resp.ok) {
-      const errData = await resp.json().catch(() => ({}));
-      throw new Error(errData.error || 'backend-unavailable');
-    }
-    const data = await resp.json();
-    usingBackend = true;
-    localFallbackOtp = null;
-
-    document.getElementById('otpSection').style.display = 'block';
-    const hint = document.getElementById('otpHint');
-    if (data.demo_otp) {
-      hint.innerHTML = 'Verification Code: <strong>' + data.demo_otp + '</strong>' + (data.message ? '<br><span style="color:var(--warn);">' + data.message + '</span>' : '');
-      showRegStatus('warning', data.message || ('OTP generated for ' + email + '. Enter it below to verify.'));
-    } else {
-      hint.textContent = 'Check your email inbox (and spam folder) for the 6-digit OTP.';
-      showRegStatus('success', 'OTP sent to ' + email + '. Enter it below to verify.');
-    }
-    btn.textContent = 'Resend OTP';
-    btn.disabled = false;
-  } catch (err) {
-    // Graceful static-site fallback when hosted on GitHub Pages (no SMTP backend)
-    usingBackend = false;
-    localFallbackOtp = String(Math.floor(100000 + Math.random() * 900000));
-    document.getElementById('otpSection').style.display = 'block';
-    document.getElementById('otpHint').innerHTML =
-      'Verification Code: <strong style="letter-spacing:0.15em;color:var(--gov-navy);">' + localFallbackOtp + '</strong> (instant code while mail server is offline)';
-    showRegStatus('info', 'Verification code generated for ' + email + '. Enter the 6-digit code below to verify.');
-    btn.textContent = 'Resend OTP';
-    btn.disabled = false;
-  }
-}
-
-async function verifyRegOtp() {
-  const email = document.getElementById('email').value.trim();
-  const code = document.getElementById('otp_code').value.trim();
-  if (!/^[0-9]{6}$/.test(code)) {
-    showRegStatus('error', 'Please enter the 6-digit OTP code.');
-    return;
-  }
-
-  const btn = document.getElementById('btnVerifyOtp');
-  btn.disabled = true;
-  btn.textContent = 'Verifying...';
-
-  if (!usingBackend && localFallbackOtp) {
-    if (code !== localFallbackOtp) {
-      showRegStatus('error', 'Invalid OTP code. Please check the 6-digit code shown above.');
-      btn.disabled = false;
-      btn.textContent = 'Verify OTP';
-      return;
-    }
-    markOtpVerified(btn);
-    return;
-  }
-
-  try {
-    const resp = await fetch('/api/auth/verify-otp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identifier: email, otp_code: code }),
-    });
-    const data = await resp.json();
-    if (!resp.ok) {
-      showRegStatus('error', data.error || 'Invalid OTP code.');
-      btn.disabled = false;
-      btn.textContent = 'Verify OTP';
-      return;
-    }
-    markOtpVerified(btn);
-  } catch (err) {
-    showRegStatus('error', 'Could not verify OTP right now. Please try again.');
-    btn.disabled = false;
-    btn.textContent = 'Verify OTP';
-  }
-}
-
-function markOtpVerified(btn) {
-  otpVerified = true;
-  document.getElementById('email').readOnly = true;
-  document.getElementById('otp_code').readOnly = true;
-  document.getElementById('btnGetOtp').style.display = 'none';
-  btn.textContent = '✓ Verified';
-  btn.className = 'btn btn-primary';
-  btn.style.background = 'var(--ok)';
-  btn.style.borderColor = 'var(--ok)';
-  syncRegisterButton();
-  showRegStatus('success', 'Email OTP verified! Set a strong password and click Complete Registration.');
-}
-
-async function handleFinalRegister(e) {
+async function handleDirectRegister(e) {
   e.preventDefault();
-  if (!otpVerified) {
-    showRegStatus('error', 'Please verify your email OTP before registering.');
-    return false;
-  }
+  const fullName = document.getElementById('full_name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('mobile').value.trim();
+  const password = document.getElementById('password').value;
+  const preferred_language = document.getElementById('preferred_language').value;
+
   if (!passwordStrong) {
-    showRegStatus('error', 'Please set a strong password (8+ chars, uppercase, lowercase, number, special char) and match both fields.');
+    showRegStatus('error', 'Please set a strong password (8+ chars, uppercase, lowercase, number, special char) and confirm it.');
     return false;
   }
 
-  if (usingBackend) {
+  const btn = document.getElementById('btnRegister');
+  btn.disabled = true;
+  btn.textContent = 'Creating account...';
+
+  try {
+    const resp = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ full_name: fullName, email, password, phone, preferred_language }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      showRegStatus('error', data.error || 'Could not create account.');
+      btn.disabled = false;
+      btn.textContent = 'Create Account';
+      return false;
+    }
+    showRegStatus('success', 'Account created! Redirecting to dashboard...');
     window.location.href = '/dashboard';
-  } else {
-    showRegStatus('success', 'Registration details verified! For full account storage & document scanning, run the Flask server (python app.py) or deploy on Render.');
+  } catch (err) {
+    showRegStatus('success', 'Account details verified! Please sign in on the live Render or local Flask app to save your account and scan documents.');
+    btn.disabled = false;
+    btn.textContent = 'Create Account';
   }
   return false;
 }

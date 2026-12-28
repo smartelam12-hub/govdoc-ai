@@ -1,12 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Login — GovDoc AI{% endblock %}
+{% block title %}Citizen Login — GovDoc AI{% endblock %}
 {% block body %}
 <main class="page-main">
   <div class="wrap">
     <div class="auth-wrap card">
-      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">Sign in to GovDoc AI</h1>
+      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">
+        {% if current_lang == 'ta' %}குடிமக்கள் உள்நுழைவு{% else %}Citizen Login{% endif %}
+      </h1>
       <p class="card-muted" style="margin:0 0 18px;">
-        {% if current_lang == 'ta' %}Gmail / மொபைல் OTP அல்லது Google கணக்கு மூலம் உள்நுழையவும்.{% else %}Login with Gmail / Mobile OTP, Google, or password.{% endif %}
+        {% if current_lang == 'ta' %}மின்னஞ்சல் மற்றும் கடவுச்சொல் அல்லது Google கணக்கு மூலம் உள்நுழையவும்.{% else %}Sign in with your email and password, or continue with Google.{% endif %}
       </p>
 
       <!-- Direct Google (Gmail) Login -->
@@ -26,45 +28,28 @@
         <div style="flex:1;height:1px;background:var(--border);"></div>
       </div>
 
-      <!-- Primary: OTP Login via Gmail or Mobile Number -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:var(--bg);padding:4px;border-radius:var(--radius-sm);border:1px solid var(--border);">
-        <button type="button" id="tab-otp" class="btn btn-primary btn-sm" onclick="switchAuthTab('otp')">OTP Login</button>
-        <button type="button" id="tab-pw" class="btn btn-secondary btn-sm" style="border:none;" onclick="switchAuthTab('pw')">Password</button>
-      </div>
-
-      <form id="form-otp" method="post" action="{{ url_for('auth.otp_send_page') }}">
+      <form method="post" action="{{ url_for('auth.login_page') }}">
         <div class="form-group">
-          <label class="form-label" for="otp_identifier">Gmail / Email or 10-Digit Mobile Number</label>
-          <input class="form-control" id="otp_identifier" name="identifier" type="text" required placeholder="name@gmail.com or 9876543210">
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Send 6-Digit OTP</button>
-      </form>
-
-      <form id="form-pw" method="post" action="{{ url_for('auth.login_page') }}" style="display:none;">
-        <div class="form-group">
-          <label class="form-label" for="email">Email Address</label>
-          <input class="form-control" id="email" name="email" type="email" required placeholder="name@example.com">
+          <label class="form-label" for="email">
+            {% if current_lang == 'ta' %}மின்னஞ்சல் முகவரி (Email){% else %}Email Address{% endif %}
+          </label>
+          <input class="form-control" id="email" name="email" type="email" required placeholder="name@gmail.com">
         </div>
         <div class="form-group">
-          <label class="form-label" for="password">Password</label>
+          <label class="form-label" for="password">
+            {% if current_lang == 'ta' %}கடவுச்சொல் (Password){% else %}Password{% endif %}
+          </label>
           <input class="form-control" id="password" name="password" type="password" required placeholder="Enter password">
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Login with Password</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          {% if current_lang == 'ta' %}உள்நுழைக (Login){% else %}Login{% endif %}
+        </button>
       </form>
 
       <p class="card-muted" style="margin:16px 0 0;text-align:center;">
-        New user? <a href="{{ url_for('auth.register_page') }}">Register with Gmail / Mobile OTP</a>
+        New user? <a href="{{ url_for('auth.register_page') }}">Create an Account</a>
       </p>
     </div>
   </div>
 </main>
-<script>
-function switchAuthTab(mode) {
-  const isOtp = mode === 'otp';
-  document.getElementById('form-otp').style.display = isOtp ? 'block' : 'none';
-  document.getElementById('form-pw').style.display = isOtp ? 'none' : 'block';
-  document.getElementById('tab-otp').className = isOtp ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
-  document.getElementById('tab-pw').className = isOtp ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm';
-}
-</script>
 {% endblock %}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login — GovDoc AI</title>
+  <title>Citizen Login — GovDoc AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Arima:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -89,9 +89,11 @@
 <main class="page-main">
   <div class="wrap">
     <div class="auth-wrap card">
-      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">Sign in to GovDoc AI</h1>
+      <h1 style="margin:0 0 4px;color:var(--primary);font-size:1.5rem;">
+        குடிமக்கள் உள்நுழைவு
+      </h1>
       <p class="card-muted" style="margin:0 0 18px;">
-        Gmail / மொபைல் OTP அல்லது Google கணக்கு மூலம் உள்நுழையவும்.
+        மின்னஞ்சல் மற்றும் கடவுச்சொல் அல்லது Google கணக்கு மூலம் உள்நுழையவும்.
       </p>
 
       <!-- Direct Google (Gmail) Login -->
@@ -111,47 +113,30 @@
         <div style="flex:1;height:1px;background:var(--border);"></div>
       </div>
 
-      <!-- Primary: OTP Login via Gmail or Mobile Number -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:var(--bg);padding:4px;border-radius:var(--radius-sm);border:1px solid var(--border);">
-        <button type="button" id="tab-otp" class="btn btn-primary btn-sm" onclick="switchAuthTab('otp')">OTP Login</button>
-        <button type="button" id="tab-pw" class="btn btn-secondary btn-sm" style="border:none;" onclick="switchAuthTab('pw')">Password</button>
-      </div>
-
-      <form id="form-otp" method="post" action="/auth/otp/send">
+      <form method="post" action="/login">
         <div class="form-group">
-          <label class="form-label" for="otp_identifier">Gmail / Email or 10-Digit Mobile Number</label>
-          <input class="form-control" id="otp_identifier" name="identifier" type="text" required placeholder="name@gmail.com or 9876543210">
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Send 6-Digit OTP</button>
-      </form>
-
-      <form id="form-pw" method="post" action="/login" style="display:none;">
-        <div class="form-group">
-          <label class="form-label" for="email">Email Address</label>
-          <input class="form-control" id="email" name="email" type="email" required placeholder="name@example.com">
+          <label class="form-label" for="email">
+            மின்னஞ்சல் முகவரி (Email)
+          </label>
+          <input class="form-control" id="email" name="email" type="email" required placeholder="name@gmail.com">
         </div>
         <div class="form-group">
-          <label class="form-label" for="password">Password</label>
+          <label class="form-label" for="password">
+            கடவுச்சொல் (Password)
+          </label>
           <input class="form-control" id="password" name="password" type="password" required placeholder="Enter password">
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Login with Password</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          உள்நுழைக (Login)
+        </button>
       </form>
 
       <p class="card-muted" style="margin:16px 0 0;text-align:center;">
-        New user? <a href="register.html">Register with Gmail / Mobile OTP</a>
+        New user? <a href="register.html">Create an Account</a>
       </p>
     </div>
   </div>
 </main>
-<script>
-function switchAuthTab(mode) {
-  const isOtp = mode === 'otp';
-  document.getElementById('form-otp').style.display = isOtp ? 'block' : 'none';
-  document.getElementById('form-pw').style.display = isOtp ? 'none' : 'block';
-  document.getElementById('tab-otp').className = isOtp ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
-  document.getElementById('tab-pw').className = isOtp ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm';
-}
-</script>
 
   </main>
 
