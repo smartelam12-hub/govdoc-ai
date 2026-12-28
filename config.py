@@ -40,9 +40,13 @@ class Config:
     OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
     OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.1:8b")
 
-    # OTP & Email Delivery (Gmail SMTP / SMS)
+    # OTP & Email Delivery (Brevo / Resend HTTPS API for Render Free + Gmail SMTP locally)
     OTP_EXPIRY_MINUTES = int(os.getenv("OTP_EXPIRY_MINUTES", "5"))
     OTP_MAX_ATTEMPTS = int(os.getenv("OTP_MAX_ATTEMPTS", "5"))
+    BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+    BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL", "").strip() or os.getenv("SMTP_FROM", "").strip() or os.getenv("SMTP_USER", "").strip()
+    RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
+    RESEND_FROM = os.getenv("RESEND_FROM", "onboarding@resend.dev").strip()
     SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
     SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
     SMTP_USER = os.getenv("SMTP_USER", "").strip()
@@ -53,6 +57,14 @@ class Config:
     GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
     GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
     GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "").strip()
+
+    @classmethod
+    def brevo_configured(cls) -> bool:
+        return bool(cls.BREVO_API_KEY and cls.BREVO_SENDER_EMAIL)
+
+    @classmethod
+    def resend_configured(cls) -> bool:
+        return bool(cls.RESEND_API_KEY and cls.RESEND_FROM)
 
     @classmethod
     def smtp_configured(cls) -> bool:
