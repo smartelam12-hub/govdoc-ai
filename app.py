@@ -29,6 +29,7 @@ def create_app() -> Flask:
         return {
             "current_lang": lang,
             "db_mode": repo.mode,
+            "schema_missing": getattr(repo, "schema_missing", False),
             "doc_label": doc_label,
             "field_label": field_label,
         }

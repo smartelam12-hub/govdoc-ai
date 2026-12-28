@@ -119,10 +119,17 @@ class GovDocRepository:
                     self.supabase_admin = create_client(
                         Config.SUPABASE_URL, Config.SUPABASE_SERVICE_ROLE_KEY
                     )
+                # Probe that schema.sql has actually been applied in Supabase
+                (self.supabase_admin or self.supabase).table("application_types").select("id").limit(1).execute()
                 self.mode = "supabase"
-            except Exception:
+                self.schema_missing = False
+            except Exception as exc:
                 self.mode = "local"
                 self.supabase = None
+                self.supabase_admin = None
+                self.schema_missing = "PGRST205" in str(exc) or "application_types" in str(exc)
+        else:
+            self.schema_missing = False
 
         self.storage = StorageService(self.supabase_admin or self.supabase if self.mode == "supabase" else None)
         self.db_path = Config.LOCAL_DB_PATH

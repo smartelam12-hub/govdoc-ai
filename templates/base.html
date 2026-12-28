@@ -46,6 +46,14 @@
     </div>
   </header>
 
+  {% if schema_missing %}
+    <div class="wrap" style="padding-top:14px;">
+      <div class="alert alert-warning" style="margin-bottom:0;font-size:0.86rem;">
+        <strong>Supabase tables not created yet (<code>PGRST205</code>):</strong> Running on local SQLite so the app works right now. To switch to Supabase Cloud, run <code>supabase/schema.sql</code> in your Supabase Dashboard &rarr; <strong>SQL Editor</strong> and restart the server.
+      </div>
+    </div>
+  {% endif %}
+
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
       <div class="wrap" style="padding-top:16px;">
